@@ -1,0 +1,6 @@
+**/.claude/settings.local.json
+
+**/.claude/.cc-writes/
+# kban boards stay on the machine that has them
+IDEAS.json
+TODO.json
