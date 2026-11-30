@@ -90,7 +90,7 @@ MERGES = {
 # Paths this repo once wrote and no longer has. Deleting a file from home/
 # leaves it in ~ unless its directory is exact: list it here until every
 # machine has applied.
-RETIRED = ()
+RETIRED = (".local/bin/sessionizer", ".local/share/sessionizer")
 
 
 def sources(root=ROOT):

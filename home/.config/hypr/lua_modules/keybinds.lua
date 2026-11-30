@@ -43,7 +43,6 @@ hl.bind(mod .. " + SHIFT + v", hl.dsp.exec_cmd("vicinae cmd launch clipboard:his
 hl.bind(mod .. " + k", hl.dsp.exec_cmd("qs -c xeome ipc call notifs toggle"))
 hl.bind(mod .. " + SHIFT + w", hl.dsp.exec_cmd("qs -c xeome ipc call walls toggle"))
 hl.bind(mod .. " + t", hl.dsp.exec_cmd("bash ~/.local/bin/theme-toggle"))
-hl.bind(mod .. " + p", hl.dsp.exec_cmd("ghostty --class='com.sessionizer.fzf' -e ~/.local/bin/sessionizer"))
 
 hl.bind(mod .. " + escape", hl.dsp.focus({ workspace = "previous" }))
 hl.bind(mod .. " + SHIFT + c", hl.dsp.window.close())

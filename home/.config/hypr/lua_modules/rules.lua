@@ -74,11 +74,3 @@ hl.window_rule({
   match = { class = "^(cs2)$" },
   immediate = true,
 })
-
-hl.window_rule({
-  name = "sessionizer-float",
-  match = { class = "^(com.sessionizer.fzf)$" },
-  float = true,
-  size = { 800, 500 },
-  center = true,
-})

@@ -129,7 +129,6 @@ Kept identical on both compositors, so muscle memory carries between machines.
 | Super + R         | Launch app launcher (`vicinae`)    |
 | Super + B         | Copy a reaction image              |
 | Super + Shift + V | Clipboard history                  |
-| Super + P         | Project sessionizer                |
 | Super + L         | Lock screen (`hyprlock`)           |
 | Super + K         | Toggle notification centre         |
 | Super + T         | Toggle light and dark theme        |
