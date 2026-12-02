@@ -13,6 +13,9 @@ export GPG_TTY="$(tty)"
 export SSH_AUTH_SOCK="/run/user/$UID/rbw/ssh-agent-socket"
 export SOPS_AGE_KEY_CMD="rbw get age-key"
 
+# sshd drops the COLORTERM that Ghostty's ssh-env sends, so Claude Code over SSH fell back to 256 colours.
+[[ -n $SSH_CONNECTION && -z $COLORTERM ]] && export COLORTERM=truecolor
+
 export PARALLEL_HOME="$XDG_CONFIG_HOME/parallel"
 export LESSHISTFILE="$XDG_CACHE_HOME/less/history"
 export GHCUP_USE_XDG_DIRS="true"
