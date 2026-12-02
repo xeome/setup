@@ -69,11 +69,12 @@ EXACT = {
     ".local/share/themes/graphite-dark", ".local/share/themes/graphite-light", ".local/share/vicinae/themes",
 }
 PRIVATE = {
-    ".config/alacritty/alacritty.toml", ".config/equibop", ".config/htop", ".config/htop/htoprc", ".config/mpv",
+    ".config/alacritty/alacritty.toml", ".config/cli-proxy-api/config.yaml", ".config/equibop", ".config/htop", ".config/htop/htoprc", ".config/mpv",
     ".config/rbw", ".config/rbw/config.json", ".config/vesktop", ".config/wtf/config.yml", ".local/share", ".ssh",
     ".ssh/config", ".ssh/config.d/01-globals.conf", ".ssh/controlmasters",
 }
-CREATE = {".config/hypr/user.local.lua"}
+# apply writes these once; they hold per-machine state (a key typed in by hand).
+CREATE = {".config/hypr/user.local.lua", ".config/cli-proxy-api/config.yaml"}
 # Not written on a machine with this wm, and an exact directory under one of
 # these keeps what it has. hyprlock is the lock screen on every machine, so
 # hyprlock.conf and the bin/ scripts its labels call are not listed.

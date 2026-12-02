@@ -30,3 +30,13 @@ observability:
 
 plugins:
   enabled: false
+
+openai-compatibility:
+  # Replace the placeholder with your OpenCode Console key on each machine; apply does not rewrite this file.
+  - name: "opencode-zen"
+    base-url: "https://opencode.ai/inference/openai/v1"
+    api-key-entries:
+      - api-key: "PASTE_OPENCODE_CONSOLE_KEY"
+    models:
+      - name: "deepseek-v4.1-flash"
+        alias: "deepseek-v4.1-flash"
