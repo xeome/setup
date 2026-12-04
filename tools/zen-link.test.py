@@ -11,6 +11,8 @@ PREFS = (
     'user_pref("xpinstall.signatures.required", false);',
     'user_pref("zen.urlbar.replace-newtab", false);',
     'user_pref("zen.view.window.scheme", 2);',
+    'user_pref("font.name.serif.x-western", "serif");',
+    'user_pref("font.name.monospace.x-western", "monospace");',
 )
 HAND = "/* written by hand */\n"
 

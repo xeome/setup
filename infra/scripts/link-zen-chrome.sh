@@ -16,11 +16,15 @@ voicenote=$(cat "$HOME/.local/state/dots/voicenote" 2>/dev/null || true)
 # Zen's build lets the pref turn the check off (MOZ_REQUIRE_SIGNING is false).
 # Without replace-newtab false, Ctrl+T opens only the URL bar. Scheme 2 is
 # Auto, so Zen follows theme-toggle; 0 and 1 pin it dark or light.
+# The generic font names make Zen's x-western serif and monospace follow
+# fonts.conf, over faces set by hand in prefs.js.
 PREFS=(
     'user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);'
     'user_pref("xpinstall.signatures.required", false);'
     'user_pref("zen.urlbar.replace-newtab", false);'
     'user_pref("zen.view.window.scheme", 2);'
+    'user_pref("font.name.serif.x-western", "serif");'
+    'user_pref("font.name.monospace.x-western", "monospace");'
 )
 
 proxy() {
