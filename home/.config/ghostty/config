@@ -1,12 +1,12 @@
 shell-integration-features = ssh-env
 
-font-size = 10
+font-size = 11
 
-# Fixed at 10pt rather than scaled by text_scale, which read too large here.
+# The same 11pt on every machine, rather than scaled by text_scale, because the laptops run text_scale 1.
 font-family = JetBrainsMono Nerd Font
-font-style = Medium
+font-style = Regular
 font-style-bold = Bold
-font-style-italic = Medium Italic
+font-style-italic = Italic
 font-style-bold-italic = Bold Italic
 
 # Opaque (background-opacity defaults to 1), so contrast does not depend on
