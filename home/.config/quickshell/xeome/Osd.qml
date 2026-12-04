@@ -175,7 +175,7 @@ PanelWindow {
 
             BarText {
                 text: root.icon
-                font.pixelSize: 22
+                font.pixelSize: Theme.body + 7
             }
 
             Rectangle {

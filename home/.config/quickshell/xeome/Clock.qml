@@ -23,7 +23,7 @@ BarModule {
     BarText {
         text: Qt.formatDateTime(clock.date, root.precise ? "HH:mm:ss" : "HH:mm")
         color: Theme.bright
-        font.pixelSize: Theme.size + 2
+        font.pixelSize: Theme.body
         weight: 650
     }
 

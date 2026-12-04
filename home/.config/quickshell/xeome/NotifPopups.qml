@@ -120,7 +120,7 @@ PanelWindow {
             BarText {
                 anchors.centerIn: parent
                 text: `+${Notifs.popups.length - root.maxVisible} more`
-                font.pixelSize: Theme.size - 3
+                font.pixelSize: Theme.caption
                 color: Theme.dim
             }
         }

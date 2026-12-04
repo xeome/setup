@@ -72,7 +72,7 @@ BarModule {
     BarText {
         text: `${root.active ? "󰅶" : "󰾪"}${root.until > 0 ? ` ${root.countdown()}` : ""}`
         color: root.fg
-        font.pixelSize: Theme.size + 3
+        font.pixelSize: Theme.body
         // The only space here is the one before the countdown.
         font.wordSpacing: Theme.glyphGap
     }

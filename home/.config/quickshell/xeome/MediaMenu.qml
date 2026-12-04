@@ -61,7 +61,7 @@ Menu {
         BarText {
             anchors.centerIn: parent
             text: btn.glyph
-            font.pixelSize: Theme.size + 3
+            font.pixelSize: Theme.body + 3
         }
 
         MouseArea {
@@ -108,7 +108,7 @@ Menu {
                 visible: text !== ""
                 text: root.player?.trackArtist ?? ""
                 elide: Text.ElideRight
-                font.pixelSize: Theme.size - 2
+                font.pixelSize: Theme.body
                 color: Theme.dim
             }
 
@@ -117,7 +117,7 @@ Menu {
                 visible: text !== ""
                 text: root.player?.trackAlbum ?? ""
                 elide: Text.ElideRight
-                font.pixelSize: Theme.size - 3
+                font.pixelSize: Theme.caption
                 color: Theme.dim
             }
         }
@@ -144,13 +144,13 @@ Menu {
             BarText {
                 Layout.fillWidth: true
                 text: root.mmss(root.player?.position ?? 0)
-                font.pixelSize: Theme.size - 4
+                font.pixelSize: Theme.caption
                 color: Theme.dim
             }
 
             BarText {
                 text: root.mmss(root.length)
-                font.pixelSize: Theme.size - 4
+                font.pixelSize: Theme.caption
                 color: Theme.dim
             }
         }

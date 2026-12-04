@@ -131,7 +131,7 @@ Popup {
                         Layout.preferredWidth: 24
                         horizontalAlignment: Text.AlignHCenter
                         text: root.glyph(row.modelData.profile)
-                        font.pixelSize: Theme.size + 5
+                        font.pixelSize: Theme.body + 5
                         color: row.current ? Theme.bright : Theme.text
                     }
 
@@ -148,7 +148,7 @@ Popup {
                         BarText {
                             Layout.fillWidth: true
                             text: row.modelData.detail
-                            font.pixelSize: Theme.size - 4
+                            font.pixelSize: Theme.caption
                             weight: 450
                             color: Theme.dim
                         }
@@ -184,7 +184,7 @@ Popup {
                     Layout.preferredWidth: 24
                     horizontalAlignment: Text.AlignHCenter
                     text: Backlight.value > 0.66 ? "󰃠" : Backlight.value > 0.33 ? "󰃟" : "󰃞"
-                    font.pixelSize: Theme.size + 5
+                    font.pixelSize: Theme.body + 5
                 }
 
                 BarText {
@@ -223,7 +223,7 @@ Popup {
                     Layout.preferredWidth: 24
                     horizontalAlignment: Text.AlignHCenter
                     text: "󰈐"
-                    font.pixelSize: Theme.size + 5
+                    font.pixelSize: Theme.body + 5
                 }
 
                 BarText {
@@ -259,7 +259,7 @@ Popup {
                 visible: PowerProfiles.degradationReason !== PerformanceDegradationReason.None
                 // Firmware caps the CPU whatever the profile.
                 text: PowerProfiles.degradationReason === PerformanceDegradationReason.HighTemperature ? "󰀦  capped: high temperature" : "󰀦  capped: lap detected"
-                font.pixelSize: Theme.size - 3
+                font.pixelSize: Theme.caption
                 color: Theme.dim
             }
 
@@ -273,7 +273,7 @@ Popup {
 
                     Layout.fillWidth: true
                     text: `󰅢  ${modelData.applicationId} holds ${PowerProfile.toString(modelData.profile)}`
-                    font.pixelSize: Theme.size - 3
+                    font.pixelSize: Theme.caption
                     color: Theme.dim
                 }
             }

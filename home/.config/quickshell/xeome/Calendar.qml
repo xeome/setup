@@ -95,7 +95,7 @@ Popup {
                 Layout.fillWidth: true
                 horizontalAlignment: Text.AlignHCenter
                 text: Qt.formatDateTime(root.first, "MMMM yyyy")
-                font.pixelSize: Theme.size + 1
+                font.pixelSize: Theme.body
                 // Dimmed once you've browsed away: clicking it comes back.
                 color: root.offset === 0 ? Theme.bright : Theme.text
 
@@ -137,7 +137,7 @@ Popup {
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
                         text: modelData
-                        font.pixelSize: Theme.size - 3
+                        font.pixelSize: Theme.caption
                         color: Theme.dim
                     }
                 }
@@ -159,7 +159,7 @@ Popup {
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
                         text: weekRow.modelData.week
-                        font.pixelSize: Theme.size - 3
+                        font.pixelSize: Theme.caption
                         color: weekRow.modelData.week === root.todayWeek && root.offset === 0 ? Theme.text : Theme.dim
                     }
 
@@ -194,7 +194,7 @@ Popup {
             Layout.fillWidth: true
             horizontalAlignment: Text.AlignHCenter
             text: Qt.formatDateTime(root.today, "dddd, d MMMM yyyy") + "  ·  week " + root.todayWeek
-            font.pixelSize: Theme.size - 2
+            font.pixelSize: Theme.body
             color: Theme.dim
         }
     }

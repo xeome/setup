@@ -82,7 +82,7 @@ Menu {
             Layout.topMargin: 2
             visible: root.networks.length > root.shown
             text: `+${root.networks.length - root.shown} weaker`
-            font.pixelSize: Theme.size - 4
+            font.pixelSize: Theme.caption
             color: Theme.dim
         }
 
@@ -90,7 +90,7 @@ Menu {
             Layout.fillWidth: true
             visible: root.networks.length === 0
             text: Networking.wifiEnabled ? "Scanning…" : "Wi-Fi is off"
-            font.pixelSize: Theme.size - 3
+            font.pixelSize: Theme.caption
             color: Theme.dim
         }
     }
@@ -109,7 +109,7 @@ Menu {
         BarText {
             Layout.fillWidth: true
             text: `Password for ${root.pending?.name ?? ""}`
-            font.pixelSize: Theme.size - 3
+            font.pixelSize: Theme.caption
             color: Theme.dim
         }
 
@@ -133,7 +133,7 @@ Menu {
                 echoMode: TextInput.Password
                 color: Theme.text
                 font.family: Theme.family
-                font.pixelSize: Theme.size - 2
+                font.pixelSize: Theme.body
                 font.weight: Theme.weight
                 selectionColor: Theme.text
                 selectedTextColor: Theme.ground
