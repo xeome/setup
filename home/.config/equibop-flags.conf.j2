@@ -1,0 +1,14 @@
+--proxy-server=socks5://127.0.0.1:1080
+# Hardware video encode for screen share and camera, whatever Equibop's own
+# toggle says; the driver check bypass is for the desktop's AMD GPU. One
+# --enable-features: Chromium keeps only the last.
+--enable-features=AcceleratedVideoEncoder,VaapiIgnoreDriverChecks
+{% if m.text_scale != 1 -%}
+{% if m.monitors | selectattr("scale", "ne", 1) | list -%}
+{{ fail("text_scale is not 1 and a monitor is scaled: --force-device-scale-factor would override the monitor's scale") }}
+{%- endif %}
+# Electron ignores GTK's text scale.
+# The flag overrides the compositor's monitor scale, so a 1 here would draw
+# Discord at 1x on a scale-2 monitor.
+--force-device-scale-factor={{ m.text_scale }}
+{% endif -%}

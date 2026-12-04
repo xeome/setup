@@ -161,6 +161,10 @@ def renderer(hostname, home):
 
     env = jinja2.Environment(loader=jinja2.FileSystemLoader(ROOT / "infra/templates"),
                              undefined=jinja2.StrictUndefined, keep_trailing_newline=True)
+
+    def fail(message):
+        raise ValueError(f"{hostname}: {message}")
+
     env.filters["quote"] = lambda v: json.dumps(str(v), ensure_ascii=False)
     env.globals.update(
         palette=data.PALETTE, term=data.TERMINAL, ansi=data.ansi, rgb=data.rgb, rgba=data.rgba, qt=data.qt,
@@ -168,6 +172,7 @@ def renderer(hostname, home):
         # Asked once per machine by apply.py.
         user=lambda key: (state(home) / key).read_text().strip(),
         b64=lambda path: base64.b64encode((ROOT / path).read_bytes()).decode(),
+        fail=fail,
     )
     return lambda text: env.from_string(text).render().encode()
 
@@ -477,4 +482,37 @@ if __name__ == "__main__":
     assert jsonc(drops_font_family(with_size)) == {"font": {"normal": {"size": 12}}}
     gui = jsonc(vicinae_settings(header + '{\n   ' + override + ',\n   ' + theme + '\n}\n'))
     assert "chezmoi.json" in gui["imports"] and "normal" not in gui["font"], gui
+    # ~/.config/equibop-flags.conf read as /usr/bin/equibop reads it
+    flags_tpl = (ROOT / "home/.config/equibop-flags.conf.j2").read_text()
+    base = ["--proxy-server=socks5://127.0.0.1:1080", "--enable-features=AcceleratedVideoEncoder,VaapiIgnoreDriverChecks"]
+
+    def equibop_args(host):
+        text = renderer(host, home)(flags_tpl).decode()
+        return [w for line in text.splitlines() if not line.startswith("#") for w in line.split()]
+
+    def screen(scale):
+        return {"output": "X", "mode": "1920x1080@60", "position": "0x0", "scale": scale, "workspaces": [1]}
+
+    for host, m in list(data.MACHINES.items()):
+        want = base + ([f"--force-device-scale-factor={m['text_scale']}"] if m["text_scale"] != 1 else [])
+        assert equibop_args(host) == want, (host, equibop_args(host))
+    made_up = {"made-up-125": {"wm": "hyprland", "text_scale": 1.25, "monitors": [screen(1), screen(1)]}}
+    for i in range(3):
+        made_up[f"made-up-scaled-{i}"] = {"wm": "hyprland", "text_scale": 1.1,
+                                          "monitors": [screen(2 if n == i else 1) for n in range(3)]}
+    data.MACHINES.update(made_up)
+    try:
+        args = equibop_args("made-up-125")
+        assert args == base + ["--force-device-scale-factor=1.25"], args
+        for i in range(3):
+            host = f"made-up-scaled-{i}"
+            try:
+                equibop_args(host)
+            except ValueError as e:
+                assert host in str(e), e
+            else:
+                raise AssertionError(f"{host}: rendered a scale factor over a scale-2 monitor")
+    finally:
+        for host in made_up:
+            del data.MACHINES[host]
     print("home OK")
