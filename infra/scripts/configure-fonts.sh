@@ -9,7 +9,7 @@ set -euo pipefail
 
 gsettings set org.gnome.desktop.interface font-name 'Inter 11'
 gsettings set org.gnome.desktop.interface document-font-name 'Inter 11'
-gsettings set org.gnome.desktop.interface monospace-font-name 'JetBrainsMono Nerd Font Medium 10'
+gsettings set org.gnome.desktop.interface monospace-font-name 'JetBrainsMono Nerd Font Regular 10'
 gsettings set org.gnome.desktop.interface font-antialiasing 'grayscale'
 gsettings set org.gnome.desktop.interface font-hinting 'slight'
 gsettings set org.gnome.desktop.interface text-scaling-factor "$1"

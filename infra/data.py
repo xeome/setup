@@ -120,7 +120,7 @@ CONSOLE = ["#000000", "#b8585f", "#6e7a56", "#887353", "#607894", "#876e86", "#5
 #
 #   wm          hyprland or sway: picks the compositor config and its packages.
 #   lock_output the output hyprlock puts its input field, player and system info on.
-#   text_scale  multiplies GTK and quickshell text; terminals stay at 10pt.
+#   text_scale  multiplies GTK and quickshell text; terminals stay at 11pt.
 #   monitors    each output, and the workspaces it holds.
 MACHINES = {
     "xeome-desktop": {
