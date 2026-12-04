@@ -23,6 +23,12 @@ background {
 # The clock is the desk's Doto (Desk.qml's Num) with round dots. hyprlock hands
 # font_family to pango_font_description_from_string, which reads the axes
 # after the @.
+# Other labels use the bar's caption, body and title (Theme.qml.j2), in its
+# family and weights. Pango reads font_size as points at 96 dpi.
+{%- set body_px = (14 * m.text_scale) | round | int %}
+{%- set caption = ((body_px * 0.8) | round * 0.75) | round | int %}
+{%- set title = ((body_px * 1.2) | round * 0.75) | round | int %}
+{%- set body = (body_px * 0.75) | round | int %}
 
 label {
     text = cmd[update:1000] echo "$(date +'%H')"
@@ -47,8 +53,8 @@ label {
 label {
     text = cmd[update:1000] echo "$(date +'%d %b %A')"
     color = {{ rgba(palette.dark.dim) }}
-    font_size = 14
-    font_family = Inter Medium
+    font_size = {{ title }}
+    font_family = Inter Variable @wght=650
     position = 0, -130
     halign = center
     valign = center
@@ -57,8 +63,8 @@ label {
 label {
     text = cmd[update:1000] echo "$(bash ~/.config/hypr/bin/location.sh) $(bash ~/.config/hypr/bin/weather.sh)"
     color = {{ rgba(palette.dark.dim) }}
-    font_size = 10
-    font_family = Inter Medium
+    font_size = {{ body }}
+    font_family = Inter Variable @wght=550
     position = 0, 465
     halign = center
     valign = center
@@ -83,8 +89,8 @@ label {
     monitor = $lock_output
     text = cmd[update:1000] echo "$(~/.config/hypr/bin/playerctlock.sh --title)"
     color = {{ rgba(palette.dark.bright) }}
-    font_size = 12
-    font_family = Inter SemiBold
+    font_size = {{ title }}
+    font_family = Inter Variable @wght=650
     position = 880, -290
     halign = left
     valign = center
@@ -94,8 +100,8 @@ label {
     monitor = $lock_output
     text = cmd[update:1000] echo "$(~/.config/hypr/bin/playerctlock.sh --length)"
     color = {{ rgba(palette.dark.dim) }}
-    font_size = 11
-    font_family = Inter
+    font_size = {{ caption }}
+    font_family = Inter Variable @wght=550
     position = -730, -310
     halign = right
     valign = center
@@ -106,7 +112,7 @@ label {
     text = cmd[update:1000] echo "$(~/.config/hypr/bin/playerctlock.sh --status)"
     color = {{ rgba(palette.dark.text) }}
     font_size = 14
-    font_family = Inter
+    font_family = Inter Variable @wght=550
     position = -740, -290
     halign = right
     valign = center
@@ -116,8 +122,8 @@ label {
     monitor = $lock_output
     text = cmd[update:1000] echo "$(~/.config/hypr/bin/playerctlock.sh --source)"
     color = {{ rgba(palette.dark.dim) }}
-    font_size = 10
-    font_family = Inter
+    font_size = {{ caption }}
+    font_family = Inter Variable @wght=550
     position = -740, -330
     halign = right
     valign = center
@@ -127,8 +133,8 @@ label {
     monitor = $lock_output
     text = cmd[update:1000] echo "$(~/.config/hypr/bin/playerctlock.sh --album)"
     color = {{ rgba(palette.dark.dim) }}
-    font_size = 10
-    font_family = Inter
+    font_size = {{ caption }}
+    font_family = Inter Variable @wght=550
     position = 880, -330
     halign = left
     valign = center
@@ -138,8 +144,8 @@ label {
     monitor = $lock_output
     text = cmd[update:1000] echo "$(~/.config/hypr/bin/playerctlock.sh --artist)"
     color = {{ rgba(palette.dark.text) }}
-    font_size = 10
-    font_family = Inter Medium
+    font_size = {{ body }}
+    font_family = Inter Variable @wght=550
     position = 880, -310
     halign = left
     valign = center
@@ -175,7 +181,7 @@ input-field {
     inner_color = {{ rgba(palette.dark.raised) }}
     font_color = {{ rgba(palette.dark.text) }}
     fade_on_empty = false
-    font_family = Inter
+    font_family = Inter Variable @wght=550
     placeholder_text = <span foreground="#{{ palette.dark.dim }}"> $USER</span>
     hide_input = false
     position = 0, -470
@@ -188,8 +194,8 @@ label {
     monitor = $lock_output
     text = cmd[update:1000] echo -e "$(~/.config/hypr/bin/infonlock.sh)"
     color = {{ rgba(palette.dark.dim) }}
-    font_size = 12
-    font_family = Inter Medium
+    font_size = {{ body }}
+    font_family = Inter Variable @wght=550
     position = -20, -510
     halign = right
     valign = center
