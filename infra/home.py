@@ -48,6 +48,58 @@ def imports_managed(text):
     return "".join(lines)
 
 
+def drops_font_family(text):
+    """vicinae's settings.json without font.normal.family, which its GUI writes
+    and which hides Vicinae's default family ("auto", its bundled Inter).
+    Edited as text, like imports_managed, so the comment header and everything
+    else stay byte for byte."""
+    decode, space = json.JSONDecoder().raw_decode, re.compile(r"\s*")
+
+    def members(i):
+        """(key, key start, value start, value end)."""
+        if text[i] != "{":
+            return []
+        found, i = [], space.match(text, i + 1).end()
+        while text[i] != "}":
+            key, colon = decode(text, i)
+            value = space.match(text, space.match(text, colon).end() + 1).end()
+            end = decode(text, value)[1]
+            found.append((key, i, value, end))
+            i = space.match(text, end).end()
+            if text[i] == ",":
+                i = space.match(text, i + 1).end()
+        return found
+
+    lines = text.splitlines(keepends=True)
+    start = next((len("".join(lines[:n])) + line.index("{") for n, line in enumerate(lines)
+                  if line.lstrip().startswith("{")), None)
+    if start is None:
+        return text
+    path = []
+    for name in ("font", "normal", "family"):
+        found = members(start)
+        n = next((n for n, m in enumerate(found) if m[0] == name), None)
+        if n is None:
+            return text
+        path.append((found, n))
+        start = found[n][2]
+    while len(path) > 1 and len(path[-1][0]) == 1:
+        path.pop()
+    found, n = path[-1]
+    if n + 1 < len(found):
+        cut = found[n][1], found[n + 1][1]
+    elif n:
+        cut = found[n - 1][3], found[n][3]
+    else:
+        cut = found[n][1], found[n][3]
+    return text[: cut[0]] + text[cut[1]:]
+
+
+def vicinae_settings(text):
+    # imports_managed returns early once chezmoi.json is imported.
+    return drops_font_family(imports_managed(text))
+
+
 def enables_theme(text):
     """Vencord's settings.json with graphite.theme.css in enabledThemes, and
     nothing else changed. The file is Vencord's own: its GUI rewrites it and
@@ -83,7 +135,7 @@ IGNORED = {
     "hyprland": (".config/sway",),
 }
 MERGES = {
-    ".config/vicinae/settings.json": imports_managed,
+    ".config/vicinae/settings.json": vicinae_settings,
     ".config/vesktop/settings/settings.json": enables_theme,
     # Equibop runs Equicord, a Vencord fork that keeps enabledThemes in the same place.
     ".config/equibop/settings/settings.json": enables_theme,
@@ -295,6 +347,7 @@ if __name__ == "__main__":
     def mode(rel):
         return stat.S_IMODE((home / rel).lstat().st_mode)
 
+    assert MERGES[".config/vicinae/settings.json"] is vicinae_settings
     sway = next(h for h, m in data.MACHINES.items() if m["wm"] == "sway")
     hypr = next(h for h, m in data.MACHINES.items() if m["wm"] == "hyprland")
     # The manifest of a made-up tree, so the cases do not move when home/ does.
@@ -398,4 +451,30 @@ if __name__ == "__main__":
         assert stale("step", [tree / "run", "other"], home) not in (None, one)
         (tree / "run").write_text("#!/bin/sh\nchanged\n")
         assert stale("step", [tree / "run", "text"], home) not in (None, one)
+
+    def jsonc(text):
+        return json.loads("".join(line for line in text.splitlines(keepends=True) if not line.lstrip().startswith("//")))
+
+    header = "// written by the GUI\n//\n// see the docs\n\n"
+    override = '"font": {\n      "rendering": "native",\n      "normal": {\n         "family": "SF Pro Display"\n      }\n   }'
+    theme = '"theme": {\n      "dark": {\n         "name": "graphite"\n      }\n   }'
+    desktop = header + '{\n   "imports": ["chezmoi.json"],\n   ' + override + ',\n   ' + theme + '\n}\n'
+    want = {"imports": ["chezmoi.json"], "font": {"rendering": "native"}, "theme": {"dark": {"name": "graphite"}}}
+    only = '"font": {\n      "normal": {\n         "family": "SF Pro Display"\n      }\n   }'
+    no_font = header + '{\n   ' + theme + '\n}\n'
+    no_family = header + '{\n   "font": {\n      "rendering": "native"\n   },\n   ' + theme + '\n}\n'
+    provider = '"providers": {\n      "x": {\n         "preferences": {\n            "family": "keep"\n         }\n      }\n   }'
+    with_size = '{\n   "font": {\n      "normal": {\n         "family": "SF Pro Display",\n         "size": 12\n      }\n   }\n}\n'
+    got = drops_font_family(desktop)
+    assert jsonc(got) == want and got.startswith(header), got
+    assert jsonc(drops_font_family('{\n   ' + theme + ',\n   ' + only + '\n}\n')) == {"theme": {"dark": {"name": "graphite"}}}
+    assert jsonc(drops_font_family('{\n   ' + only + ',\n   ' + theme + '\n}\n')) == {"theme": {"dark": {"name": "graphite"}}}
+    assert drops_font_family(no_font) is no_font
+    assert drops_font_family(no_family) is no_family
+    assert jsonc(drops_font_family('{\n   ' + provider + ',\n   ' + override + '\n}\n')) == {
+        "providers": {"x": {"preferences": {"family": "keep"}}}, "font": {"rendering": "native"}}
+    assert jsonc(vicinae_settings(desktop)) == want
+    assert jsonc(drops_font_family(with_size)) == {"font": {"normal": {"size": 12}}}
+    gui = jsonc(vicinae_settings(header + '{\n   ' + override + ',\n   ' + theme + '\n}\n'))
+    assert "chezmoi.json" in gui["imports"] and "normal" not in gui["font"], gui
     print("home OK")
