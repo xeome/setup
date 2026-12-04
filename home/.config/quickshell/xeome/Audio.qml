@@ -39,7 +39,7 @@ BarModule {
         visible: root.recorders.length > 0
         text: "󰍬"
         color: Theme.warm
-        font.pixelSize: Theme.size + 1
+        font.pixelSize: Theme.body + 1
     }
 
     BarText {
@@ -47,9 +47,7 @@ BarModule {
         // has no width for both.
         text: root.muted ? "󰖁" : `${root.overBluetooth ? "󰂰" : root.volume > 66 ? "󰕾" : root.volume > 33 ? "󰖀" : "󰕿"} ${root.volume}%`
         color: root.muted ? Theme.dim : root.fg
-        // md-volume_medium/_low are drawn smaller than neighboring glyphs
-        // (bell, mic) at the same pixel size.
-        font.pixelSize: Theme.size + 1
+        font.pixelSize: Theme.body
         // Every space in this label separates a glyph from a value.
         font.wordSpacing: Theme.glyphGap
     }

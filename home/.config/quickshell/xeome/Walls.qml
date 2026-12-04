@@ -392,7 +392,7 @@ Scope {
                     anchors.centerIn: parent
                     text: "←→  browse     d  dots     ↵  apply     esc  close"
                     color: Theme.dim
-                    font.pixelSize: Theme.size - 3
+                    font.pixelSize: Theme.caption
                 }
             }
         }

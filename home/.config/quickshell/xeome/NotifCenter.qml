@@ -53,7 +53,7 @@ PanelWindow {
                 BarText {
                     Layout.fillWidth: true
                     text: "󰂚  Notifications"
-                    font.pixelSize: Theme.size + 3
+                    font.pixelSize: Theme.title
                     color: Theme.bright
                 }
 
@@ -69,7 +69,7 @@ PanelWindow {
                         id: clearLabel
                         anchors.centerIn: parent
                         text: "󰎟  Clear"
-                        font.pixelSize: Theme.size - 2
+                        font.pixelSize: Theme.body
                     }
 
                     MouseArea {

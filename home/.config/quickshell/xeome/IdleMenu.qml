@@ -24,7 +24,7 @@ Menu {
     BarText {
         Layout.fillWidth: true
         text: root.span < 0 ? "󰾪  Sleep allowed" : root.span === 0 ? "󰅶  Staying awake" : `󰅶  Staying awake · ${root.remaining} left`
-        font.pixelSize: Theme.size - 2
+        font.pixelSize: Theme.body
         color: root.span < 0 ? Theme.dim : Theme.text
     }
 

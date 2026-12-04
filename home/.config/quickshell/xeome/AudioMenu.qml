@@ -81,7 +81,7 @@ Menu {
                 Layout.preferredWidth: 24
                 horizontalAlignment: Text.AlignHCenter
                 text: dev.glyph
-                font.pixelSize: Theme.size + 5
+                font.pixelSize: Theme.body + 5
                 color: dev.muted ? Theme.dim : Theme.text
 
                 MouseArea {
@@ -215,7 +215,7 @@ Menu {
 
         BarText {
             text: root.recorders.length > 0 ? "󰍬  Mic in use by" : "󰍭  Mic not in use"
-            font.pixelSize: Theme.size - 2
+            font.pixelSize: Theme.body
             color: root.recorders.length > 0 ? Theme.text : Theme.dim
         }
 
@@ -229,7 +229,7 @@ Menu {
                 Layout.leftMargin: 22
                 text: root.appName(modelData)
                 elide: Text.ElideRight
-                font.pixelSize: Theme.size - 3
+                font.pixelSize: Theme.caption
                 color: Theme.dim
             }
         }

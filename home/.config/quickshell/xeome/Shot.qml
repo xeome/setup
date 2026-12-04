@@ -267,7 +267,7 @@ Scope {
                         anchors.centerIn: parent
                         text: `${root.modes[root.mode]}  ${Math.round(root.sel.width * root.k)} × ${Math.round(root.sel.height * root.k)}`
                         color: Theme.bright
-                        font.pixelSize: Theme.size - 2
+                        font.pixelSize: Theme.body
                     }
                 }
             }
@@ -357,31 +357,39 @@ Scope {
                     height: row.implicitHeight + 10
                     radius: Theme.radius
 
-                    RowLayout {
+                    // At body size, coordinates and hex on one
+                    // row are wider than the loupe.
+                    ColumnLayout {
                         id: row
 
                         anchors.centerIn: parent
-                        spacing: 8
+                        spacing: 2
 
                         BarText {
+                            Layout.alignment: Qt.AlignHCenter
                             text: `${loupe.px}, ${loupe.py}`
                             color: Theme.bright
-                            font.pixelSize: Theme.size - 2
+                            font.pixelSize: Theme.body
                         }
 
-                        Rectangle {
-                            implicitWidth: 10
-                            implicitHeight: 10
-                            radius: 2
-                            color: picker.hex
-                            border.width: 1
-                            border.color: Theme.line
-                        }
+                        RowLayout {
+                            Layout.alignment: Qt.AlignHCenter
+                            spacing: 8
 
-                        BarText {
-                            text: picker.hex
-                            color: Theme.dim
-                            font.pixelSize: Theme.size - 2
+                            Rectangle {
+                                implicitWidth: 10
+                                implicitHeight: 10
+                                radius: 2
+                                color: picker.hex
+                                border.width: 1
+                                border.color: Theme.line
+                            }
+
+                            BarText {
+                                text: picker.hex
+                                color: Theme.dim
+                                font.pixelSize: Theme.body
+                            }
                         }
                     }
                 }
@@ -481,7 +489,7 @@ Scope {
                         anchors.centerIn: parent
                         text: "drag  region     space  window     tab  mode     t  timer     ↵  capture     esc  cancel"
                         color: Theme.dim
-                        font.pixelSize: Theme.size - 3
+                        font.pixelSize: Theme.caption
                     }
                 }
             }
@@ -572,14 +580,14 @@ Scope {
                     BarText {
                         text: root.shotWhat
                         color: Theme.dim
-                        font.pixelSize: Theme.size - 2
+                        font.pixelSize: Theme.body
                     }
                 }
 
                 BarText {
                     text: "Copied · click to edit"
                     color: Theme.dim
-                    font.pixelSize: Theme.size - 2
+                    font.pixelSize: Theme.body
                 }
             }
 

@@ -31,7 +31,7 @@ BarModule {
         color: root.fg
         // md-speedometer* is drawn shorter than its neighbours, which shows
         // only when it stands alone.
-        font.pixelSize: root.hasBattery ? Theme.size : Theme.size + 2
+        font.pixelSize: root.hasBattery ? Theme.body : Theme.body + 2
         // Every space here separates glyphs or a glyph from the percentage.
         font.wordSpacing: Theme.glyphGap
     }

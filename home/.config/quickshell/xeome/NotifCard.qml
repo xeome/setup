@@ -86,13 +86,13 @@ Surface {
         BarText {
             text: (root.notif?.appName ?? "") + (root.age === "" ? "" : `  ·  ${root.age}`)
             color: Theme.dim
-            font.pixelSize: Theme.size - 3
+            font.pixelSize: Theme.caption
         }
 
         BarText {
             width: parent.width
             text: root.notif?.summary ?? ""
-            font.pixelSize: Theme.size + 3
+            font.pixelSize: Theme.title
             weight: 650
             color: Theme.bright
             elide: Text.ElideRight
@@ -134,7 +134,7 @@ Surface {
                         id: actionLabel
                         anchors.centerIn: parent
                         text: action.modelData.text
-                        font.pixelSize: Theme.size - 2
+                        font.pixelSize: Theme.body
                     }
 
                     MouseArea {
@@ -167,7 +167,7 @@ Surface {
         BarText {
             anchors.centerIn: parent
             text: "✕"
-            font.pixelSize: Theme.size - 2
+            font.pixelSize: Theme.body - 2
             color: closeMa.containsMouse ? Theme.text : Theme.dim
         }
 

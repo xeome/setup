@@ -153,7 +153,7 @@ PanelWindow {
             Layout.leftMargin: 4
             text: `${Qt.formatDateTime(clock.date, "dddd · d MMMM")} · week ${Calc.isoWeek(clock.date)}`
             color: "{{ palette.dark.dim | upper }}"
-            font.pixelSize: Theme.size + 4
+            font.pixelSize: Theme.title
             font.letterSpacing: 1
         }
 
@@ -193,7 +193,7 @@ PanelWindow {
                 BarText {
                     text: Qt.formatDateTime(clock.date, "MMMM")
                     color: Theme.dim
-                    font.pixelSize: Theme.size - 1
+                    font.pixelSize: Theme.body
                 }
 
                 Num {
@@ -223,7 +223,7 @@ PanelWindow {
                             text: modelData
                             color: today ? Theme.bright : Theme.dim
                             weight: today ? 650 : Theme.weight
-                            font.pixelSize: Theme.size - 3
+                            font.pixelSize: Theme.caption
 
                             Rectangle {
                                 visible: day.today
@@ -304,7 +304,7 @@ PanelWindow {
                         text: `Now playing · ${root.player?.identity ?? ""}`
                         color: Theme.dim
                         elide: Text.ElideRight
-                        font.pixelSize: Theme.size - 3
+                        font.pixelSize: Theme.caption
                     }
 
                     BarText {
@@ -314,7 +314,7 @@ PanelWindow {
                         color: Theme.bright
                         weight: 650
                         elide: Text.ElideRight
-                        font.pixelSize: Theme.size + 3
+                        font.pixelSize: Theme.title
                     }
 
                     BarText {
@@ -394,7 +394,7 @@ PanelWindow {
                 y: history.pad
                 text: "CPU · 60 s"
                 color: Theme.dim
-                font.pixelSize: Theme.size - 3
+                font.pixelSize: Theme.caption
             }
 
             Grid {
@@ -494,7 +494,7 @@ PanelWindow {
                 Layout.alignment: Qt.AlignHCenter
                 text: rt.label
                 color: Theme.dim
-                font.pixelSize: Theme.size - 3
+                font.pixelSize: Theme.caption
             }
         }
     }

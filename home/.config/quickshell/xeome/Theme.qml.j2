@@ -89,8 +89,11 @@ Singleton {
     // is narrow and the fallback glyphs narrower, so the two touched.
     readonly property int glyphGap: 3
     // Scaled per machine by TEXT_SCALE (hyprland.lua, from MACHINES in infra/data.py).
-    readonly property int size: Math.round(14 * (Number(Quickshell.env("TEXT_SCALE")) || 1))
-    // Every ordinary label inherits this; only 450 body, 650 headings and 700
-    // active are set locally.
+    // Icon glyphs are offsets of body.
+    readonly property int body: Math.round(14 * (Number(Quickshell.env("TEXT_SCALE")) || 1))
+    readonly property int caption: Math.round(body * 0.8)
+    readonly property int title: Math.round(body * 1.2)
+    // Every ordinary label inherits this; only 450 (secondary lines), 650
+    // (headings) and 700 (active) are set locally.
     readonly property int weight: 550
 }

@@ -13,7 +13,7 @@ Text {
 
     color: Theme.text
     font.family: Theme.family
-    font.pixelSize: Theme.size
+    font.pixelSize: Theme.body
     font.weight: weight
     font.variableAxes: ({
             wght: weight

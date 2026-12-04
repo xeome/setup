@@ -40,14 +40,14 @@ Rectangle {
             Layout.fillWidth: true
             text: root.label
             elide: Text.ElideRight
-            font.pixelSize: Theme.size - 2
+            font.pixelSize: Theme.body
             color: root.current ? Theme.bright : Theme.text
         }
 
         BarText {
             visible: root.suffix !== ""
             text: root.suffix
-            font.pixelSize: Theme.size - 2
+            font.pixelSize: Theme.body
             color: root.current ? Theme.text : Theme.dim
         }
     }
