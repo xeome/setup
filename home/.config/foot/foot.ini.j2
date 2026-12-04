@@ -31,8 +31,6 @@ cursor={{ palette.dark.panel[1:] }} {{ palette.dark.bright[1:] }}
 selection-foreground={{ palette.dark.ground[1:] }}
 selection-background={{ palette.dark.text[1:] }}
 
-# regular0 is `rule`, not a true black, because the background is already
-# near-black.
 {%- for c in term.dark.normal.values() %}
 regular{{ loop.index0 }}={{ c[1:] }}
 {%- endfor %}

@@ -28,6 +28,16 @@ def colours(node, name):
             yield from colours(v, f"{name}.{k}")
 
 
+def luminance(h):
+    c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    r, g, b = [x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+lo, hi = sorted([luminance(data.TERMINAL["dark"]["normal"]["black"]), luminance(data.PALETTE["dark"]["panel"])])
+ratio = (hi + 0.05) / (lo + 0.05)
+assert 1.5 <= ratio <= 2.0, f"dark colour 0 on the terminal background is {ratio:.2f}:1"
+
 OPAQUE, SHEER = {}, {}
 for name, h in [*colours(data.PALETTE, "PALETTE"), *colours(data.TERMINAL, "TERMINAL"),
                 *colours(data.CONSOLE, "CONSOLE")]:

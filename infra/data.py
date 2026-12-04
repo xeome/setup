@@ -82,11 +82,11 @@ _DARK = PALETTE["dark"]
 
 # The terminals' colours (ghostty, alacritty, foot), Caffeine's hues:
 # https://github.com/crynta/terax-ai src/modules/theme/themes/caffeine.ts
-# Dark's black is `rule`, not a true black, because the background is already
-# near-black.
+# Not a true black: the background is already near-black, and text in colour 0
+# must stay faintly visible (tools/data.test.py holds it at 1.5-2:1).
 TERMINAL = {
     "dark": {
-        "normal": {"black": _DARK["rule"], "red": "#e06c75", "green": "#b5c98f", "yellow": "#ffd9a0",
+        "normal": {"black": "#3a3b3f", "red": "#e06c75", "green": "#b5c98f", "yellow": "#ffd9a0",
                    "blue": "#8fb0d9", "magenta": "#cba6c9", "cyan": "#88c0c8", "white": _DARK["text"]},
         "bright": {"black": _DARK["dim"], "red": "#ff8a93", "green": "#c9dba8", "yellow": "#ffe6c4",
                    "blue": "#a9c3e0", "magenta": "#ddc0db", "cyan": "#a4d4da", "white": _DARK["bright"]},

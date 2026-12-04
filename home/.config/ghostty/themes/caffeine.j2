@@ -6,8 +6,6 @@
 # config. The hues are TERMINAL in infra/data.py, which alacritty's
 # caffeine.toml and foot.ini read too.
 
-# Slot 0 is `rule`, not a true black, because the background is already
-# near-black.
 {%- for c in ansi("dark") %}
 palette = {{ loop.index0 }}={{ c }}
 {%- endfor %}
