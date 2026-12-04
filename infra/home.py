@@ -52,7 +52,10 @@ def drops_font_family(text):
     """vicinae's settings.json without font.normal.family, which its GUI writes
     and which hides Vicinae's default family ("auto", its bundled Inter).
     Edited as text, like imports_managed, so the comment header and everything
-    else stay byte for byte."""
+    else stay byte for byte.
+    A hand-added // comment elsewhere passes untouched but one in a font file stops."""
+    if '"font"' not in text:
+        return text
     decode, space = json.JSONDecoder().raw_decode, re.compile(r"\s*")
 
     def members(i):
@@ -476,6 +479,13 @@ if __name__ == "__main__":
     assert jsonc(drops_font_family('{\n   ' + only + ',\n   ' + theme + '\n}\n')) == {"theme": {"dark": {"name": "graphite"}}}
     assert drops_font_family(no_font) is no_font
     assert drops_font_family(no_family) is no_family
+    mine = '{ // mine\n   ' + theme + '\n}\n'
+    assert drops_font_family(mine) is mine
+    try:
+        drops_font_family('{ // mine\n   ' + override + '\n}\n')
+        raise AssertionError("a font block that can't be read went through")
+    except json.JSONDecodeError:
+        pass
     assert jsonc(drops_font_family('{\n   ' + provider + ',\n   ' + override + '\n}\n')) == {
         "providers": {"x": {"preferences": {"family": "keep"}}}, "font": {"rendering": "native"}}
     assert jsonc(vicinae_settings(desktop)) == want
