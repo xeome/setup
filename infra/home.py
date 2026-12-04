@@ -525,4 +525,25 @@ if __name__ == "__main__":
     finally:
         for host in made_up:
             del data.MACHINES[host]
+    # hyprlock's label sizes are the bar's (Theme.qml.j2) in points: Pango reads font_size at 96 dpi.
+    lock_tpl = (ROOT / "home/.config/hypr/hyprlock.conf.j2").read_text()
+    for host, m in data.MACHINES.items():
+        body = round(14 * m["text_scale"])
+        caption, title = round(round(body * 0.8) * 0.75), round(round(body * 1.2) * 0.75)
+        body = round(body * 0.75)
+        doto = (150, "Doto @ROND=100,wght=900")
+        want = {"%H": doto, "%M": doto, "%d %b": (title, "Inter Variable @wght=650"),
+                "--title": (title, "Inter Variable @wght=650"), "weather.sh": (body, "Inter Variable @wght=550"),
+                "infonlock": (body, "Inter Variable @wght=550"), "--artist": (body, "Inter Variable @wght=550"),
+                "--length": (caption, "Inter Variable @wght=550"), "--source": (caption, "Inter Variable @wght=550"),
+                "--album": (caption, "Inter Variable @wght=550"), "--status": (14, "Inter Variable @wght=550")}
+        got, fields = {}, []
+        for kind, block in re.findall(r"^(label|input-field) \{\n(.*?)^\}", renderer(host, home)(lock_tpl).decode(), re.M | re.S):
+            props = dict(re.findall(r"^\s*(\w+) = (.*)$", block, re.M))
+            if kind == "input-field":
+                fields.append(props["font_family"])
+            else:
+                got[next(k for k in want if k in props["text"])] = (int(props["font_size"]), props["font_family"])
+        assert got == want, (host, got)
+        assert fields == ["Inter Variable @wght=550"], (host, fields)
     print("home OK")
