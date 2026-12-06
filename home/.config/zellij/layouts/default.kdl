@@ -1,7 +1,6 @@
 // The bar is the same in default.swap.kdl.
 layout {
     default_tab_template {
-        children
         pane size=1 borderless=true {
             plugin location="file:~/.local/share/zellij/plugins/zjstatus.wasm" {
                 // Colours are the terminal's, so the bar turns light with the terminal.
@@ -9,22 +8,23 @@ layout {
                 format_right "{command_host}#[fg=8]{session}{command_battery}#[fg=8] · {command_clock}"
                 format_space ""
 
-                mode_locked "#[fg=3]LOCKED  "
-                mode_resize "#[fg=3]RESIZE  "
-                mode_pane "#[fg=3]PANE  "
-                mode_tab "#[fg=3]TAB  "
-                mode_scroll "#[fg=3]SCROLL  "
-                mode_enter_search "#[fg=3]ENTER SEARCH  "
-                mode_search "#[fg=3]SEARCH  "
-                mode_rename_tab "#[fg=3]RENAME TAB  "
-                mode_rename_pane "#[fg=3]RENAME PANE  "
-                mode_session "#[fg=3]SESSION  "
-                mode_move "#[fg=3]MOVE  "
-                mode_prompt "#[fg=3]PROMPT  "
-                mode_tmux "#[fg=3]TMUX  "
+                mode_locked "#[fg=3,reverse,bold] LOCKED #[fg=8]  "
+                mode_resize "#[fg=3,reverse,bold] RESIZE #[fg=8]  "
+                mode_pane "#[fg=3,reverse,bold] PANE #[fg=8]  "
+                mode_tab "#[fg=3,reverse,bold] TAB #[fg=8]  "
+                mode_scroll "#[fg=3,reverse,bold] SCROLL #[fg=8]  "
+                mode_enter_search "#[fg=3,reverse,bold] ENTER SEARCH #[fg=8]  "
+                mode_search "#[fg=3,reverse,bold] SEARCH #[fg=8]  "
+                mode_rename_tab "#[fg=3,reverse,bold] RENAME TAB #[fg=8]  "
+                mode_rename_pane "#[fg=3,reverse,bold] RENAME PANE #[fg=8]  "
+                mode_session "#[fg=3,reverse,bold] SESSION #[fg=8]  "
+                mode_move "#[fg=3,reverse,bold] MOVE #[fg=8]  "
+                mode_prompt "#[fg=3,reverse,bold] PROMPT #[fg=8]  "
+                mode_tmux "#[fg=3,reverse,bold] TMUX #[fg=8]  "
 
-                tab_normal "#[fg=8]{name} "
-                tab_active "#[fg=15,bold]{name} "
+                tab_normal "#[fg=8]{name}"
+                tab_active "#[fg=15,bold]{name}"
+                tab_separator "#[fg=8] │ "
 
                 // A widget that prints nothing draws nothing, its " · " included.
                 command_host_command "sh -c 'printenv SSH_CONNECTION >/dev/null && uname -n | cut -d. -f1'"
@@ -43,5 +43,6 @@ layout {
                 command_clock_interval "1"
             }
         }
+        children
     }
 }
