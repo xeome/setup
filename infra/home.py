@@ -147,7 +147,8 @@ MERGES = {
 # config it now writes. Deleting a file from home/ leaves it in ~ unless its
 # directory is exact: list it here until every machine has applied.
 RETIRED = (".local/bin/sessionizer", ".local/share/sessionizer",
-           ".config/zellij/config.kdl.bak", ".config/zellij/config.kdl.bak.1")
+           ".config/zellij/config.kdl.bak", ".config/zellij/config.kdl.bak.1",
+           ".local/share/gpg-key.asc.age")
 
 
 def sources(root=ROOT):
