@@ -143,10 +143,11 @@ MERGES = {
     # Equibop runs Equicord, a Vencord fork that keeps enabledThemes in the same place.
     ".config/equibop/settings/settings.json": enables_theme,
 }
-# Paths this repo once wrote and no longer has. Deleting a file from home/
-# leaves it in ~ unless its directory is exact: list it here until every
-# machine has applied.
-RETIRED = (".local/bin/sessionizer", ".local/share/sessionizer")
+# Paths this repo once wrote and no longer has, and stale files left beside a
+# config it now writes. Deleting a file from home/ leaves it in ~ unless its
+# directory is exact: list it here until every machine has applied.
+RETIRED = (".local/bin/sessionizer", ".local/share/sessionizer",
+           ".config/zellij/config.kdl.bak", ".config/zellij/config.kdl.bak.1")
 
 
 def sources(root=ROOT):
@@ -546,4 +547,10 @@ if __name__ == "__main__":
                 got[next(k for k in want if k in props["text"])] = (int(props["font_size"]), props["font_family"])
         assert got == want, (host, got)
         assert fields == ["Inter Variable @wght=550"], (host, fields)
+    # default.kdl and default.swap.kdl each hold a copy of the zjstatus block.
+    zjstatus = [[line.strip() for line in re.search(
+        r'^( *)plugin location="file:~/.local/share/zellij/plugins/zjstatus\.wasm" \{\n(.*?)^\1\}',
+        (ROOT / "home/.config/zellij/layouts" / name).read_text(), re.M | re.S)[2].splitlines()]
+        for name in ("default.kdl", "default.swap.kdl")]
+    assert zjstatus[0] == zjstatus[1], "zjstatus block differs between default.kdl and default.swap.kdl"
     print("home OK")

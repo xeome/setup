@@ -23,9 +23,9 @@ def entries():
 
 
 def install(entry, home):
-    """Puts entry's member at its target under home. The sha256 is checked
-    before the archive is opened, and the member replaces the target in one
-    rename, so a running copy keeps its old inode."""
+    """The sha256 is checked before the archive is opened or a directory made,
+    and the file replaces the target in one rename, so a running copy keeps
+    its old inode."""
     target = pathlib.Path(home) / entry["target"]
     url = entry["url"].format(version=entry["version"])
     with tempfile.TemporaryDirectory() as tmp:
@@ -35,12 +35,17 @@ def install(entry, home):
         got = hashlib.sha256(archive.read_bytes()).hexdigest()
         if got != entry["sha256"]:
             raise ValueError(f"{url}: sha256 {got}, pinned {entry['sha256']}")
+        target.parent.mkdir(parents=True, exist_ok=True)
         # In the target's directory: /tmp is another filesystem, and a rename across them fails.
         fd, part = tempfile.mkstemp(dir=target.parent)
         try:
-            with tarfile.open(archive) as tar, os.fdopen(fd, "wb") as out:
-                shutil.copyfileobj(tar.extractfile(entry["member"]), out)
-            os.chmod(part, 0o755)
+            with os.fdopen(fd, "wb") as out:
+                if "member" in entry:
+                    with tarfile.open(archive) as tar:
+                        shutil.copyfileobj(tar.extractfile(entry["member"]), out)
+                else:
+                    out.write(archive.read_bytes())
+            os.chmod(part, 0o755 if "member" in entry else 0o644)
             os.replace(part, target)
         except BaseException:
             os.unlink(part)
@@ -108,5 +113,23 @@ elif __name__ == "__main__":
         assert stat.S_IMODE(target.stat().st_mode) == 0o755, oct(target.stat().st_mode)
         assert target.stat().st_ino != old, "the install wrote in place"
         assert os.listdir(target.parent) == ["tool"], os.listdir(target.parent)
+
+        wasm = tmp / "plugin-1.0.wasm"
+        wasm.write_bytes(b"plugin bytes")
+        bare = {"version": "1.0", "url": f"file://{tmp}/plugin-{{version}}.wasm",
+                "target": ".local/share/x/plugins/p.wasm", "sha256": "0" * 64}
+        try:
+            install(bare, home)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("a bare file with a wrong sha256 installed")
+        assert not (home / ".local/share").exists(), "a wrong sha256 left a directory behind"
+        bare["sha256"] = hashlib.sha256(wasm.read_bytes()).hexdigest()
+        install(bare, home)
+        plugin = home / bare["target"]
+        assert plugin.read_bytes() == b"plugin bytes", plugin.read_bytes()
+        assert stat.S_IMODE(plugin.stat().st_mode) == 0o644, oct(plugin.stat().st_mode)
+        assert os.listdir(plugin.parent) == ["p.wasm"], os.listdir(plugin.parent)
         assert not (tmp / "real-home").exists(), "the install ignored its home"
     print("releases OK")
