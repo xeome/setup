@@ -548,10 +548,9 @@ if __name__ == "__main__":
                 got[next(k for k in want if k in props["text"])] = (int(props["font_size"]), props["font_family"])
         assert got == want, (host, got)
         assert fields == ["Inter Variable @wght=550"], (host, fields)
-    # default.kdl and default.swap.kdl each hold a copy of the zjstatus block.
-    zjstatus = [[line.strip() for line in re.search(
-        r'^( *)plugin location="file:~/.local/share/zellij/plugins/zjstatus\.wasm" \{\n(.*?)^\1\}',
+    template = [[line.strip() for line in re.search(
+        r'^( *)(?:default_tab_template|tab_template name="ui") \{\n(.*?)^\1\}',
         (ROOT / "home/.config/zellij/layouts" / name).read_text(), re.M | re.S)[2].splitlines()]
         for name in ("default.kdl", "default.swap.kdl")]
-    assert zjstatus[0] == zjstatus[1], "zjstatus block differs between default.kdl and default.swap.kdl"
+    assert template[0] == template[1], "tab template differs between default.kdl and default.swap.kdl"
     print("home OK")
