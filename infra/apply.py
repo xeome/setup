@@ -71,7 +71,6 @@ home.gated("fonts", gates["fonts"], HOME,
 
 # Every apply: each of these does nothing when there is nothing to do.
 run("qt5ct, qt6ct and Kvantum follow gsettings", ROOT / "home/.local/bin/qt-theme")
-run("Import the git signing key", "bash", ROOT / "infra/scripts/import-gpg-key.sh")
 run("Link Zen's profiles", "bash", ROOT / "infra/scripts/link-zen-chrome.sh")
 
 if reload_units:

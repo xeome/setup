@@ -1,7 +1,10 @@
 [user]
     name       = {{ user("name") | quote }}
     email      = {{ user("email") | quote }}
-    signingkey = "3E4E41CBA53A8BEB"
+    signingkey = "key::ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCXOZ5qKtAUir83qlEaNbYXy2Vh7mOOx1mW6jIYW+gGd7EX9sp6pmqyg+UxDj4yDOh4hyQV8HWG4GY0OUwYniyvZSE98il9nX7Wln4GXXAPKGDYZEq+Dv9YtGkJ0y3B/YTBjpkK8EaYOieY//uQ7C8XK9pyTXrDGYMWOQRGK+NZj0Jk2bbgUiE+pYEiiJLczzWD+lC/xaUuEVsgDIZxAoj0j1bggTzm53IBjhHQffHy+Q51B8sWhFDyL9oBqROKWlLx6VV+OOBQ4C7VxdljEL38524Mt3n0VrCEx6S4ii06Klpt1JDY6RHr+w/wLCJUywDSl1gGQ2C7rM6altJED2B/XhNYZNSIUqpFWAXEaTdnaCnUjD5i0+7NWSciZbt2CltlgLHzg/lM+VMDUAeCOpuC8EmcXvSUKvpnVkQ9SB5rzAOufLwDzc6YPi3S7UGmhCxMqX+RWa34aOjejGSOTDgqtE9r4vz0CckiHXXpfSdxtWm3gc8FtPUhmU/+zJKkiSs="
+
+[gpg]
+    format = ssh
 
 [commit]
     gpgsign = true

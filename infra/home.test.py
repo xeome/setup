@@ -24,7 +24,7 @@ with tempfile.TemporaryDirectory() as tmp:
     state.mkdir(parents=True)
     for key in ("name", "email"):
         (state / key).write_text("fixture\n")
-    for rel in ("home/.local/bin/qt-theme", "infra/scripts/import-gpg-key.sh", "infra/scripts/link-zen-chrome.sh"):
+    for rel in ("home/.local/bin/qt-theme", "infra/scripts/link-zen-chrome.sh"):
         script = root / rel
         script.parent.mkdir(parents=True, exist_ok=True)
         script.write_text(f"#!/bin/sh\nprintf '%s\\n' {script.name} >> {shlex.quote(str(order))}\n")
@@ -76,7 +76,7 @@ runpy.run_path({str(INFRA / "apply.py")!r})
         if at_reload is not None:
             assert events[-1:] == ["daemon-reload"], f"{label}: reload did not run last: {events!r}"
             events = events[:-1]
-        assert sorted(events) == ["import-gpg-key.sh", "link-zen-chrome.sh", "qt-theme"], events
+        assert sorted(events) == ["link-zen-chrome.sh", "qt-theme"], events
         if fail_reload:
             output = result.stdout + result.stderr
             assert result.returncode != 0, f"{label}: apply unexpectedly succeeded\n{output}"

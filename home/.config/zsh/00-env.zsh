@@ -9,7 +9,6 @@ export PAGER="most"
 export LC_ALL="en_US.UTF-8"
 export LANG="en_US.UTF-8"
 export LANGUAGE="en_US.UTF-8"
-export GPG_TTY="$(tty)"
 export SSH_AUTH_SOCK="/run/user/$UID/rbw/ssh-agent-socket"
 export SOPS_AGE_KEY_CMD="rbw get age-key"
 
