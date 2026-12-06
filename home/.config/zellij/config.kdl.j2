@@ -1,0 +1,31 @@
+// Only what differs from zellij's defaults; `zellij setup --dump-config` shows the rest.
+show_startup_tips false
+
+// zellij picks one from the colour scheme the terminal reports (mode 2031),
+// so the frames follow theme-toggle with the rest of the desktop.
+theme_dark "graphite-dark"
+theme_light "graphite-light"
+
+// Selection backgrounds are `rule`: zellij takes no alpha, and `sel` is translucent.
+themes {
+{%- for mode in ("dark", "light") %}
+{%- set p = palette[mode] %}
+{%- set emphases = 'emphasis_0 "%s"; emphasis_1 "%s"; emphasis_2 "%s"; emphasis_3 "%s";' % (p.warm, p.bright, p.success, p.hot) %}
+    graphite-{{ mode }} {
+        text_unselected { base "{{ p.text }}"; background "{{ p.panel }}"; {{ emphases }} }
+        text_selected { base "{{ p.bright }}"; background "{{ p.rule }}"; {{ emphases }} }
+        ribbon_unselected { base "{{ p.dim }}"; background "{{ p.panel }}"; {{ emphases }} }
+        ribbon_selected { base "{{ p.bright }}"; background "{{ p.rule }}"; {{ emphases }} }
+        table_title { base "{{ p.bright }}"; background "{{ p.panel }}"; {{ emphases }} }
+        table_cell_unselected { base "{{ p.text }}"; background "{{ p.panel }}"; {{ emphases }} }
+        table_cell_selected { base "{{ p.bright }}"; background "{{ p.rule }}"; {{ emphases }} }
+        list_unselected { base "{{ p.text }}"; background "{{ p.panel }}"; {{ emphases }} }
+        list_selected { base "{{ p.bright }}"; background "{{ p.rule }}"; {{ emphases }} }
+        frame_unselected { base "{{ p.dim }}"; background "{{ p.panel }}"; {{ emphases }} }
+        frame_selected { base "{{ p.bright }}"; background "{{ p.panel }}"; {{ emphases }} }
+        frame_highlight { base "{{ p.warm }}"; background "{{ p.panel }}"; {{ emphases }} }
+        exit_code_success { base "{{ p.success }}"; background "{{ p.panel }}"; {{ emphases }} }
+        exit_code_error { base "{{ p.hot }}"; background "{{ p.panel }}"; {{ emphases }} }
+    }
+{%- endfor %}
+}

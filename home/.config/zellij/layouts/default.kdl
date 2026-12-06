@@ -1,0 +1,47 @@
+// The bar is the same in default.swap.kdl.
+layout {
+    default_tab_template {
+        children
+        pane size=1 borderless=true {
+            plugin location="file:~/.local/share/zellij/plugins/zjstatus.wasm" {
+                // Colours are the terminal's, so the bar turns light with the terminal.
+                format_left "{mode}{tabs}"
+                format_right "{command_host}#[fg=8]{session}{command_battery}#[fg=8] · {command_clock}"
+                format_space ""
+
+                mode_locked "#[fg=3]LOCKED  "
+                mode_resize "#[fg=3]RESIZE  "
+                mode_pane "#[fg=3]PANE  "
+                mode_tab "#[fg=3]TAB  "
+                mode_scroll "#[fg=3]SCROLL  "
+                mode_enter_search "#[fg=3]ENTER SEARCH  "
+                mode_search "#[fg=3]SEARCH  "
+                mode_rename_tab "#[fg=3]RENAME TAB  "
+                mode_rename_pane "#[fg=3]RENAME PANE  "
+                mode_session "#[fg=3]SESSION  "
+                mode_move "#[fg=3]MOVE  "
+                mode_prompt "#[fg=3]PROMPT  "
+                mode_tmux "#[fg=3]TMUX  "
+
+                tab_normal "#[fg=8]{name} "
+                tab_active "#[fg=15,bold]{name} "
+
+                // A widget that prints nothing draws nothing, its " · " included.
+                command_host_command "sh -c 'printenv SSH_CONNECTION >/dev/null && uname -n | cut -d. -f1'"
+                command_host_format "#[fg=15]{stdout}#[fg=8] · "
+                command_host_interval "0"
+                command_host_hideonemptystdout "true"
+
+                command_battery_command "sh -c 'cat /sys/class/power_supply/BAT*/capacity | head -n 1'"
+                command_battery_format "#[fg=8] · 󰁹 {stdout}%"
+                command_battery_interval "30"
+                command_battery_hideonemptystdout "true"
+
+                // Not the datetime widget: it reads the time in UTC, not the local zone.
+                command_clock_command "date +%H:%M"
+                command_clock_format "#[fg=15]{stdout}"
+                command_clock_interval "1"
+            }
+        }
+    }
+}

@@ -1,0 +1,144 @@
+// zellij's default swap layouts, as `zellij setup --dump-swap-layout compact`
+// prints them: their pane counts include the one bar, not tab-bar and status-bar.
+// The bar is the same as in default.kdl.
+tab_template name="ui" {
+    children
+    pane size=1 borderless=true {
+        plugin location="file:~/.local/share/zellij/plugins/zjstatus.wasm" {
+            // Colours are the terminal's, so the bar turns light with the terminal.
+            format_left "{mode}{tabs}"
+            format_right "{command_host}#[fg=8]{session}{command_battery}#[fg=8] · {command_clock}"
+            format_space ""
+
+            mode_locked "#[fg=3]LOCKED  "
+            mode_resize "#[fg=3]RESIZE  "
+            mode_pane "#[fg=3]PANE  "
+            mode_tab "#[fg=3]TAB  "
+            mode_scroll "#[fg=3]SCROLL  "
+            mode_enter_search "#[fg=3]ENTER SEARCH  "
+            mode_search "#[fg=3]SEARCH  "
+            mode_rename_tab "#[fg=3]RENAME TAB  "
+            mode_rename_pane "#[fg=3]RENAME PANE  "
+            mode_session "#[fg=3]SESSION  "
+            mode_move "#[fg=3]MOVE  "
+            mode_prompt "#[fg=3]PROMPT  "
+            mode_tmux "#[fg=3]TMUX  "
+
+            tab_normal "#[fg=8]{name} "
+            tab_active "#[fg=15,bold]{name} "
+
+            // A widget that prints nothing draws nothing, its " · " included.
+            command_host_command "sh -c 'printenv SSH_CONNECTION >/dev/null && uname -n | cut -d. -f1'"
+            command_host_format "#[fg=15]{stdout}#[fg=8] · "
+            command_host_interval "0"
+            command_host_hideonemptystdout "true"
+
+            command_battery_command "sh -c 'cat /sys/class/power_supply/BAT*/capacity | head -n 1'"
+            command_battery_format "#[fg=8] · 󰁹 {stdout}%"
+            command_battery_interval "30"
+            command_battery_hideonemptystdout "true"
+
+            // Not the datetime widget: it reads the time in UTC, not the local zone.
+            command_clock_command "date +%H:%M"
+            command_clock_format "#[fg=15]{stdout}"
+            command_clock_interval "1"
+        }
+    }
+}
+
+swap_tiled_layout name="vertical" {
+    ui max_panes=4 {
+        pane split_direction="vertical" {
+            pane
+            pane { children; }
+        }
+    }
+    ui max_panes=7 {
+        pane split_direction="vertical" {
+            pane { children; }
+            pane { pane; pane; pane; pane; }
+        }
+    }
+    ui max_panes=11 {
+        pane split_direction="vertical" {
+            pane { children; }
+            pane { pane; pane; pane; pane; }
+            pane { pane; pane; pane; pane; }
+        }
+    }
+}
+
+swap_tiled_layout name="horizontal" {
+    ui max_panes=3 {
+        pane
+        pane
+    }
+    ui max_panes=7 {
+        pane {
+            pane split_direction="vertical" { children; }
+            pane split_direction="vertical" { pane; pane; pane; pane; }
+        }
+    }
+    ui max_panes=11 {
+        pane {
+            pane split_direction="vertical" { children; }
+            pane split_direction="vertical" { pane; pane; pane; pane; }
+            pane split_direction="vertical" { pane; pane; pane; pane; }
+        }
+    }
+}
+
+swap_tiled_layout name="stacked" {
+    ui min_panes=3 {
+        pane stacked=true { children; }
+    }
+}
+
+swap_tiled_layout name="half-stacked" {
+    ui min_panes=4 {
+        pane split_direction="vertical" {
+            pane
+            pane stacked=true { children; }
+        }
+    }
+}
+
+swap_floating_layout name="staggered" {
+    floating_panes
+}
+
+swap_floating_layout name="enlarged" {
+    floating_panes max_panes=10 {
+        pane { x "5%"; y 1; width "90%"; height "90%"; }
+        pane { x "5%"; y 2; width "90%"; height "90%"; }
+        pane { x "5%"; y 3; width "90%"; height "90%"; }
+        pane { x "5%"; y 4; width "90%"; height "90%"; }
+        pane { x "5%"; y 5; width "90%"; height "90%"; }
+        pane { x "5%"; y 6; width "90%"; height "90%"; }
+        pane { x "5%"; y 7; width "90%"; height "90%"; }
+        pane { x "5%"; y 8; width "90%"; height "90%"; }
+        pane { x "5%"; y 9; width "90%"; height "90%"; }
+        pane { x 10; y 10; width "90%"; height "90%"; }
+    }
+}
+
+swap_floating_layout name="spread" {
+    floating_panes max_panes=1 {
+        pane {y "50%"; x "50%"; }
+    }
+    floating_panes max_panes=2 {
+        pane { x "1%"; y "25%"; width "45%"; }
+        pane { x "50%"; y "25%"; width "45%"; }
+    }
+    floating_panes max_panes=3 {
+        pane { y "55%"; width "45%"; height "45%"; }
+        pane { x "1%"; y "1%"; width "45%"; }
+        pane { x "50%"; y "1%"; width "45%"; }
+    }
+    floating_panes max_panes=4 {
+       pane { x "1%"; y "55%"; width "45%"; height "45%"; }
+       pane { x "50%"; y "55%"; width "45%"; height "45%"; }
+       pane { x "1%"; y "1%"; width "45%"; height "45%"; }
+       pane { x "50%"; y "1%"; width "45%"; height "45%"; }
+   }
+}
