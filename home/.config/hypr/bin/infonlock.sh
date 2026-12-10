@@ -1,27 +1,25 @@
 #!/bin/bash
-# Hotspot and battery status for the lock screen (hyprlock.conf).
+# Network and battery glyphs for the lock screen's top right (hyprlock.conf).
 
 bat=/sys/class/power_supply/BAT0
+out=()
 
-if pgrep -x create_ap >/dev/null; then
-	hotspot="󱜠"
+pgrep -x create_ap >/dev/null && out+=("󱜠")
+for i in /sys/class/net/*; do
+	[ "$(<"$i/operstate")" = up ] || continue
+	if [ -d "$i/wireless" ]; then out+=("󰖩"); else out+=("󰈀"); fi
+	break
+done
+
+# Machines without a battery show only the network.
+if [ -r "$bat/capacity" ]; then
+	percentage=$(<"$bat/capacity")
+	icons=("󰂃" "󰁺" "󰁻" "󰁼" "󰁽" "󰁾" "󰁿" "󰂀" "󰂁" "󰁹")
+	index=$((percentage / 10))
+	[ "$index" -gt 9 ] && index=9
+	icon=${icons[index]}
+	[ "$(<"$bat/status")" = "Charging" ] && icon="󰂄"
+	out+=("$icon $percentage%")
 fi
 
-# Machines without a battery show only the hotspot.
-if [ ! -r "$bat/capacity" ]; then
-	echo "$hotspot"
-	exit
-fi
-
-percentage=$(<"$bat/capacity")
-icons=("󰂃" "󰁺" "󰁻" "󰁼" "󰁽" "󰁾" "󰁿" "󰂀" "󰂁" "󰁹")
-index=$((percentage / 10))
-if [ "$index" -gt 9 ]; then
-	index=9
-fi
-icon=${icons[index]}
-if [ "$(<"$bat/status")" = "Charging" ]; then
-	icon="󰂄"
-fi
-
-echo "$hotspot" "$percentage% $icon"
+echo "${out[*]}"

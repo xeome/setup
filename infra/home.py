@@ -530,15 +530,11 @@ if __name__ == "__main__":
     # hyprlock's label sizes are the bar's (Theme.qml.j2) in points: Pango reads font_size at 96 dpi.
     lock_tpl = (ROOT / "home/.config/hypr/hyprlock.conf.j2").read_text()
     for host, m in data.MACHINES.items():
-        body = round(14 * m["text_scale"])
-        caption, title = round(round(body * 0.8) * 0.75), round(round(body * 1.2) * 0.75)
-        body = round(body * 0.75)
-        clock = (150, "Inter Variable @wght=300")
-        want = {"%H": clock, "%M": clock, "%d %b": (title, "Inter Variable @wght=650"),
-                "--title": (title, "Inter Variable @wght=650"), "weather.sh": (body, "Inter Variable @wght=550"),
-                "infonlock": (body, "Inter Variable @wght=550"), "--artist": (body, "Inter Variable @wght=550"),
-                "--length": (caption, "Inter Variable @wght=550"), "--source": (caption, "Inter Variable @wght=550"),
-                "--album": (caption, "Inter Variable @wght=550"), "--status": (14, "Inter Variable @wght=550")}
+        ts = m["text_scale"]
+        body = round(round(14 * ts) * 0.75)
+        want = {"$TIME": (round(96 * ts), "Inter Variable @wght=300"), "%A": (round(11 * ts), "Inter Variable @wght=400"),
+                "infonlock": (body, "Inter Variable @wght=500"), "--initial": (round(13.5 * ts), "Inter Variable @wght=400"),
+                "--name": (body, "Inter Variable @wght=500"), "--pill": (body, "Inter Variable @wght=400")}
         got, fields = {}, []
         for kind, block in re.findall(r"^(label|input-field) \{\n(.*?)^\}", renderer(host, home)(lock_tpl).decode(), re.M | re.S):
             props = dict(re.findall(r"^\s*(\w+) = (.*)$", block, re.M))

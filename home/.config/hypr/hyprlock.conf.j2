@@ -17,137 +17,85 @@ background {
     color = {{ rgba(palette.dark.ground) }}
 }
 
-# Widgets on every monitor anchor to the centre, so the stack keeps its spacing
-# at any height. Offsets are tuned at 1080p.
-#
-# The clock is Inter at weight 300.
-# hyprlock hands font_family to pango_font_description_from_string, which
-# reads the axes after the @.
-# Other labels use the bar's caption, body and title (Theme.qml.j2), in its
-# family and weights. Pango reads font_size as points at 96 dpi.
-{%- set body_px = (14 * m.text_scale) | round | int %}
-{%- set caption = ((body_px * 0.8) | round * 0.75) | round | int %}
-{%- set title = ((body_px * 1.2) | round * 0.75) | round | int %}
-{%- set body = (body_px * 0.75) | round | int %}
+# Laid out as the Rice v4 Lock board (1440×1024), its offsets scaled by 1.055 to
+# 1080p; sizes scale with text_scale. Pango reads font_size as points at 96 dpi
+# and takes the axes after the @ in font_family. Date and clock show on every
+# monitor, the rest on $lock_output.
+{%- set ts = m.text_scale %}
+{%- set body = ((14 * ts) | round * 0.75) | round | int %}
+{%- set clock = (96 * ts) | round | int %}
+{#- The field centre; the name and avatar stack above it. #}
+{%- set field_y = -362 %}
+{%- set name_y = (field_y + 43 * ts) | round | int %}
+{%- set avatar_y = (name_y + 45 * ts) | round | int %}
+{#- The media pill, anchored bottom left. #}
+{%- set pill_h = (40 * ts) | round | int %}
+{%- set art = (28 * ts) | round | int %}
 
 label {
-    text = cmd[update:1000] echo "$(date +'%H')"
-    color = {{ rgba(palette.dark.bright) }}
-    font_size = 150
-    font_family = Inter Variable @wght=300
-    position = 0, 168
-    halign = center
-    valign = center
-}
-
-label {
-    text = cmd[update:1000] echo "$(date +'%M')"
-    color = {{ rgba(palette.dark.bright) }}
-    font_size = 150
-    font_family = Inter Variable @wght=300
-    position = 0, -2
-    halign = center
-    valign = center
-}
-
-label {
-    text = cmd[update:1000] echo "$(date +'%d %b %A')"
+    text = cmd[update:60000] date +'%A, %-d %B'
     color = {{ rgba(palette.dark.dim) }}
-    font_size = {{ title }}
-    font_family = Inter Variable @wght=650
-    position = 0, -130
+    font_size = {{ (11 * ts) | round | int }}
+    font_family = Inter Variable @wght=400
+    position = 0, -177
     halign = center
-    valign = center
+    valign = top
+}
+
+# -0.04em tracking: Pango's letter_spacing is in 1024ths of a point.
+label {
+    text = <span letter_spacing="{{ (clock * -0.04 * 1024) | round | int }}">$TIME</span>
+    color = {{ rgba(palette.dark.text) }}
+    font_size = {{ clock }}
+    font_family = Inter Variable @wght=300
+    position = 0, -203
+    halign = center
+    valign = top
 }
 
 label {
-    text = cmd[update:1000] echo "$(bash ~/.config/hypr/bin/location.sh) $(bash ~/.config/hypr/bin/weather.sh)"
-    color = {{ rgba(palette.dark.dim) }}
-    font_size = {{ body }}
-    font_family = Inter Variable @wght=550
-    position = 0, 465
-    halign = center
-    valign = center
-}
-
-image {
     monitor = $lock_output
-    path = ~/.cache/playerctlock-art/latest.png
-    size = 60
-    rounding = 6
+    text = cmd[update:5000] bash ~/.config/hypr/bin/infonlock.sh
+    color = {{ rgba(palette.dark.text) }}
+    font_size = {{ body }}
+    font_family = Inter Variable @wght=500
+    position = -50, -40
+    halign = right
+    valign = top
+}
+
+shape {
+    monitor = $lock_output
+    size = {{ (48 * ts) | round | int }}, {{ (48 * ts) | round | int }}
+    rounding = -1
+    color = {{ rgba(palette.dark.raised) }}
     border_size = 1
     border_color = {{ rgba(palette.dark.line) }}
-    rotate = 0
-    reload_time = 1
-    reload_cmd = ~/.config/hypr/bin/playerctlock.sh --arturl
-    position = -150, -300
+    position = 0, {{ avatar_y }}
     halign = center
     valign = center
 }
 
 label {
     monitor = $lock_output
-    text = cmd[update:1000] echo "$(~/.config/hypr/bin/playerctlock.sh --title)"
-    color = {{ rgba(palette.dark.bright) }}
-    font_size = {{ title }}
-    font_family = Inter Variable @wght=650
-    position = 880, -290
-    halign = left
-    valign = center
-}
-
-label {
-    monitor = $lock_output
-    text = cmd[update:1000] echo "$(~/.config/hypr/bin/playerctlock.sh --length)"
-    color = {{ rgba(palette.dark.dim) }}
-    font_size = {{ caption }}
-    font_family = Inter Variable @wght=550
-    position = -730, -310
-    halign = right
-    valign = center
-}
-
-label {
-    monitor = $lock_output
-    text = cmd[update:1000] echo "$(~/.config/hypr/bin/playerctlock.sh --status)"
+    text = cmd[update:0] bash ~/.config/hypr/bin/whonlock.sh --initial
     color = {{ rgba(palette.dark.text) }}
-    font_size = 14
-    font_family = Inter Variable @wght=550
-    position = -740, -290
-    halign = right
+    font_size = {{ (13.5 * ts) | round | int }}
+    font_family = Inter Variable @wght=400
+    position = 0, {{ avatar_y }}
+    halign = center
     valign = center
+    zindex = 1
 }
 
 label {
     monitor = $lock_output
-    text = cmd[update:1000] echo "$(~/.config/hypr/bin/playerctlock.sh --source)"
-    color = {{ rgba(palette.dark.dim) }}
-    font_size = {{ caption }}
-    font_family = Inter Variable @wght=550
-    position = -740, -330
-    halign = right
-    valign = center
-}
-
-label {
-    monitor = $lock_output
-    text = cmd[update:1000] echo "$(~/.config/hypr/bin/playerctlock.sh --album)"
-    color = {{ rgba(palette.dark.dim) }}
-    font_size = {{ caption }}
-    font_family = Inter Variable @wght=550
-    position = 880, -330
-    halign = left
-    valign = center
-}
-
-label {
-    monitor = $lock_output
-    text = cmd[update:1000] echo "$(~/.config/hypr/bin/playerctlock.sh --artist)"
+    text = cmd[update:0] bash ~/.config/hypr/bin/whonlock.sh --name
     color = {{ rgba(palette.dark.text) }}
     font_size = {{ body }}
-    font_family = Inter Variable @wght=550
-    position = 880, -310
-    halign = left
+    font_family = Inter Variable @wght=500
+    position = 0, {{ name_y }}
+    halign = center
     valign = center
 }
 
@@ -155,7 +103,7 @@ label {
 # shows through.
 input-field {
     monitor = $lock_output
-    size = {{ (200 * m.text_scale) | round | int }}, {{ (44 * m.text_scale) | round | int }}
+    size = {{ (200 * ts) | round | int }}, {{ (44 * ts) | round | int }}
     rounding = 14
     outline_thickness = 1
     outer_color = {{ rgba(palette.dark.line) }}
@@ -173,19 +121,48 @@ input-field {
     # hyprlang reads a bare # as a comment; ## is its escape for a literal #.
     placeholder_text = <span foreground="#{{ palette.dark.dim }}">Password</span>
     hide_input = false
-    position = 0, -470
+    position = 0, {{ field_y }}
     halign = center
     valign = center
     zindex = 10
 }
 
+# The media pill: fixed width, since hyprlock cannot size a shape to its text,
+# so it stays (empty) when nothing plays.
+shape {
+    monitor = $lock_output
+    size = {{ (340 * ts) | round | int }}, {{ pill_h }}
+    rounding = -1
+    color = {{ rgba(palette.dark.lift) }}
+    border_size = 1
+    border_color = {{ rgba(palette.dark.line) }}
+    position = 50, 38
+    halign = left
+    valign = bottom
+}
+
+image {
+    monitor = $lock_output
+    path = ~/.cache/playerctlock-art/none.png
+    size = {{ art }}
+    rounding = -1
+    border_size = 0
+    reload_time = 2
+    reload_cmd = ~/.config/hypr/bin/playerctlock.sh --arturl
+    position = {{ 50 + ((pill_h - art) / 2) | round | int }}, {{ 38 + ((pill_h - art) / 2) | round | int }}
+    halign = left
+    valign = bottom
+    zindex = 1
+}
+
 label {
     monitor = $lock_output
-    text = cmd[update:1000] echo -e "$(~/.config/hypr/bin/infonlock.sh)"
-    color = {{ rgba(palette.dark.dim) }}
+    text = cmd[update:2000] ~/.config/hypr/bin/playerctlock.sh --pill '#{{ palette.dark.dim }}'
+    color = {{ rgba(palette.dark.text) }}
     font_size = {{ body }}
-    font_family = Inter Variable @wght=550
-    position = -20, -510
-    halign = right
-    valign = center
+    font_family = Inter Variable @wght=400
+    position = {{ 50 + ((pill_h - art) / 2) | round | int + art + 12 }}, {{ 38 + (11 * ts) | round | int }}
+    halign = left
+    valign = bottom
+    zindex = 1
 }
