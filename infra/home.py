@@ -534,7 +534,7 @@ if __name__ == "__main__":
         body = round(round(14 * ts) * 0.75)
         want = {"$TIME": (round(96 * ts), "Inter Variable @wght=300"), "%A": (round(11 * ts), "Inter Variable @wght=400"),
                 "infonlock": (body, "Inter Variable @wght=500"), "--initial": (round(13.5 * ts), "Inter Variable @wght=400"),
-                "--name": (body, "Inter Variable @wght=500"), "--pill": (body, "Inter Variable @wght=400")}
+                "--name": (body, "Inter Variable @wght=500"), "--text": (body, "Inter Variable @wght=400")}
         got, fields = {}, []
         for kind, block in re.findall(r"^(label|input-field) \{\n(.*?)^\}", renderer(host, home)(lock_tpl).decode(), re.M | re.S):
             props = dict(re.findall(r"^\s*(\w+) = (.*)$", block, re.M))

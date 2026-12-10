@@ -28,8 +28,6 @@ background {
 {%- set field_y = -362 %}
 {%- set name_y = (field_y + 43 * ts) | round | int %}
 {%- set avatar_y = (name_y + 45 * ts) | round | int %}
-{#- The media pill, anchored bottom left. #}
-{%- set pill_h = (40 * ts) | round | int %}
 {%- set art = (28 * ts) | round | int %}
 
 label {
@@ -127,20 +125,8 @@ input-field {
     zindex = 10
 }
 
-# The media pill: fixed width, since hyprlock cannot size a shape to its text,
-# so it stays (empty) when nothing plays.
-shape {
-    monitor = $lock_output
-    size = {{ (340 * ts) | round | int }}, {{ pill_h }}
-    rounding = -1
-    color = {{ rgba(palette.dark.lift) }}
-    border_size = 1
-    border_color = {{ rgba(palette.dark.line) }}
-    position = 50, 38
-    halign = left
-    valign = bottom
-}
-
+# Now playing, bottom left: round art and "title · player", no backdrop. With
+# nothing playing the art is a transparent pixel and the text empty.
 image {
     monitor = $lock_output
     path = ~/.cache/playerctlock-art/none.png
@@ -149,20 +135,18 @@ image {
     border_size = 0
     reload_time = 2
     reload_cmd = ~/.config/hypr/bin/playerctlock.sh --arturl
-    position = {{ 50 + ((pill_h - art) / 2) | round | int }}, {{ 38 + ((pill_h - art) / 2) | round | int }}
+    position = 50, 44
     halign = left
     valign = bottom
-    zindex = 1
 }
 
 label {
     monitor = $lock_output
-    text = cmd[update:2000] ~/.config/hypr/bin/playerctlock.sh --pill '#{{ palette.dark.dim }}'
+    text = cmd[update:2000] ~/.config/hypr/bin/playerctlock.sh --text '#{{ palette.dark.dim }}'
     color = {{ rgba(palette.dark.text) }}
     font_size = {{ body }}
     font_family = Inter Variable @wght=400
-    position = {{ 50 + ((pill_h - art) / 2) | round | int + art + 12 }}, {{ 38 + (11 * ts) | round | int }}
+    position = {{ 50 + art + 12 }}, {{ 44 + ((art - 17 * ts) / 2) | round | int }}
     halign = left
     valign = bottom
-    zindex = 1
 }

@@ -1,10 +1,10 @@
 #!/bin/bash
-# Now-playing for the lock screen's media pill (hyprlock.conf).
+# Now-playing for the lock screen's bottom left (hyprlock.conf).
 #   --arturl   path of the current art; remote art is cached in
 #              ~/.cache/playerctlock-art under a hash of its URL (never cleaned
 #              up). With nothing playing it is a transparent pixel, because
 #              hyprlock keeps the last image when the path stops resolving.
-#   --pill DIM "title · player" as Pango markup, the player part in colour DIM;
+#   --text DIM "title · player" as Pango markup, the player part in colour DIM;
 #              empty with nothing playing.
 
 cache_dir="$HOME/.cache/playerctlock-art"
@@ -35,14 +35,14 @@ case "$1" in
 	fi
 	echo "$art_path"
 	;;
---pill)
+--text)
 	title=$(metadata xesam:title)
 	[ -n "$title" ] || exit 0
 	player=$(metadata playerName)
 	echo "<span weight=\"500\">$(escape "${title:0:28}")</span><span foreground=\"$2\"> · $(escape "$player")</span>"
 	;;
 *)
-	echo "Usage: $0 --arturl | --pill DIM"
+	echo "Usage: $0 --arturl | --text DIM"
 	exit 1
 	;;
 esac
