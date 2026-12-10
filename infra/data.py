@@ -15,8 +15,9 @@ written out anywhere else in the repo.
 PALETTE = {
     "dark": {
         # Grounds: the dark bar is `panel` at 88% (the light bar is `ground`),
-        # everything floating is `raised`, and `panel` is a window's background
-        # (terminals, GTK views).
+        # everything floating is `raised` (bar popups and the notification centre
+        # at 88% in dark), and `panel` is a window's background (terminals, GTK
+        # views).
         "ground": "#0a0a0c",
         "panel": "#0e0e10",
         "raised": "#151618",

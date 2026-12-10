@@ -42,6 +42,8 @@ PopupWindow {
     Surface {
         id: surface
 
+        // Glass over Hyprland's blur in dark (rules.lua), as the bar.
+        fill: Theme.light ? Theme.raised : Qt.alpha(Theme.raised, 0.88)
         radius: Theme.radiusCard
         width: parent.width
         height: root.contentHeight

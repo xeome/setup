@@ -10,7 +10,7 @@ import Quickshell.Wayland
 PanelWindow {
     id: root
 
-    WlrLayershell.namespace: "quickshell-notifications"
+    WlrLayershell.namespace: "quickshell-notifcenter"
     anchors {
         top: true
         bottom: true
@@ -27,6 +27,7 @@ PanelWindow {
     }
 
     Surface {
+        fill: Theme.light ? Theme.raised : Qt.alpha(Theme.raised, 0.88)
         radius: Theme.radiusCard
         anchors {
             top: parent.top

@@ -1,10 +1,23 @@
--- The xeome shell draws its surfaces opaque (their hairlines rely on a known
--- surface lightness). Only the dark bar is translucent, at 88%, so only it
--- gets blur.
+-- In dark the bar, its popups and the notification centre are 88% glass over
+-- blur. xray blurs the wallpaper, not the windows below, as the bar does.
+-- ignore_alpha must be exactly 0: a Surface's outer ring pixel is alpha 0.3,
+-- and any higher threshold leaves it as an unblurred 1 px outline.
 hl.layer_rule({
   name = "quickshell-bar-blur",
   match = { namespace = "quickshell-bar" },
   blur = true,
+  blur_popups = true,
+  ignore_alpha = 0,
+  xray = true,
+})
+
+-- A full-screen transparent layer: ignore_alpha keeps blur to the panel.
+hl.layer_rule({
+  name = "quickshell-notifcenter-blur",
+  match = { namespace = "quickshell-notifcenter" },
+  blur = true,
+  ignore_alpha = 0,
+  xray = true,
 })
 
 -- Shot shows a frozen frame of the screen; fading that in reads as a flicker.
