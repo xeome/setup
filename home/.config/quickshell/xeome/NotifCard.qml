@@ -25,6 +25,7 @@ Surface {
     readonly property var defaultAction: notif?.actions.find(a => a.identifier === "default") ?? null
     readonly property var otherActions: notif?.actions.filter(a => a.identifier !== "default") ?? []
 
+    radius: Theme.radiusCard
     implicitWidth: 400
     implicitHeight: Math.max(64, col.implicitHeight + 28)
     fill: ma.containsMouse ? Qt.tint(Theme.raised, Theme.hover) : Theme.raised

@@ -533,8 +533,8 @@ if __name__ == "__main__":
         body = round(14 * m["text_scale"])
         caption, title = round(round(body * 0.8) * 0.75), round(round(body * 1.2) * 0.75)
         body = round(body * 0.75)
-        doto = (150, "Doto @ROND=100,wght=900")
-        want = {"%H": doto, "%M": doto, "%d %b": (title, "Inter Variable @wght=650"),
+        clock = (150, "Inter Variable @wght=300")
+        want = {"%H": clock, "%M": clock, "%d %b": (title, "Inter Variable @wght=650"),
                 "--title": (title, "Inter Variable @wght=650"), "weather.sh": (body, "Inter Variable @wght=550"),
                 "infonlock": (body, "Inter Variable @wght=550"), "--artist": (body, "Inter Variable @wght=550"),
                 "--length": (caption, "Inter Variable @wght=550"), "--source": (caption, "Inter Variable @wght=550"),

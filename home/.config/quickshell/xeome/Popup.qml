@@ -42,6 +42,7 @@ PopupWindow {
     Surface {
         id: surface
 
+        radius: Theme.radiusCard
         width: parent.width
         height: root.contentHeight
         y: root.drift

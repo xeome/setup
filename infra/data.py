@@ -8,13 +8,15 @@ own directory from sys.path. tools/data.test.py fails when a value here is
 written out anywhere else in the repo.
 """
 
-# The graphite palette (the graphite-ui skill). Opaque colours are #rrggbb,
-# translucent ones #rrggbbaa. rgb(), rgba() and qt() below write them in the
-# notations other programs want.
+# The graphite palette, as the Rice v4 "Softened graphite" design (claude.ai
+# artifact cf2ec522) has it. Opaque colours are #rrggbb, translucent ones
+# #rrggbbaa. rgb(), rgba() and qt() below write them in the notations other
+# programs want.
 PALETTE = {
     "dark": {
-        # Grounds: the bar is `ground`, everything floating is `raised`, and
-        # `panel` is a window's background (terminals, GTK views, the desk's tiles).
+        # Grounds: the dark bar is `panel` at 88% (the light bar is `ground`),
+        # everything floating is `raised`, and `panel` is a window's background
+        # (terminals, GTK views, the desk's tiles).
         "ground": "#0a0a0c",
         "panel": "#0e0e10",
         "raised": "#151618",
@@ -26,19 +28,20 @@ PALETTE = {
         "bright": "#f7f8f8",
         "dim": "#8a8f98",
 
-        # Colour is spent on meaning only. warm is focus and a live microphone,
+        # Colour is spent on meaning only. warm is keyboard focus and caps lock,
         # hot is something that wants you (low battery, urgent workspace, a
-        # critical notification). Selection is not a colour: it is `sel`.
+        # critical notification, a live microphone). Selection is not a colour:
+        # it is `sel`.
         "warm": "#e5ae52",
-        "hot": "#e2715a",
+        "hot": "#e26d6d",
         "success": "#b5c98f",  # status only: GTK and vicinae
 
         # Every edge is two lines: `line` one pixel in, `ring` as the outer pixel.
         "line": "#ffffff14",
         "ring": "#0000004d",
-        "focus": "#ffffff80",  # the focused window's border (hyprland, sway)
+        "focus": "#ffffff80",  # sway's focused border; Hyprland draws a gradient from hot
         "lift": "#ffffff0d",  # a card's top edge
-        "card": "#ffffff05",  # bar modules: nearly clear
+        "card": "#ffffff05",
         "hover": "#ffffff0d",
         "sel": "#ffffff12",
 

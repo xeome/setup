@@ -1,11 +1,9 @@
 -- Monitors are in hyprland.lua.
 
--- Graphite edges: a translucent white border, brighter on the focused window,
--- with a sharp 1px dark shadow outside it. Focus is told by lightness alone:
--- the border's, and unfocused windows dimmed (decoration below).
-local focus = "rgba({{ palette.dark.focus[1:] }})"
+-- The hot end is built here because a
+-- translucent palette token must be black or white.
+local focus = { colors = { "rgba(ffffff26)", "rgba({{ palette.dark.hot[1:] }}4d)" }, angle = 135 }
 local line = "rgba({{ palette.dark.line[1:] }})"
-local ring = "rgba({{ palette.dark.ring[1:] }})"
 
 hl.config({
   -- Tab groups wear the same edges, locked or not. Without gradients the
@@ -35,10 +33,7 @@ hl.config({
     },
   },
   decoration = {
-    -- Unfocused windows dim a little, so focus reads from across the room.
-    dim_inactive = true,
-    dim_strength = 0.15,
-    rounding = 10,
+    rounding = 14,
     rounding_power = 2.0,
     blur = {
       enabled = true,
@@ -49,13 +44,9 @@ hl.config({
       vibrancy = 0.1696,
       xray = true,
     },
+    -- Off, not deleted: without this block Hyprland draws its default shadow.
     shadow = {
-      enabled = true,
-      sharp = true,
-      range = 1,
-      render_power = 1,
-      color = ring,
-      color_inactive = ring,
+      enabled = false,
     },
   },
   general = {
@@ -84,3 +75,5 @@ hl.config({
 -- Theme.anim and Theme.ease, so a window and a menu move alike.
 hl.curve("ease", { type = "bezier", points = { {0.33, 1}, {0.68, 1} } })
 hl.animation({ leaf = "global", enabled = true, speed = 2, bezier = "ease" })
+hl.animation({ leaf = "windows", enabled = true, speed = 2, bezier = "ease", style = "popin 96%" })
+hl.animation({ leaf = "workspaces", enabled = true, speed = 2, bezier = "ease", style = "slidefade 8%" })

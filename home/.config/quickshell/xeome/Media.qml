@@ -1,7 +1,5 @@
 import Quickshell.Services.Mpris
 
-// The current track as "artist - title", dim and italic while paused, hidden
-// when no player exists.
 BarModule {
     id: root
 
@@ -28,14 +26,19 @@ BarModule {
     onVisibleChanged: if (!visible)
         menu.visible = false
 
-    BarText {
+    BarLabel {
+        glyph: true
+        text: root.player?.isPlaying ? "󰐊" : "󰏤"
+        color: root.fg
+    }
+
+    BarLabel {
         readonly property var p: root.player
+
         // Artist is often empty (podcasts, streams), so the separator only
         // joins two non-empty parts.
-        readonly property string label: root.clip([p?.trackArtist ?? "", p?.trackTitle ?? ""].filter(s => s !== "").join(" - "), 28)
-
-        text: `${p?.isPlaying ? "󰐊" : "󰏤"} ${label}`
-        color: p?.isPlaying ? Theme.text : Theme.dim
+        text: root.clip([p?.trackArtist ?? "", p?.trackTitle ?? ""].filter(s => s !== "").join(" - "), 28)
+        color: root.fg
         font.italic: !(p?.isPlaying ?? false)
     }
 

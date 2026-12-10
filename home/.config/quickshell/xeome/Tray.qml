@@ -35,14 +35,17 @@ Rectangle {
     // failed call. Add ids as they turn up (blueman, print-applet).
     readonly property var menuOnlyIds: ["nm-applet"]
 
-    implicitWidth: layout.implicitWidth + Theme.pad * 2
+    implicitWidth: layout.implicitWidth + 14
     implicitHeight: Theme.barHeight - Theme.gap * 2
-    color: Theme.card
+    color: hover.containsMouse ? Theme.hover : "transparent"
     radius: Theme.radius
-    border.width: 1
-    border.color: Theme.line
 
-    CardEdges {}
+    Behavior on color {
+        ColorAnimation {
+            duration: Theme.anim
+            easing.type: Theme.ease
+        }
+    }
 
     Behavior on implicitWidth {
         NumberAnimation {
@@ -64,8 +67,10 @@ Rectangle {
         anchors.centerIn: parent
         spacing: 12
 
-        BarText {
+        BarLabel {
+            glyph: true
             text: root.expanded ? "󰅂" : "󰅁"
+            color: Theme.dim
         }
 
         Repeater {

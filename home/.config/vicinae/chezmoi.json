@@ -9,6 +9,15 @@
 		}
 	},
 
+	// The Rice v4 launcher's width and corner.
+	"launcher_window": {
+		"size": {
+			"width": 640,
+			"height": 480
+		},
+		"rounding": 18
+	},
+
 	// No file search: the indexer stays off, and an unmatched query no longer
 	// offers to search files instead.
 	"fallbacks": [],

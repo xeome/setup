@@ -40,7 +40,6 @@ BarModule {
     }
 
     tone: active ? "sel" : ""
-    minWidth: 0
     tooltipText: menu.visible ? "" : !active ? "Idle inhibitor: Inactive\nRight-click to keep awake for a while" : until > 0 ? `Idle inhibitor: ${countdown()} left\nRight-click to change` : "Idle inhibitor: Active\nRight-click to set an expiry"
 
     onClicked: button => {
@@ -69,12 +68,16 @@ BarModule {
         }
     }
 
-    BarText {
-        text: `${root.active ? "󰅶" : "󰾪"}${root.until > 0 ? ` ${root.countdown()}` : ""}`
+    BarLabel {
+        glyph: true
+        text: root.active ? "󰅶" : "󰾪"
         color: root.fg
-        font.pixelSize: Theme.body
-        // The only space here is the one before the countdown.
-        font.wordSpacing: Theme.glyphGap
+    }
+
+    BarLabel {
+        visible: root.until > 0
+        text: root.countdown()
+        color: root.fg
     }
 
     IdleMenu {

@@ -64,7 +64,7 @@ Singleton {
     readonly property color glowPanel: light ? "{{ qt(palette.light.glowPanel) }}" : "{{ qt(palette.dark.glowPanel) }}"
     readonly property color glowPanelFar: light ? "{{ qt(palette.light.glowPanelFar) }}" : "{{ qt(palette.dark.glowPanelFar) }}"
 
-    readonly property int barHeight: 48
+    readonly property int barHeight: 40
     readonly property int gap: 6
     readonly property int pad: 12
     // Shell transitions: 200 ms, decelerating. Hyprland's `ease` curve in
@@ -75,9 +75,11 @@ Singleton {
 
     // Radius marks what you can interact with. Flat chrome — the bar itself,
     // dividers, the bar's bottom edge — stays square, so a rounded corner in
-    // this shell always means "this responds to you".
+    // this shell always means "this responds to you". Menus, popups and
+    // notifications take radiusCard, the Rice v4 card's.
     readonly property int radius: 6
     readonly property int radiusLg: 10
+    readonly property int radiusCard: 14
 
     // "Inter Variable", not "Inter": that name resolves to the static
     // Inter.ttc, where the wght axis does nothing and 450/550/650 collapse
@@ -85,12 +87,12 @@ Singleton {
     // bogus name; the Nerd glyphs in labels come from fontconfig's fallback.
     readonly property string family: "Inter Variable"
 
-    // Widens the space between a glyph and its value ("󰂰 35%"): Inter's space
-    // is narrow and the fallback glyphs narrower, so the two touched.
-    readonly property int glyphGap: 3
     // Scaled per machine by TEXT_SCALE (hyprland.lua, from MACHINES in infra/data.py).
-    // Icon glyphs are offsets of body.
-    readonly property int body: Math.round(14 * (Number(Quickshell.env("TEXT_SCALE")) || 1))
+    readonly property real textScale: Number(Quickshell.env("TEXT_SCALE")) || 1
+    readonly property int body: Math.round(14 * textScale)
+    // The bar's labels (BarLabel): Rice v4's 13 px.
+    readonly property int barText: Math.round(13 * textScale)
+    readonly property int barIcon: barText + 2
     readonly property int caption: Math.round(body * 0.8)
     readonly property int title: Math.round(body * 1.2)
     // Every ordinary label inherits this; only 450 (secondary lines), 650

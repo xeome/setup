@@ -7,9 +7,7 @@ import Quickshell.Wayland
 import Quickshell.Widgets
 import "Calc.mjs" as Calc
 
-// Desktop widgets: a dot-matrix clock, the date and a greeting on the left, a
-// 3×3 grid of square tiles on the right. One square module sizes every tile,
-// and the dots repeat the dot wallpaper (dots.py).
+// The ring and CPU tiles' dots repeat the dot wallpaper (dots.py).
 //
 // One per screen, on the layer under windows, and only while that screen's
 // workspace is empty: a tile showing through the gaps between tiled windows
@@ -424,9 +422,8 @@ PanelWindow {
         }
     }
 
-    // A grid cell: `span` modules wide, one tall. Flat `panel` with only the
-    // hairline edge, because the shell's raised fill, glow and grain read grey
-    // on the black wallpaper.
+    // No glow or grain, which read grey on
+    // the black wallpaper.
     component Tile: Surface {
         property int col
         property int row
@@ -440,11 +437,9 @@ PanelWindow {
         glow: "transparent"
         glowFar: "transparent"
         grain: ""
-        lifted: false
+        radius: 16
     }
 
-    // A ring of dots lit clockwise from 12 by `fraction`, the value in Doto
-    // in the middle.
     component RingTile: Tile {
         id: rt
 
@@ -499,16 +494,8 @@ PanelWindow {
         }
     }
 
-    // Numbers in Doto, with round dots: the font's default is ROND 0, square
-    // pixels, which would clash with every other dot here. Plain Text, not
-    // BarText, whose variableAxes only carries wght.
-    component Num: Text {
+    component Num: BarText {
         color: Theme.bright
-        font.family: "Doto"
-        font.weight: Font.Black
-        font.variableAxes: ({
-                ROND: 100,
-                wght: 900
-            })
+        weight: 300
     }
 }

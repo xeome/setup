@@ -10,7 +10,6 @@ BarModule {
     readonly property var network: device?.networks.values.find(n => n.connected) ?? null
 
     visible: device !== null
-    minWidth: 0
     tooltipText: menu.visible ? "" : `${network?.name ?? "?"}\nStrength: ${Math.round((network?.signalStrength ?? 0) * 100)}%\n${device?.name ?? ""}`
 
     onClicked: button => {
@@ -20,9 +19,10 @@ BarModule {
             root.openMenu(menu);
     }
 
-    BarText {
+    BarLabel {
+        glyph: true
         text: menu.bars(root.network?.signalStrength ?? 0)
-        color: Theme.text
+        color: root.fg
     }
 
     NetMenu {

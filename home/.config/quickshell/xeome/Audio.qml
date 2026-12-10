@@ -2,9 +2,9 @@ import QtQuick
 import Quickshell
 import Quickshell.Services.Pipewire
 
-// Output volume, plus a warm mic glyph while something records. Left click
-// opens AudioMenu; right click opens pavucontrol for the per-app volume the
-// menu does not do.
+// Output volume, plus a hot mic glyph and "Rec" while something records. Left
+// click opens AudioMenu; right click opens pavucontrol for the per-app volume
+// the menu does not do.
 BarModule {
     id: root
 
@@ -21,6 +21,7 @@ BarModule {
     // open permanently; that is not someone recording.
     readonly property var recorders: Pipewire.nodes.values.filter(n => n.type === PwNodeType.AudioInStream && !n.name.startsWith("capture."))
 
+    minWidth: Math.round(Theme.barText * 5.5)
     tooltipText: menu.visible ? "" : [`Volume: ${volume}%`].concat(recorders.map(n => `󰍬 ${n.description || n.name}`)).join("\n")
 
     onClicked: button => {
@@ -35,21 +36,39 @@ BarModule {
         objects: [root.sink]
     }
 
-    BarText {
+    BarLabel {
         visible: root.recorders.length > 0
+        glyph: true
         text: "󰍬"
-        color: Theme.warm
-        font.pixelSize: Theme.body + 1
+        color: Theme.hot
     }
 
-    BarText {
+    Rectangle {
+        visible: root.recorders.length > 0
+        implicitWidth: 6
+        implicitHeight: 6
+        radius: 3
+        color: Theme.hot
+    }
+
+    BarLabel {
+        visible: root.recorders.length > 0
+        text: "Rec"
+        color: root.fg
+    }
+
+    BarLabel {
+        glyph: true
         // Over bluetooth the headset glyph replaces the volume ramp; the bar
         // has no width for both.
-        text: root.muted ? "󰖁" : `${root.overBluetooth ? "󰂰" : root.volume > 66 ? "󰕾" : root.volume > 33 ? "󰖀" : "󰕿"} ${root.volume}%`
+        text: root.muted ? "󰖁" : root.overBluetooth ? "󰂰" : root.volume > 66 ? "󰕾" : root.volume > 33 ? "󰖀" : "󰕿"
         color: root.muted ? Theme.dim : root.fg
-        font.pixelSize: Theme.body
-        // Every space in this label separates a glyph from a value.
-        font.wordSpacing: Theme.glyphGap
+    }
+
+    BarLabel {
+        visible: !root.muted
+        text: `${root.volume}%`
+        color: root.fg
     }
 
     AudioMenu {

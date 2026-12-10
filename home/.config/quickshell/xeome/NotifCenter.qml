@@ -27,6 +27,7 @@ PanelWindow {
     }
 
     Surface {
+        radius: Theme.radiusCard
         anchors {
             top: parent.top
             right: parent.right

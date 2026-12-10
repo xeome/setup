@@ -18,22 +18,32 @@ BarModule {
         return s > 0 ? `${Math.floor(s / 3600)}h ${Math.floor(s % 3600 / 60)}m` : "unknown";
     }
 
+    minWidth: hasBattery ? Math.round(Theme.barText * 5.5) : 0
     tone: hasBattery && !plugged && pct <= 30 ? "warn" : ""
     tooltipText: menu.visible ? "" : [hasBattery ? `Time: ${hm(plugged ? bat?.timeToFull ?? 0 : bat?.timeToEmpty ?? 0)} left` : "", hasBattery && bat?.healthSupported ? `Capacity: ${Math.round(bat.healthPercentage)}%` : "", hasBattery ? `${Math.abs(bat?.changeRate ?? 0).toFixed(1)} watts` : "", `Profile: ${PowerProfile.toString(PowerProfiles.profile)}`].filter(l => l !== "").join("\n")
 
     onClicked: root.openMenu(menu)
 
-    BarText {
-        readonly property var icons: ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
-        readonly property string profileGlyph: PowerProfiles.profile === PowerProfile.Balanced ? "" : `${menu.glyph(PowerProfiles.profile)} `
-
-        text: root.hasBattery ? `${profileGlyph}${icons[Math.min(10, Math.floor(root.pct / 10))]}${root.charging ? "󱐋" : ""} ${root.pct}%` : menu.glyph(PowerProfiles.profile)
+    BarLabel {
+        visible: !root.hasBattery || PowerProfiles.profile !== PowerProfile.Balanced
+        glyph: true
+        text: menu.glyph(PowerProfiles.profile)
         color: root.fg
-        // md-speedometer* is drawn shorter than its neighbours, which shows
-        // only when it stands alone.
-        font.pixelSize: root.hasBattery ? Theme.body : Theme.body + 2
-        // Every space here separates glyphs or a glyph from the percentage.
-        font.wordSpacing: Theme.glyphGap
+    }
+
+    BarLabel {
+        readonly property var icons: ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
+
+        visible: root.hasBattery
+        glyph: true
+        text: `${icons[Math.min(10, Math.floor(root.pct / 10))]}${root.charging ? "󱐋" : ""}`
+        color: root.fg
+    }
+
+    BarLabel {
+        visible: root.hasBattery
+        text: `${root.pct}%`
+        color: root.fg
     }
 
     Power {

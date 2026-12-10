@@ -17,8 +17,8 @@ blur_contrast 1.1
 shadows disable
 corner_radius 10
 
-# Mirrors lua_modules/rules.lua: the xeome shell is opaque, so no
-# layer_effects turn blur on for it.
+# No layer_effects turn blur on for the xeome shell. Hyprland blurs the
+# translucent dark bar (lua_modules/rules.lua); sway leaves it unblurred.
 
 input "type:keyboard" {
 	xkb_layout  tr

@@ -1,8 +1,6 @@
 import QtQuick
 import Quickshell
 
-// Time and date, the bar's anchor through larger, heavier text rather than a
-// fill.
 BarModule {
     id: root
 
@@ -20,14 +18,12 @@ BarModule {
         precision: root.precise ? SystemClock.Seconds : SystemClock.Minutes
     }
 
-    BarText {
+    BarLabel {
         text: Qt.formatDateTime(clock.date, root.precise ? "HH:mm:ss" : "HH:mm")
         color: Theme.bright
-        font.pixelSize: Theme.body
-        weight: 650
     }
 
-    BarText {
+    BarLabel {
         text: Qt.formatDateTime(clock.date, root.precise ? "dd/MM/yyyy" : "ddd dd MMM")
         color: Theme.dim
     }

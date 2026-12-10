@@ -9,7 +9,7 @@ overlay darkens, white where it lightens. Overlay depends on the colour
 underneath, so each ground gets its own tile.
 
 Needs rsvg-convert, numpy, scipy and pillow. Run it by hand after changing
-`ground`, `panel` or `raised` in infra/data.py, then apply
+`ground`, `panel`, `raised`, `hot` or `text` in infra/data.py, then apply
 (the Qt theme rebuilds itself):
 
     ~/.local/share/dots/tools/grain.py
@@ -21,7 +21,7 @@ import subprocess
 
 import numpy as np
 from PIL import Image, ImageOps
-from scipy.ndimage import gaussian_filter, zoom
+from scipy.ndimage import gaussian_filter, map_coordinates
 
 # graphite's --grain, verbatim.
 SVG = b"""<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/></filter><rect width='100%' height='100%' filter='url(#n)' opacity='.3'/></svg>"""
@@ -36,6 +36,18 @@ DARK = runpy.run_path(str(ROOT / "infra/data.py"))["PALETTE"]["dark"]
 GROUNDS = {k: DARK[k] for k in ("ground", "panel", "raised")}
 # panel's tile is not deployed: discord-theme.css embeds it.
 TILES = {"ground": OUT, "panel": ROOT / "infra/templates", "raised": OUT}
+
+# The Rice v4 Lock board's glow (Lock.dc.html): CSS ellipses under
+# filter: blur(). Left, top, width and height in the board's 1440x1024 pixels,
+# then colour, opacity and the blur's standard deviation. The two greys are
+# the board's own, between dim and text.
+BLOBS = [
+    (-80, 520, 640, 560, DARK["hot"], 0.32, 170),
+    (840, -60, 760, 460, DARK["text"], 0.11, 190),
+    (520, 300, 620, 520, "#5a5d63", 0.26, 180),
+    (880, 804, 380, 340, DARK["hot"], 0.15, 150),
+    (220, -140, 300, 300, "#b4b8bf", 0.10, 120),
+]
 
 
 def render():
@@ -61,28 +73,26 @@ def bake(base, g, a):
     return tile
 
 
-def smooth_noise(h, w, cell, seed):
-    """Unit-variance noise with features about `cell` pixels across."""
-    r = np.random.default_rng(seed).standard_normal((h // cell + 3, w // cell + 3))
-    n = gaussian_filter(zoom(r, cell, order=3)[:h, :w], cell / 4)
-    return (n - n.mean()) / n.std()
-
-
-def lock(g, a, w=2560, h=1440):
-    """hyprlock's background: faint contour lines over the shell ground, fading
-    towards the edges. Lines rather than a corner glow, which reads as a light
-    leak at full screen, and they line up with nothing, so hyprlock can scale
-    the image to any monitor. Sized for the largest one; the fixed seeds keep
-    the map the same on each run."""
-    ys, xs = np.mgrid[0:h, 0:w] + 0.5
-    n = 9 * (smooth_noise(h, w, 420, 3) + 0.4 * smooth_noise(h, w, 160, 4))
-    f = n % 1
-    line = np.clip(1 - np.minimum(f, 1 - f) / 0.045, 0, 1)
-    major = np.floor(n) % 5 == 0
-    edge = np.hypot((xs - w / 2) / (w / 2), (ys - h / 2) / (h / 2))
-    fade = np.clip(1 - 1.1 * (edge / 1.4) ** 2, 0, 1)
-    lum = (line * np.where(major, 0.095, 0.045) * fade)[..., None]
-    return grained(on_ground(lum), g, a)
+def lock(g, a, w=2560, h=1440, bw=1440, bh=1024, step=4, pad=600):
+    """hyprlock's background: the Lock board's blurred blobs over the shell
+    ground under a 40% ground veil, then the grain. The board is scaled by one
+    factor to cover the image and centred, so its top and bottom are cropped
+    and no blob is stretched. Sized for the largest monitor; hyprlock scales it
+    to the others. The blobs are blurred on a grid `step` board pixels apart,
+    padded past three blur widths so a blob beyond the edge still bleeds in."""
+    s = max(w / bw, h / bh)
+    ys, xs = np.mgrid[-pad:bh + pad:step, -pad:bw + pad:step] + step / 2
+    gy = (((np.arange(h) + 0.5 - (h - bh * s) / 2) / s) + pad - step / 2) / step
+    gx = (((np.arange(w) + 0.5 - (w - bw * s) / 2) / s) + pad - step / 2) / step
+    at = np.meshgrid(gy, gx, indexing="ij")
+    ground = colour(GROUNDS["ground"])
+    out = np.broadcast_to(ground, (h, w, 3)).copy()
+    for x, y, ew, eh, c, opacity, blur in BLOBS:
+        inside = ((xs - x - ew / 2) / (ew / 2)) ** 2 + ((ys - y - eh / 2) / (eh / 2)) ** 2 <= 1
+        alpha = opacity * gaussian_filter(inside.astype(float), blur / step, mode="constant")
+        al = map_coordinates(alpha, at, order=1)[..., None]
+        out = out * (1 - al) + colour(c) * al
+    return grained(out * 0.6 + ground * 0.4, g, a)
 
 
 def office(g, a, w=2560, h=1440):
@@ -97,9 +107,13 @@ def office(g, a, w=2560, h=1440):
     return grained(on_ground(lum), g, a)
 
 
+def colour(h):
+    return np.array([int(h[i : i + 2], 16) / 255 for i in (1, 3, 5)])
+
+
 def on_ground(lum):
     """Greys from lum, with black at graphite's shell ground instead of #000."""
-    ground = np.array([int(GROUNDS["ground"][i : i + 2], 16) / 255 for i in (1, 3, 5)])
+    ground = colour(GROUNDS["ground"])
     return ground * (1 - lum) + lum
 
 

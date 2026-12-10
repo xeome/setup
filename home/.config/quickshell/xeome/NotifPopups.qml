@@ -113,6 +113,7 @@ PanelWindow {
         }
 
         Surface {
+            radius: Theme.radiusCard
             width: parent.width
             implicitHeight: 24
             visible: Notifs.popups.length > root.maxVisible

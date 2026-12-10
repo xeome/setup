@@ -1,5 +1,11 @@
--- The xeome shell draws every surface opaque (its hairlines rely on a known
--- surface lightness), so no layer rule turns blur on for it.
+-- The xeome shell draws its surfaces opaque (their hairlines rely on a known
+-- surface lightness). Only the dark bar is translucent, at 88%, so only it
+-- gets blur.
+hl.layer_rule({
+  name = "quickshell-bar-blur",
+  match = { namespace = "quickshell-bar" },
+  blur = true,
+})
 
 -- Shot shows a frozen frame of the screen; fading that in reads as a flicker.
 hl.layer_rule({
