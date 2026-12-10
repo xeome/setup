@@ -26,7 +26,7 @@ Row {
         id: titleLabel
         width: Math.min(implicitWidth, Math.max(0, root.maxWidth - (root.hasClass ? slash.implicitWidth + cls.implicitWidth + 2 * root.spacing : 0)))
         text: root.title === "" ? "Desktop" : root.title
-        color: Theme.text
+        color: root.title === "" ? Theme.text : Theme.dim
         elide: Text.ElideRight
     }
 
