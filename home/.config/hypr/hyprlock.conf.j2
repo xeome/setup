@@ -171,7 +171,8 @@ input-field {
     font_color = {{ rgba(palette.dark.text) }}
     fade_on_empty = false
     font_family = Inter Variable @wght=550
-    placeholder_text = <span foreground="{{ palette.dark.dim }}">Password</span>
+    # hyprlang reads a bare # as a comment; ## is its escape for a literal #.
+    placeholder_text = <span foreground="#{{ palette.dark.dim }}">Password</span>
     hide_input = false
     position = 0, -470
     halign = center
