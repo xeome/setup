@@ -70,7 +70,7 @@ Rectangle {
         BarLabel {
             glyph: true
             text: root.expanded ? "󰅂" : "󰅁"
-            color: Theme.dim
+            color: Theme.text
         }
 
         Repeater {

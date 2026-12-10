@@ -17,7 +17,7 @@
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
   --ease: cubic-bezier(0.33, 1, 0.68, 1);   /* OutCubic, Theme.qml's anim curve */
 
-  /* Desk.qml's sizes. */
+  /* The old quickshell desk's sizes. */
   --m: 19vh;
   --gap: 16px;
   --clock: 22vh;
@@ -68,7 +68,7 @@ main {
 }
 .dim { color: var(--dim); }
 
-/* Flat like Desk.qml's tiles: no glow or grain. */
+/* Flat tiles: no glow or grain. */
 .tiles {
   display: grid;
   grid-template-columns: repeat(3, var(--m));

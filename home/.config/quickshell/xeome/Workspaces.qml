@@ -1,6 +1,8 @@
 import QtQuick
 
-Row {
+// One box of hairline-divided workspace buttons, the focused one filled with
+// `sel`. Each monitor shows only its own workspaces.
+Rectangle {
     id: root
 
     required property var screen
@@ -9,69 +11,105 @@ Row {
     // one moves to another monitor. Listen for moveworkspace if that bites.
     readonly property var list: Compositor.workspaces.filter(w => w.monitor?.name === root.screen.name)
 
-    spacing: 2
+    implicitWidth: row.implicitWidth + 2
+    implicitHeight: Theme.barHeight - Theme.gap * 2
+    color: Theme.card
+    radius: Theme.radius
+    border.width: 1
+    border.color: Theme.line
 
-    Repeater {
-        model: root.list
+    CardEdges {}
 
-        delegate: Rectangle {
-            id: btn
+    Row {
+        id: row
+        anchors.fill: parent
+        anchors.margins: 1
 
-            required property var modelData
+        Repeater {
+            model: root.list
 
-            readonly property bool active: modelData.active
+            delegate: Rectangle {
+                id: btn
 
-            width: 24
-            height: 24
-            radius: 8
-            color: active ? Theme.sel : ma.containsMouse ? Theme.hover : "transparent"
+                required property var modelData
+                required property int index
 
-            Behavior on color {
-                ColorAnimation {
-                    duration: Theme.anim
-                    easing.type: Theme.ease
-                }
-            }
+                readonly property bool active: modelData.active
 
-            BarLabel {
-                anchors.centerIn: parent
-                // Inactive numbers stay `text`, not `dim`: you navigate
-                // by them.
-                text: btn.modelData.name
-                color: btn.active ? Theme.bright : Theme.text
-            }
+                width: Math.max(44, label.implicitWidth + 26)
+                height: row.height
+                color: active ? Theme.sel : ma.containsMouse ? Theme.hover : "transparent"
 
-            // Urgent pulses on its own layer, so the animation cannot
-            // clobber the colour binding above.
-            Rectangle {
-                anchors.fill: parent
-                color: Theme.hot
-                radius: btn.radius
-                visible: btn.modelData.urgent
-                opacity: 0.45
+                // The ends round themselves because `clip` is a rectangular
+                // scissor. One less than the box's radius, inside its 1px inset.
+                topLeftRadius: index === 0 ? Theme.radius - 1 : 0
+                bottomLeftRadius: index === 0 ? Theme.radius - 1 : 0
+                topRightRadius: index === root.list.length - 1 ? Theme.radius - 1 : 0
+                bottomRightRadius: index === root.list.length - 1 ? Theme.radius - 1 : 0
 
-                SequentialAnimation on opacity {
-                    running: btn.modelData.urgent
-                    loops: Animation.Infinite
-
-                    NumberAnimation {
-                        from: 0.45
-                        to: 0.75
-                        duration: 900
-                    }
-                    NumberAnimation {
-                        from: 0.75
-                        to: 0.45
-                        duration: 900
+                Behavior on color {
+                    ColorAnimation {
+                        duration: Theme.anim
+                        easing.type: Theme.ease
                     }
                 }
-            }
 
-            MouseArea {
-                id: ma
-                anchors.fill: parent
-                hoverEnabled: true
-                onClicked: btn.modelData.activate()
+                BarText {
+                    id: label
+                    anchors.centerIn: parent
+                    // Inactive numbers stay `text`, not `dim`: you navigate
+                    // by them.
+                    text: btn.modelData.name
+                    color: btn.active ? Theme.bright : Theme.text
+                    weight: btn.active ? 700 : Theme.weight
+                }
+
+                // Urgent pulses on its own layer, so the animation cannot
+                // clobber the colour binding above.
+                Rectangle {
+                    anchors.fill: parent
+                    color: Theme.hot
+                    topLeftRadius: btn.topLeftRadius
+                    bottomLeftRadius: btn.bottomLeftRadius
+                    topRightRadius: btn.topRightRadius
+                    bottomRightRadius: btn.bottomRightRadius
+                    visible: btn.modelData.urgent
+                    opacity: 0.45
+
+                    SequentialAnimation on opacity {
+                        running: btn.modelData.urgent
+                        loops: Animation.Infinite
+
+                        NumberAnimation {
+                            from: 0.45
+                            to: 0.75
+                            duration: 900
+                        }
+                        NumberAnimation {
+                            from: 0.75
+                            to: 0.45
+                            duration: 900
+                        }
+                    }
+                }
+
+                Rectangle {
+                    anchors {
+                        right: parent.right
+                        top: parent.top
+                        bottom: parent.bottom
+                    }
+                    width: 1
+                    visible: btn.index < root.list.length - 1
+                    color: Theme.line
+                }
+
+                MouseArea {
+                    id: ma
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    onClicked: btn.modelData.activate()
+                }
             }
         }
     }

@@ -20,7 +20,7 @@ Rectangle {
 
     readonly property bool hovered: ma.containsMouse
     // Modules bind their labels to this so a fill takes its text with it.
-    readonly property color fg: tone === "warn" ? Theme.ground : tone === "sel" ? Theme.bright : Theme.dim
+    readonly property color fg: tone === "warn" ? Theme.ground : tone === "sel" ? Theme.bright : Theme.text
 
     // The menu's grabFocus already closed it on the click that lands here, so a
     // click right after closing must not reopen it.

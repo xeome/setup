@@ -7,8 +7,7 @@ const WEATHER = "https://wttr.in/G%C3%B6lc%C3%BCk,Kocaeli?format=j2";
 const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(2, "0");
 
-// isoWeek and greeting are copies of Calc.mjs, which the Desk uses and
-// calc.test.mjs checks. hometab.test.mjs fails if a copy drifts.
+// isoWeek and greeting are copies of Calc.mjs, which calc.test.mjs checks. hometab.test.mjs fails if a copy drifts.
 function isoWeek(d) {
     const thu = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 3 - (d.getDay() + 6) % 7);
     const jan1 = new Date(thu.getFullYear(), 0, 1);

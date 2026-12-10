@@ -18,7 +18,7 @@ BarModule {
         return s > 0 ? `${Math.floor(s / 3600)}h ${Math.floor(s % 3600 / 60)}m` : "unknown";
     }
 
-    minWidth: hasBattery ? Math.round(Theme.barText * 5.5) : 0
+    minWidth: hasBattery ? Math.round(Theme.body * 5.5) : 0
     tone: hasBattery && !plugged && pct <= 30 ? "warn" : ""
     tooltipText: menu.visible ? "" : [hasBattery ? `Time: ${hm(plugged ? bat?.timeToFull ?? 0 : bat?.timeToEmpty ?? 0)} left` : "", hasBattery && bat?.healthSupported ? `Capacity: ${Math.round(bat.healthPercentage)}%` : "", hasBattery ? `${Math.abs(bat?.changeRate ?? 0).toFixed(1)} watts` : "", `Profile: ${PowerProfile.toString(PowerProfiles.profile)}`].filter(l => l !== "").join("\n")
 

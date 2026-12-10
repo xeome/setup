@@ -24,7 +24,7 @@ FONT = ROOT / "home/.local/share/fonts/Doto[ROND,wght].ttf"
 DATA = runpy.run_path(str(ROOT / "infra/data.py"))
 DARK = DATA["PALETTE"]["dark"]
 BRIGHT = (*bytes.fromhex(DARK["bright"][1:]), 255)
-UNLIT = (26, 26, 28, 255)      # Desk.qml's unlit dot
+UNLIT = (26, 26, 28, 255)      # an unlit dot
 SS = 4                         # supersampling
 
 SIZE = 64                      # wordmark px

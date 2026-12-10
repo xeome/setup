@@ -21,7 +21,7 @@ BarModule {
     // open permanently; that is not someone recording.
     readonly property var recorders: Pipewire.nodes.values.filter(n => n.type === PwNodeType.AudioInStream && !n.name.startsWith("capture."))
 
-    minWidth: Math.round(Theme.barText * 5.5)
+    minWidth: Math.round(Theme.body * 5.5)
     tooltipText: menu.visible ? "" : [`Volume: ${volume}%`].concat(recorders.map(n => `󰍬 ${n.description || n.name}`)).join("\n")
 
     onClicked: button => {

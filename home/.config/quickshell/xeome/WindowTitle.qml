@@ -11,8 +11,8 @@ Row {
     id: root
 
     required property var screen
-    // The room the bar leaves before the search pill. The title shrinks first,
-    // then the class.
+    // The room the bar leaves before its right-hand modules. The title shrinks
+    // first, then the class.
     property real maxWidth
 
     readonly property var window: Compositor.focusedMonitor === screen.name ? ToplevelManager.activeToplevel : null
@@ -26,7 +26,7 @@ Row {
         id: titleLabel
         width: Math.min(implicitWidth, Math.max(0, root.maxWidth - (root.hasClass ? slash.implicitWidth + cls.implicitWidth + 2 * root.spacing : 0)))
         text: root.title === "" ? "Desktop" : root.title
-        color: root.title === "" ? Theme.text : Theme.dim
+        color: Theme.text
         elide: Text.ElideRight
     }
 

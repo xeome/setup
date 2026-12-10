@@ -1,6 +1,6 @@
 // node tools/calc.test.mjs — checks home/.config/quickshell/xeome/Calc.mjs.
 import assert from "node:assert/strict";
-import { crop, cpuBusy, isoWeek, greeting, dotsName, isDots, sourceOf } from "../home/.config/quickshell/xeome/Calc.mjs";
+import { crop, isoWeek, greeting, dotsName, isDots, sourceOf } from "../home/.config/quickshell/xeome/Calc.mjs";
 
 const rect = (x, y, width, height) => ({ x, y, width, height });
 
@@ -11,10 +11,6 @@ assert.deepEqual(crop(rect(1900.25, 1070.25, 19.75, 9.75), 1920, 1080, 3840, 216
 // A floating window hanging off the top-left: vips refuses a negative origin.
 assert.deepEqual(crop(rect(-5, -5, 20, 20), 100, 100, 100, 100), { x: 0, y: 0, w: 15, h: 15 });
 assert.equal(crop(rect(150, 10, 20, 20), 100, 100, 100, 100), null);
-
-// user nice system idle iowait irq softirq steal guest guest_nice. guest is
-// already inside user, so counting it again would read 30 instead of 22.
-assert.equal(cpuBusy("cpu  100 0 100 700 100 0 0 0 50 0", "cpu  200 0 200 1300 200 0 0 0 150 0"), 22);
 
 // 2027-01-01 is a Friday, still in 2026's week 53; 2026-12-28 is that week's Monday.
 assert.equal(isoWeek(new Date(2027, 0, 1)), 53);

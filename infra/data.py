@@ -16,7 +16,7 @@ PALETTE = {
     "dark": {
         # Grounds: the dark bar is `panel` at 88% (the light bar is `ground`),
         # everything floating is `raised`, and `panel` is a window's background
-        # (terminals, GTK views, the desk's tiles).
+        # (terminals, GTK views).
         "ground": "#0a0a0c",
         "panel": "#0e0e10",
         "raised": "#151618",

@@ -5,8 +5,7 @@ black up to CAP of the palette's dark `text`, so the wallpaper never outshines t
 text over it. Each dot keeps SAT of the cell's own colour, so a grey photo
 bakes grey; the cap holds for the grey, while a saturated dot's strongest
 channel can sit a little above it (cyan reaches 209 where white stops at 199). The dots dim towards the corners and carry a little grain. True
-black, not the shell's `ground`, because the desk's tiles sit on `panel` just
-above it and must lift off the screen.
+black, not the shell's `ground`.
 
     ~/.config/quickshell/dots.py [--out DIR] IMAGE...
 

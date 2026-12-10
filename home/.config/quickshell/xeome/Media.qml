@@ -29,7 +29,7 @@ BarModule {
     BarLabel {
         glyph: true
         text: root.player?.isPlaying ? "󰐊" : "󰏤"
-        color: root.fg
+        color: root.player?.isPlaying ? root.fg : Theme.dim
     }
 
     BarLabel {
@@ -38,7 +38,7 @@ BarModule {
         // Artist is often empty (podcasts, streams), so the separator only
         // joins two non-empty parts.
         text: root.clip([p?.trackArtist ?? "", p?.trackTitle ?? ""].filter(s => s !== "").join(" - "), 28)
-        color: root.fg
+        color: root.player?.isPlaying ? root.fg : Theme.dim
         font.italic: !(p?.isPlaying ?? false)
     }
 

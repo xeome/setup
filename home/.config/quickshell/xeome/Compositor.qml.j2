@@ -5,8 +5,8 @@ import Quickshell
 
 // The shell's one compositor seam: the focused monitor, the workspace list
 // (Hyprland and sway objects share name, active, urgent, monitor, activate()),
-// and for Shot and Desk the windows on a monitor's workspace. The window parts
-// are Hyprland-only: sway gets no window snapping and no Desk.
+// and for Shot the windows on a monitor's workspace. The window parts are
+// Hyprland-only: sway gets no window snapping.
 //
 // Templated, not detected at runtime: importing the wrong backend connects to
 // a missing socket and logs about it forever.
@@ -28,9 +28,6 @@ Singleton {
         return [];
     }
 
-    function empty(screen: var): bool {
-        return false;
-    }
 {%- else %}
     readonly property string focusedMonitor: Hyprland.focusedMonitor?.name ?? ""
 
@@ -59,8 +56,5 @@ Singleton {
             .map(o => Qt.rect(o.at[0] - screen.x, o.at[1] - screen.y, o.size[0], o.size[1]));
     }
 
-    function empty(screen: var): bool {
-        return (Hyprland.monitorFor(screen)?.activeWorkspace?.toplevels.values.length ?? 0) === 0;
-    }
 {%- endif %}
 }

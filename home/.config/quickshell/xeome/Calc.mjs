@@ -1,4 +1,5 @@
-// The arithmetic Shot, Desk and Walls depend on, kept out of QML so node can check it:
+// The arithmetic Shot, Calendar and Walls depend on, and the greeting zen's
+// hometab copies, kept out of QML so node can check it:
 // node tools/calc.test.mjs
 
 // The crop box in frame pixels for a selection in the screen's logical pixels,
@@ -22,20 +23,9 @@ export function isoWeek(d) {
     return Math.floor(Math.round((thu - jan1) / 86400000) / 7) + 1;
 }
 
-// Desk's greeting for an hour of the day, 0-23.
+// The greeting for an hour of the day, 0-23.
 export function greeting(h) {
     return h < 5 ? "night" : h < 12 ? "morning" : h < 18 ? "afternoon" : "evening";
-}
-
-// Busy percentage between two "cpu ..." lines of /proc/stat. Only the first
-// eight counters: guest and guest_nice are already inside user and nice.
-// idle and iowait both count as idle, as top does.
-export function cpuBusy(prev, cur) {
-    const a = prev.trim().split(/\s+/).slice(1, 9).map(Number);
-    const b = cur.trim().split(/\s+/).slice(1, 9).map(Number);
-    const total = b.reduce((s, v) => s + v, 0) - a.reduce((s, v) => s + v, 0);
-    const idle = b[3] + b[4] - a[3] - a[4];
-    return total > 0 ? Math.round(100 * (total - idle) / total) : 0;
 }
 
 // The dot-matrix bake of a wallpaper file, as dots.py names it: the last

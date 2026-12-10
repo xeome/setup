@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Layouts
 import Quickshell
 import Quickshell.Wayland
 
@@ -10,10 +9,6 @@ PanelWindow {
 
     required property var modelData
     screen: modelData
-
-    // Room for the centred pill once the title has shortened to nothing, so
-    // the title gives way first, then the pill's text, then the pill.
-    readonly property real room: 2 * (width / 2 - Theme.pad - Math.max(workspaces.width + 14, rightRow.width) - 16)
 
     WlrLayershell.namespace: "quickshell-bar"
     anchors {
@@ -65,92 +60,7 @@ PanelWindow {
             leftMargin: 14
             verticalCenter: parent.verticalCenter
         }
-        maxWidth: Math.max(0, (pill.visible ? pill.x : rightRow.x) - x - 16)
-    }
-
-    // The launcher's keys (keybinds.lua) on a search field look-alike.
-    Rectangle {
-        id: pill
-
-        readonly property real compact: 16 + search.implicitWidth + keys.implicitWidth + row.spacing
-        readonly property bool showText: root.room >= compact + hint.implicitWidth + row.spacing
-
-        anchors.centerIn: parent
-        visible: root.room >= compact
-        width: showText ? Math.min(360, root.room) : compact
-        height: 28
-        radius: 10
-        color: pillMouse.containsMouse ? Theme.hover : Theme.card
-        border.width: 1
-        border.color: Theme.line
-
-        Behavior on color {
-            ColorAnimation {
-                duration: Theme.anim
-                easing.type: Theme.ease
-            }
-        }
-
-        RowLayout {
-            id: row
-            anchors {
-                fill: parent
-                leftMargin: 10
-                rightMargin: 6
-            }
-            spacing: 8
-
-            BarLabel {
-                id: search
-                glyph: true
-                text: "󰍉"
-                color: Theme.dim
-            }
-
-            BarLabel {
-                id: hint
-                Layout.fillWidth: true
-                visible: pill.showText
-                text: "Search or run a command…"
-                color: Theme.dim
-                weight: 400
-            }
-
-            Row {
-                id: keys
-                spacing: 3
-
-                Repeater {
-                    model: ["Super", "R"]
-
-                    Rectangle {
-                        required property string modelData
-
-                        width: key.implicitWidth + 10
-                        height: key.implicitHeight + 2
-                        radius: 5
-                        color: Theme.sel
-                        border.width: 1
-                        border.color: Theme.line
-
-                        BarText {
-                            id: key
-                            anchors.centerIn: parent
-                            text: parent.modelData
-                            color: Theme.dim
-                            font.pixelSize: Theme.caption
-                        }
-                    }
-                }
-            }
-        }
-
-        MouseArea {
-            id: pillMouse
-            anchors.fill: parent
-            hoverEnabled: true
-            onClicked: Quickshell.execDetached(["vicinae", "toggle"])
-        }
+        maxWidth: Math.max(0, rightRow.x - x - 16)
     }
 
     Row {
