@@ -2,8 +2,10 @@
 #   systemd-run --user --scope --slice=agents.slice <command>
 # and refuse to run when this unit is missing, which reads as MemoryMax=infinity.
 # A runaway build dies instead of swapping the desktop out.
+# Builds also get only the CPU time the desktop apps leave, so the desktop never stutters.
 # The name has no dash: a dash would nest it under another slice.
 
 [Slice]
 MemoryMax=50%
 MemorySwapMax=0
+CPUWeight=idle
