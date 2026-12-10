@@ -1,9 +1,10 @@
 #!/bin/bash
 # Now-playing for the lock screen's bottom left (hyprlock.conf).
-#   --arturl   path of the current art; remote art is cached in
-#              ~/.cache/playerctlock-art under a hash of its URL (never cleaned
-#              up). With nothing playing it is a transparent pixel, because
-#              hyprlock keeps the last image when the path stops resolving.
+#   --arturl   path of the current art, also linked as current.png; remote art
+#              is cached in ~/.cache/playerctlock-art under a hash of its URL
+#              (never cleaned up). With nothing playing it is a transparent
+#              pixel, because hyprlock keeps the last image when the path stops
+#              resolving.
 #   --text DIM "title · player" as Pango markup, the player part in colour DIM;
 #              empty with nothing playing.
 
@@ -23,16 +24,31 @@ case "$1" in
 --arturl)
 	mkdir -p "$cache_dir"
 	none="$cache_dir/none.png"
+	current="$cache_dir/current.png"
 	[ -f "$none" ] || echo 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==' | base64 -d >"$none"
 	url=$(metadata mpris:artUrl)
-	art_path=$none
-	if [[ $url == file://* ]]; then
+	if [ -z "$url" ]; then
+		art_path=$none
+	elif [[ $url == file://* ]]; then
 		art_path=${url#file://}
-	elif [ -n "$url" ]; then
+	else
 		cache_file="$cache_dir/$(echo -n "$url" | sha1sum | awk '{print $1}')"
-		[ -f "$cache_file" ] || curl --silent --max-time 4 --output "$cache_file" "$url"
-		[ -f "$cache_file" ] && art_path=$cache_file
+		if [ -f "$cache_file" ]; then
+			art_path=$cache_file
+		else
+			# Fetched in the background, so the lock never waits on the network; a
+			# later refresh finds it. The .part file keeps one download per cover
+			# and hides a half-written one.
+			if [ ! -e "$cache_file.part" ]; then
+				(curl --silent --fail --max-time 10 --output "$cache_file.part" "$url" &&
+					mv "$cache_file.part" "$cache_file" || rm -f "$cache_file.part") >/dev/null 2>&1 &
+			fi
+			art_path=$(readlink "$current")
+			art_path=${art_path:-$none}
+		fi
 	fi
+	# hyprlock opens current.png on its first frame, so the last cover shows at once.
+	[ "$(readlink "$current")" = "$art_path" ] || ln -sfn "$art_path" "$current"
 	echo "$art_path"
 	;;
 --text)
