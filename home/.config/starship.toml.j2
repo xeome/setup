@@ -1,21 +1,23 @@
-format = """$hostname$directory$git_branch$git_state$git_status$cmd_duration$python$fill$memory_usage$line_break$status$character"""
+# One line, as the Rice v4 board's terminal: "~/dots main › ".
+format = """$hostname$directory$git_branch$git_state$git_status$cmd_duration$python$status$character"""
 
 [hostname]
-format = '[ $hostname ](bold fg:{{ palette.dark.bright }} bg:{{ palette.dark.rule }})'
+format = '[$hostname]($style) '
+style = "fg:{{ palette.dark.dim }}"
 
 [directory]
-style = "bold fg:{{ palette.dark.bright }} bg:{{ palette.dark.rule }}"
-format = '[ $path ]($style)'
+style = "fg:{{ palette.dark.text }}"
+format = '[$path]($style)'
 truncation_length = 4
 truncation_symbol = '…/'
 
 [git_branch]
 format = ' [$branch]($style)'
-style = "dimmed"
+style = "fg:{{ palette.dark.dim }}"
 
 [git_status]
-format = '([$all_status$ahead_behind]($style))'
-style = "bold"
+format = '( [$all_status$ahead_behind]($style))'
+style = "fg:{{ palette.dark.dim }}"
 conflicted = "~"
 untracked = "?"
 modified = "!"
@@ -28,39 +30,31 @@ behind = "⇣${count}"
 diverged = "⇕${ahead_count}⇣${behind_count}"
 
 [git_state]
-format = ' \([$state( $progress_current/$progress_total)]($style)\) '
-style = "dimmed"
+format = ' \([$state( $progress_current/$progress_total)]($style)\)'
+style = "fg:{{ palette.dark.dim }}"
 
+# A failed command shows through status's exit code, so › stays one colour.
 [character]
-success_symbol = "[❯](bold)"
-error_symbol = "[❯](inverted bold)"
-vimcmd_symbol = "[❮](bold)"
-vimcmd_replace_one_symbol = "[❮](bold)"
-vimcmd_replace_symbol = "[❮](bold)"
-vimcmd_visual_symbol = "[❮](bold)"
+format = ' $symbol '
+success_symbol = "[›](fg:{{ palette.dark.hot }})"
+error_symbol = "[›](fg:{{ palette.dark.hot }})"
+vimcmd_symbol = "[‹](fg:{{ palette.dark.hot }})"
+vimcmd_replace_one_symbol = "[‹](fg:{{ palette.dark.hot }})"
+vimcmd_replace_symbol = "[‹](fg:{{ palette.dark.hot }})"
+vimcmd_visual_symbol = "[‹](fg:{{ palette.dark.hot }})"
 
 [cmd_duration]
 format = " [$duration]($style)"
-style = "dimmed"
+style = "fg:{{ palette.dark.dim }}"
 min_time = 500
 
 [python]
 format = " [$virtualenv]($style)"
-style = "dimmed"
-
-[fill]
-symbol = " "
-
-[memory_usage]
-format = '$symbol[${ram_pct}]($style)'
-disabled = false
-threshold = -1
-symbol = '  '
-style = 'dimmed'
+style = "fg:{{ palette.dark.dim }}"
 
 [status]
-style = 'dimmed'
+style = "fg:{{ palette.dark.dim }}"
 symbol = ''
-format = '[$common_meaning$signal_name$maybe_int]($style) '
+format = ' [$common_meaning$signal_name$maybe_int]($style)'
 map_symbol = true
 disabled = false
