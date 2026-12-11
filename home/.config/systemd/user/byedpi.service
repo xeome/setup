@@ -3,9 +3,10 @@ Description=ByeDPI SOCKS proxy for equibop
 Documentation=https://github.com/hufrea/byedpi
 
 [Service]
-# Options from the package's /etc/byedpi.conf, bound to loopback: ciadpi
-# listens on 0.0.0.0 by default.
-ExecStart=/usr/bin/ciadpi --ip 127.0.0.1 --port 1080 --split 1 --disorder 3+s --mod-http=h,d --auto=torst --tlsrec 1+s
+# The package's /etc/byedpi.conf options without --auto=torst, bound to
+# loopback (ciadpi listens on 0.0.0.0 by default). --auto put --tlsrec into a
+# fallback group, so the first attempt went out with no TLS split and got reset.
+ExecStart=/usr/bin/ciadpi --ip 127.0.0.1 --port 1080 --split 1 --disorder 3+s --mod-http=h,d --tlsrec 1+s
 Restart=on-failure
 
 [Install]
