@@ -9,8 +9,8 @@ font-style-bold = Bold
 font-style-italic = Italic
 font-style-bold-italic = Bold Italic
 
-# Opaque (background-opacity defaults to 1), so contrast does not depend on
-# the wallpaper.
+background-opacity = 0.88
+background-blur = true
 window-padding-x = 15
 window-padding-y = 15
 
