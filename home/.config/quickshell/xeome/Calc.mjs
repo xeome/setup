@@ -28,24 +28,6 @@ export function greeting(h) {
     return h < 5 ? "night" : h < 12 ? "morning" : h < 18 ? "afternoon" : "evening";
 }
 
-// The dot-matrix bake of a wallpaper file, as dots.py names it: the last
-// extension swapped for -dots.png.
-export function dotsName(file) {
-    return file.replace(/\.[^.]*$/, "") + "-dots.png";
-}
-
-export function isDots(file) {
-    return file.endsWith("-dots.png");
-}
-
-// Where waypaper's current wallpaper (`~/…` as it writes it) sits in the
-// picker's list of originals, and whether it is a bake: from Walls' store, or
-// one baked into the repo beside its original. index -1 for anything else.
 export function sourceOf(current, files) {
-    const name = current.slice(current.lastIndexOf("/") + 1);
-    const plain = files.indexOf(name);
-    if (plain >= 0)
-        return { index: plain, dots: false };
-    const baked = files.findIndex(f => dotsName(f) === name);
-    return { index: baked, dots: baked >= 0 };
+    return files.indexOf(current.slice(current.lastIndexOf("/") + 1));
 }

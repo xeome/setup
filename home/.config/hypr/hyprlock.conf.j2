@@ -10,11 +10,14 @@ general {
     text_trim = true
 }
 
-# Baked by tools/grain.py, because hyprlock can't draw a gradient or blur a
-# shape. No screenshot: the lock screen is its own surface.
 background {
-    path = ~/.config/hypr/graphite-lock.png
+    path =
+    reload_cmd = sed -n '/^wallpaper = /!d; s|^wallpaper = ||; s|^~/|{{ home }}/|; p; q' ~/.config/waypaper/config.ini
+    reload_time = -1
     color = {{ rgba(palette.dark.ground) }}
+    blur_passes = 3
+    blur_size = 8
+    brightness = 0.45
 }
 
 # Laid out as the Rice v4 Lock board (1440×1024), its offsets scaled by 1.055 to
@@ -97,8 +100,6 @@ label {
     valign = center
 }
 
-# The field's fill is half transparent, so the background's glow (grain.py)
-# shows through.
 input-field {
     monitor = $lock_output
     size = {{ (200 * ts) | round | int }}, {{ (44 * ts) | round | int }}

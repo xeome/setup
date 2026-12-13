@@ -44,6 +44,11 @@ password: packages and `/etc` run again only when a file they read changed.
 To run them regardless, delete `~/.local/state/dots/system.sha256`, then run
 `dots`.
 
+Run `wallpapers` in zsh to copy missing pictures from
+[Slimserve](https://files.xeome.dev/wallpapers/) into `~/.config/wallpapers`.
+It never replaces or removes local files. Pick one with `Super+Shift+W`.
+Hyprlock dims and blurs the selected wallpaper each time you lock.
+
 Zen's new tab and homepage are `home/.config/zen/hometab`, an unsigned
 extension that every apply points each Zen profile at. Zen installs it
 disabled: enable it once in the add-ons prompt, and disable any other new-tab

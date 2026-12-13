@@ -1,3 +1,4 @@
 # Written into the cwd when a pyinfra run fails.
 infra/pyinfra-debug.log
 __pycache__/
+/home/.config/wallpapers/

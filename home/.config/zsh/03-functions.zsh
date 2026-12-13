@@ -9,6 +9,11 @@ jqi() {
     jq . "$1" > "tmp_$$.json" && mv "tmp_$$.json" "$1"
 }
 
+wallpapers() {
+    rclone copy :http: "$HOME/.config/wallpapers" --http-url https://files.xeome.dev/wallpapers/ \
+        --max-depth 1 --ignore-existing --ignore-case --include '*.{jpg,jpeg,png,webp}' -P
+}
+
 kb() { npx kanban-cli@0.3.1 "$@"; }
 
 # Claude Code on Codex through CLIProxyAPI (cli-proxy-api.service). The token

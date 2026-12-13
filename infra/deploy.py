@@ -47,7 +47,7 @@ PACKAGES = {
                 "htop", "hyprlock", "inter-font", "jq", "just", "kdeconnect", "kvantum", "kvantum-qt5",
                 "libnotify", "mate-polkit", "most", "neovim", "network-manager-applet",
                 "pamixer", "pavucontrol", "playerctl", "python-gobject", "python-numpy",
-                "python-pillow", "qt5ct", "qt6ct", "quickshell", "rbw", "seahorse", "starship",
+                "python-pillow", "qt5ct", "qt6ct", "quickshell", "rbw", "rclone", "seahorse", "starship",
                 "swayidle", "thunar", "ttf-jetbrains-mono-nerd", "vim", "wl-clipboard",
                 "xorg-xprop", "xorg-xwayland", "yazi", "yt-dlp", "zathura", "zellij", "zoxide",
                 "zsh", "zsh-completions",
