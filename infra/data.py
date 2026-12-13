@@ -40,7 +40,7 @@ PALETTE = {
         # Every edge is two lines: `line` one pixel in, `ring` as the outer pixel.
         "line": "#ffffff14",
         "ring": "#0000004d",
-        "focus": "#ffffff80",  # sway's focused border; Hyprland draws a gradient from hot
+        "focus": "#ffffff80",  # sway's focused border
         "lift": "#ffffff0d",  # a card's top edge
         "card": "#ffffff05",
         "hover": "#ffffff0d",

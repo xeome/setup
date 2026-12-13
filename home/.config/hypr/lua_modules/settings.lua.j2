@@ -1,8 +1,7 @@
 -- Monitors are in hyprland.lua.
 
--- The hot end is built here because a
--- translucent palette token must be black or white.
-local focus = { colors = { "rgba(ffffff26)", "rgba({{ palette.dark.hot[1:] }}4d)" }, angle = 135 }
+-- Keep the outer focus line quiet beside borders drawn by apps.
+local focus = "rgba(ffffff40)"
 local line = "rgba({{ palette.dark.line[1:] }})"
 
 hl.config({
