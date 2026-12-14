@@ -6,3 +6,10 @@ go = "1.27"
 [settings]
 # Keep `go install` output in ~/go/bin so tools survive Go upgrades.
 go_set_gobin = false
+
+# Without these Gradle, Android and pub write ~/.gradle, ~/.android, ~/.pub-cache.
+[env]
+ANDROID_USER_HOME = "{{env.HOME}}/.local/share/android"
+GRADLE_USER_HOME = "{{env.HOME}}/.local/share/gradle"
+PUB_CACHE = "{{env.HOME}}/.cache/pub"
+_.path = ["{{env.HOME}}/.cache/pub/bin"]
