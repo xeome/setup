@@ -26,12 +26,12 @@ path=(
     "$HOME/.local/bin"
     "$HOME/.local/bin/zig"
     "$HOME/.npm-global/bin"
-    "/usr/local/go/bin"
     "$HOME/.cache/.bun/bin"
     "${path[@]}"
 )
 
-command -v go &>/dev/null && path+=("$(go env GOPATH)/bin")
+# mise activates go only after this file, so `go env GOPATH` fails here.
+path+=("$HOME/go/bin")
 [[ -d "$HOME/.local/share/junest/bin" ]] && path+=("$HOME/.local/share/junest/bin")
 
 # Flutter and Android SDK live under XDG dirs on machines that have them;
