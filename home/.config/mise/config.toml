@@ -1,0 +1,8 @@
+[tools]
+android-sdk = "24"
+flutter = "3.50.2"
+go = "1.27"
+
+[settings]
+# Keep `go install` output in ~/go/bin so tools survive Go upgrades.
+go_set_gobin = false
