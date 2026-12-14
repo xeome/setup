@@ -36,13 +36,16 @@ set highlight-active-color      rgba({{ rgb(palette.dark.warm) | replace(" ", ""
 set highlight-fg                "{{ palette.dark.ground }}"
 
 set render-loading              true
-set render-loading-bg           "{{ palette.dark.panel }}"
+set render-loading-bg           "{{ palette.dark.raised }}"
 set render-loading-fg           "{{ palette.dark.text }}"
 
-# Recolor maps a document's white and black onto panel and text.
+# A page one step above the panel shows its edges and softens the glare of
+# light text on near-black; text stays at about 14:1.
 set recolor                     true
-set recolor-lightcolor          "{{ palette.dark.panel }}"
+set recolor-lightcolor          "{{ palette.dark.raised }}"
 set recolor-darkcolor           "{{ palette.dark.text }}"
+set recolor-keephue             true
+set recolor-reverse-video       true
 
 set window-title-home-tilde true
 set statusbar-basename true
@@ -50,5 +53,7 @@ set selection-clipboard clipboard
 set adjust-open "width"
 set guioptions ""
 set first-page-column 1:2
+set page-v-padding 12
+set scroll-full-overlap 0.08
 map j feedkeys "<C-Down>"
 map k feedkeys "<C-Up>"
