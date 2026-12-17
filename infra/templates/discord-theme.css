@@ -2,7 +2,7 @@
  * @name graphite
  * @description graphite-ui's tokens on Discord's own colour variables
  * @author xeome
- * @version 1.0.0
+ * @version 2.0.0
  */
 
 /* Discord's design tokens, not its class names, which Discord hashes and
@@ -10,13 +10,17 @@
  * of breaking the layout. The token list and the selector follow
  * midnight-discord (refact0r): its changelog says when Discord renames one.
  *
- * Dark only: Discord picks its theme itself rather than following the desktop. */
+ * Dark only: Discord picks its theme itself rather than following the desktop.
+ *
+ * Surfaces are solid: Discord's --background-gradient-* variables stay unset,
+ * so it paints plain colours and nothing repaints on scroll. */
 
 body,
 .theme-dark:not(.custom-user-profile-theme) {
     --font-primary: 'Inter', sans-serif;
-    --font-display: 'Inter', sans-serif;
-    --font-headline: 'Inter', sans-serif;
+    --font-display: 'Inter Display', 'Inter', sans-serif;
+    --font-headline: 'Inter Display', 'Inter', sans-serif;
+    --font-code: ui-monospace, 'JetBrains Mono', monospace;
 
     /* Grounds: the server and channel lists are the ground, the chat is the
      * inset panel, popouts and modals are raised. Discord paints the chat
@@ -39,6 +43,13 @@ body,
     --channeltextarea-background: {{ palette.dark.raised }};
     --input-background-default: {{ palette.dark.well }};
 
+    --elevation-low: none;
+    --shadow-low: none;
+    --elevation-medium: 0 0 0 1px {{ rgba(palette.dark.ring) }}, 0 12px 32px {{ rgba(palette.dark.shadow) }};
+    --shadow-medium: var(--elevation-medium);
+    --elevation-high: var(--elevation-medium);
+    --shadow-high: var(--elevation-medium);
+
     /* Translucent states: hover, selection, the faint message hover. */
     --background-mod-subtle: {{ rgba(palette.dark.hover) }};
     --background-mod-muted: {{ rgba(palette.dark.hover) }};
@@ -53,7 +64,9 @@ body,
     --app-frame-border: {{ rgba(palette.dark.line) }};
     --border-subtle: {{ rgba(palette.dark.line) }};
     --border-normal: {{ rgba(palette.dark.line) }};
+    --border-strong: {{ rgba(palette.dark.line2) }};
     --input-border-default: {{ rgba(palette.dark.line2) }};
+    --input-border-hover: {{ rgba(palette.dark.line2) }};
     --input-border-active: {{ palette.dark.warm }};
     --border-focus: {{ palette.dark.warm }};
     --scrollbar-auto-thumb: {{ palette.dark.rule }};
@@ -79,7 +92,55 @@ body,
     --icon-strong: {{ palette.dark.text }};
     --mention-foreground: {{ palette.dark.bright }};
     --text-brand: {{ palette.dark.text }};
+    --icon-link: {{ palette.dark.dim }};
+    /* A link is chrome, so it has no hue. */
     --text-link: {{ palette.dark.bright }};
+
+    --status-positive: {{ palette.dark.ok }};
+    --status-positive-background: {{ palette.dark.ok }};
+    --status-online: {{ palette.dark.ok }};
+    --status-speaking: {{ palette.dark.ok }};
+    --status-warning: {{ palette.dark.warm }};
+    --status-danger: {{ palette.dark.hot }};
+    --text-status-online: {{ palette.dark.ok }};
+    --text-status-idle: {{ palette.dark.warm }};
+    --text-status-dnd: {{ palette.dark.hot }};
+    --text-status-offline: {{ palette.dark.dim }};
+    --text-feedback-positive: {{ palette.dark.ok }};
+    --text-feedback-info: {{ palette.dark.cool }};
+    --text-feedback-warning: {{ palette.dark.warm }};
+    --text-feedback-critical: {{ palette.dark.hot }};
+    --icon-feedback-positive: {{ palette.dark.ok }};
+    --icon-feedback-warning: {{ palette.dark.warm }};
+    --icon-feedback-critical: {{ palette.dark.hot }};
+    --background-feedback-positive: color-mix(in srgb, {{ palette.dark.ok }} 18%, transparent);
+    --background-feedback-info: color-mix(in srgb, {{ palette.dark.cool }} 18%, transparent);
+    --background-feedback-warning: color-mix(in srgb, {{ palette.dark.warm }} 18%, transparent);
+    --background-feedback-critical: color-mix(in srgb, {{ palette.dark.hot }} 18%, transparent);
+    --input-border-error-default: {{ palette.dark.hot }};
+    --control-critical-primary-background-default: {{ palette.dark.hot }};
+    --control-critical-primary-background-hover: {{ palette.dark.hot }};
+    --control-critical-primary-background-active: {{ palette.dark.hot }};
+    --control-critical-primary-text-default: {{ palette.dark.ground }};
+    --control-critical-primary-text-hover: {{ palette.dark.ground }};
+    --control-critical-primary-text-active: {{ palette.dark.ground }};
+    --control-critical-primary-icon-default: {{ palette.dark.ground }};
+    --control-critical-primary-icon-hover: {{ palette.dark.ground }};
+    --control-critical-primary-icon-active: {{ palette.dark.ground }};
+
+    /* The kind hues mixed 85% toward text hold 6.2:1 or more on raised. */
+    --text-code: {{ palette.dark.text }};
+    --text-code-variable: {{ palette.dark.text }};
+    --text-code-comment: {{ palette.dark.dim }};
+    --text-code-keyword: color-mix(in oklab, {{ palette.dark.s7 }} 85%, {{ palette.dark.text }});
+    --text-code-title: color-mix(in oklab, {{ palette.dark.s1 }} 85%, {{ palette.dark.text }});
+    --text-code-string: color-mix(in oklab, {{ palette.dark.s3 }} 85%, {{ palette.dark.text }});
+    --text-code-builtin: color-mix(in oklab, {{ palette.dark.s2 }} 85%, {{ palette.dark.text }});
+    --text-code-tag: color-mix(in oklab, {{ palette.dark.s5 }} 85%, {{ palette.dark.text }});
+    --text-code-section: color-mix(in oklab, {{ palette.dark.s4 }} 85%, {{ palette.dark.text }});
+    --text-code-bullet: color-mix(in oklab, {{ palette.dark.s4 }} 85%, {{ palette.dark.text }});
+    --text-code-addition: {{ palette.dark.ok }};
+    --text-code-deletion: {{ palette.dark.hot }};
 
     --control-primary-background-default: {{ palette.dark.bright }};
     --control-primary-background-hover: {{ palette.dark.text }};
@@ -117,4 +178,31 @@ body,
      * is 3.4:1 on the ground. */
     --brand-500: {{ palette.light.dim }};
     --blurple-50: {{ palette.light.dim }};
+}
+
+body {
+    font-feature-settings: "cv11", "ss03";
+}
+
+/* Without a hue, a link in a message needs its underline. */
+[class*="markup_"] a {
+    text-decoration: underline;
+    text-decoration-color: {{ rgba(palette.dark.line2) }};
+    text-underline-offset: 2px;
+}
+
+/* The Friends tab's Add Friend button is the primary action, but Discord gives
+ * its text a fixed white instead of the primary text colour. While its page is
+ * open it reads as the current tab instead. */
+#app-mount [class*="addFriend_"] {
+    background-color: {{ palette.dark.bright }};
+    color: {{ palette.dark.ground }};
+}
+#app-mount [class*="addFriend_"]:hover {
+    background-color: {{ palette.dark.text }};
+    color: {{ palette.dark.ground }};
+}
+#app-mount [class*="addFriend_"][aria-selected="true"] {
+    background-color: {{ rgba(palette.dark.sel) }};
+    color: {{ palette.dark.bright }};
 }
