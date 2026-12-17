@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """Builds graphite's Kvantum theme, the Qt side of the GTK themes, from
 KvLibadwaita: libadwaita's shapes, so Qt and GTK apps match, recoloured to
-PALETTE in infra/data.py and given graphite's two-line edges, corner glow
-and grain.
+PALETTE in infra/data.py and given graphite's hairline edges.
 
-Generated, not committed: infra/apply.py runs this whenever the palette, this
-file or the grain tile changes.
+Generated, not committed: infra/apply.py runs this whenever the palette or
+this file changes.
 
     kvantum.py [OUTDIR]     default ~/.config/Kvantum/graphite
 
@@ -13,7 +12,6 @@ KvLibadwaita is GPL-3.0 (github.com/GabePoel/KvLibadwaita); the theme this
 writes is a derivative of it under the same licence. It is not maintained
 upstream, so the pin below is the version every colour in TABLE was read from.
 """
-import base64
 import pathlib
 import re
 import runpy
@@ -26,7 +24,6 @@ PIN = "1f4e0bec44b13dabfa1fe4047aa8eeaccf2f3557"
 CACHE = pathlib.Path.home() / ".cache/kvlibadwaita-src"
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PALETTE = runpy.run_path(str(ROOT / "infra/data.py"))["PALETTE"]
-GRAIN = ROOT / "home/.config/quickshell/xeome/grain-ground.png"
 
 SVG_NS = "http://www.w3.org/2000/svg"
 XLINK = "{http://www.w3.org/1999/xlink}href"
@@ -61,9 +58,10 @@ def fetch():
 
 
 def tokens(mode):
-    """{name: (#rrggbb, alpha)} from the palette, which writes #rrggbb[aa]."""
+    p = PALETTE[mode]
+    flat = {f"flat.{k}": v for k, v in p["flat"].items()}
     return {name: (h[:7], round(int(h[7:] or "ff", 16) / 255, 3))
-            for name, h in PALETTE[mode].items() if isinstance(h, str)}
+            for name, h in {**p, **flat}.items() if isinstance(h, str)}
 
 
 def style_of(e):
@@ -262,8 +260,8 @@ def flatten(root, recolour):
 
 
 # Upstream elements the generated ones replace. KvLibadwaita draws controls
-# as solid fills with no edge; graphite's are nearly clear with a two-line
-# edge, so their frames and interiors are drawn here instead (EDGES).
+# as solid fills with no edge; graphite's are clear inside a hairline, so
+# their frames and interiors are drawn here instead (EDGES).
 REPLACED = re.compile(
     r"(button|tbutton|lineedit|combo|tab|tooltip|common|menu)"
     r"-(normal|focused|pressed|toggled|disabled)(-inactive)?"
@@ -277,22 +275,22 @@ REPLACED = re.compile(
 # "focused" is Kvantum's word for hover, except on line edits, where it is
 # keyboard focus, which graphite marks in warm.
 EDGES = {
-    "button": (6, {"normal": ("card", "line"), "focused": ("hover", "line"),
-                   "pressed": ("sel", "line"), "toggled": ("sel", "line")}),
+    "button": (6, {"normal": (None, "line2"), "focused": ("hover", "line2"),
+                   "pressed": ("sel", "line2"), "toggled": ("sel", "line2")}),
     "tbutton": (6, {"normal": (None, None), "focused": ("hover", "line"),
                     "pressed": ("sel", "line"), "toggled": ("sel", "line")}),
-    "lineedit": (6, {"normal": ("card", "line"), "focused": ("card", "warm")}),
-    "combo": (6, {"normal": ("card", "line"), "focused": ("hover", "line"),
-                  "pressed": ("sel", "line"), "toggled": ("sel", "line")}),
+    "lineedit": (6, {"normal": ("well", "line2"), "focused": ("well", "warm")}),
+    "combo": (6, {"normal": (None, "line2"), "focused": ("hover", "line2"),
+                  "pressed": ("sel", "line2"), "toggled": ("sel", "line2")}),
     "tab": (6, {"normal": (None, None), "focused": ("hover", None), "toggled": ("sel", "line")}),
-    "menu": (10, {"normal": ("raised", "line")}),
-    "tooltip": (6, {"normal": ("raised", "line")}),
+    "menu": (8, {"normal": ("raised", "line2")}),
+    "tooltip": (6, {"normal": ("raised", "line2")}),
     # QFrame panels and scroll areas: flat chrome, so square, and no fill.
     "common": (0, {"normal": (None, "line")}),
 }
 
 # kvconfig keys the generated elements need. Frame widths equal the corner
-# radius, since a two-line edge cannot fit in KvLibadwaita's 1px slices, and
+# radius, since a ring and a line cannot fit in KvLibadwaita's 1px slices, and
 # expansion is off so corners keep their radius instead of stretching.
 def frame(el, w):
     return {"frame.element": el, "interior.element": el, "frame.top": w, "frame.bottom": w,
@@ -300,9 +298,10 @@ def frame(el, w):
 
 
 SECTIONS = {
-    # Kvantum's own section is "%General". No shadow: the ring is the edge, and
-    # a depth with no shadow artwork pads every menu by it, which Qt 6.11 on
-    # Wayland no longer lets Kvantum move back over its menu bar item.
+    # No shadow, against graphite's
+    # popover shadow: a depth with no shadow artwork pads every menu by it,
+    # which Qt 6.11 on Wayland no longer lets Kvantum move back over its menu
+    # bar item.
     "%General": {"menu_shadow_depth": 0, "tooltip_shadow_depth": 0},
     "PanelButtonCommand": frame("edge-button", 6),
     "ToolbarButton": frame("edge-tbutton", 6),
@@ -310,20 +309,11 @@ SECTIONS = {
     "ToolbarLineEdit": frame("edge-lineedit", 6),
     "ComboBox": frame("edge-combo", 6),
     "Tab": frame("edge-tab", 6),
-    "Menu": frame("edge-menu", 10),
+    "Menu": frame("edge-menu", 8),
     "ToolTip": frame("edge-tooltip", 6),
     "GenericFrame": {"frame.element": "edge-common", "interior.element": "edge-common", "frame.top": 2, "frame.bottom": 2,
                      "frame.left": 2, "frame.right": 2},
 }
-# The fixed-size glow: Kvantum draws the window interior at least this big
-# and cuts it at the window's right and bottom (Theme-Config, min_width under
-# Window), so a glow at its top-left keeps its size. 4096 exceeds every
-# monitor in infra/data.py; a bigger window would stretch it.
-GLOW_CANVAS = 4096
-GLOW_RADIUS = 360  # Surface.qml's glowSize 480 * 0.75
-GRAIN_TILE = 160
-
-
 def svg(tag, **attrs):
     return ET.Element(f"{{{SVG_NS}}}{tag}", {k.replace("_", "-"): str(v) for k, v in attrs.items()})
 
@@ -341,11 +331,13 @@ def slices(fam, state, radius, fill, edge, t):
     """The interior and eight frame slices of one state, as SVG groups.
 
     Each slice is drawn in its own box, one unit per pixel: the ring is the
-    outer pixel, the line the next, the fill the rest. Kvantum draws the
-    interior inside the frame widths, so the slices carry the fill too.
+    outer pixel, the line the next, the fill the rest. Only floating surfaces
+    (menus, tooltips) have a ring; on a control the outer pixel stays clear.
+    Kvantum draws the interior inside the frame widths, so the slices carry
+    the fill too.
     """
     w = max(radius, 2)
-    ring = "ring" if edge else None
+    ring = "ring" if edge and fam in ("menu", "tooltip") else None
     out = []
 
     def group(name, *shapes):
@@ -395,27 +387,11 @@ def slices(fam, state, radius, fill, edge, t):
     return out
 
 
-def window(mode, t):
-    """window-normal: the ground, and in dark mode graphite's corner glow,
-    plus the grain tile Kvantum repeats over it (window-normal-pattern)."""
-    out = [svg("g", id="window-normal")]
-    out[0].append(svg("rect", x=0, y=0, width=GLOW_CANVAS, height=GLOW_CANVAS,
-                      style=f"fill:{t['ground'][0]};fill-opacity:1;stroke:none"))
-    if mode == "dark":
-        c, a = t["glow"]
-        grad = svg("radialGradient", id="graphite-glow", cx=0, cy=0, r=GLOW_RADIUS,
-                   gradientUnits="userSpaceOnUse")
-        grad.append(svg("stop", offset=0, style=f"stop-color:{c};stop-opacity:{a:g}"))
-        grad.append(svg("stop", offset=1, style=f"stop-color:{c};stop-opacity:0"))
-        out.append(grad)
-        out[0].append(svg("rect", x=0, y=0, width=GLOW_CANVAS, height=GLOW_CANVAS,
-                          style="fill:url(#graphite-glow);fill-opacity:1;stroke:none"))
-        tile = svg("g", id="window-normal-pattern")
-        img = svg("image", x=0, y=0, width=GRAIN_TILE, height=GRAIN_TILE)
-        img.set(XLINK, "data:image/png;base64," + base64.b64encode(GRAIN.read_bytes()).decode())
-        tile.append(img)
-        out.append(tile)
-    return out
+def window(t):
+    g = svg("g", id="window-normal")
+    g.append(svg("rect", x=0, y=0, width=16, height=16,
+                 style=f"fill:{t['ground'][0]};fill-opacity:1;stroke:none"))
+    return [g]
 
 
 def kvcolour(c, a):
@@ -423,13 +399,8 @@ def kvcolour(c, a):
     return c if a >= 1 else f"{c}{round(a * 255):02x}"
 
 
-def patch_kvconfig(text, mode, recolour):
-    """Recolour every colour key and apply SECTIONS (and the window keys)."""
+def patch_kvconfig(text, recolour):
     sections = {k: dict(v) for k, v in SECTIONS.items()}
-    if mode == "dark":
-        sections.setdefault("Window", {}).update({
-            "min_width": GLOW_CANVAS, "min_height": GLOW_CANVAS,
-            "interior.x.patternsize": GRAIN_TILE, "interior.y.patternsize": GRAIN_TILE})
     out, section, pending = [], None, {}
 
     def flush():
@@ -497,7 +468,7 @@ def build(src, out, mode, name, upstream):
     for fam, (radius, states) in EDGES.items():
         for state, (fill, edge) in states.items():
             layer.extend(slices(fam, state, radius, fill, edge, t))
-    layer.extend(window(mode, t))
+    layer.extend(window(t))
     root.append(layer)
 
     kv = (src / f"{upstream}.kvconfig").read_text()
@@ -511,7 +482,7 @@ def build(src, out, mode, name, upstream):
             return t[spec]
         return lookup(kv_value(value), "kvconfig")
 
-    kv = patch_kvconfig(kv, mode, kv_recolour)
+    kv = patch_kvconfig(kv, kv_recolour)
     if misses:
         return [f"{mode}: no TABLE entry for {k} ({fam})" for k, fam in dict.fromkeys(misses)]
     out.mkdir(parents=True, exist_ok=True)
@@ -535,7 +506,8 @@ def main(out):
 # "keep") to keep upstream's alpha (shadow fades, disabled glyphs), or (token,
 # alpha). An upstream colour missing here stops the build: an unmapped
 # Adwaita grey or blue never reaches an app. The roles follow the GTK side:
-# Adwaita's blue is the accent, which graphite spends on the text tone; hover
+# Adwaita's blue is the accent, which graphite spends on bright, as the GTK
+# side's primary action and checked switch, and on text when hovered; hover
 # and selection are `hover` and `sel`; glyphs are `dim`, `text` under the
 # pointer; scrollbars are libadwaita's own 20% and 40% of the text tone.
 TABLE = {
@@ -546,15 +518,15 @@ TABLE = {
         ("#000000", 0.25): "rule",                                                 # slider groove
         ("#1d1d20", 1.0): "ground", ("#222226", 1.0): "ground", ("#2c2c2c", 1.0): "ground",
         ("#2e2e32", 1.0): "ground", ("#212121", 1.0): "panel",
-        ("#3584e4", 1.0): "text", ("#3584e4", 0.35): ("dim", "keep"),             # accent
-        ("#4990e7", 1.0): "bright",                                                # accent, hovered
+        ("#3584e4", 1.0): "bright", ("#3584e4", 0.35): ("dim", "keep"),
+        ("#4990e7", 1.0): "text",
         ("#f2ffff", 1.0): "ground",                                                # check mark on it
         ("#3d3d3d", 1.0): "hover", ("#414141", 1.0): "hover", ("#ffffff", 0.08): "hover",
         ("#ffffff", 0.1): "hover", ("#ffffff", 0.15): "hover",
         ("#444444", 1.0): "sel", ("#4b4b4b", 1.0): "sel", ("#616161", 1.0): "sel",
         ("#4285f4", 1.0): "sel", ("#ffffff", 0.2): "sel",
         ("#404040", 1.0): "line", ("#ffffff", 0.12): "line",
-        ("#ffffff", 0.01): "card", ("#ffffff", 0.25): "rule",
+        ("#ffffff", 0.01): "panel", ("#ffffff", 0.25): "rule",
         ("#5a5a5a", 1.0): "dim", ("#646464", 1.0): "dim",
         ("#dfdfdf", 0.75): "dim", ("#dfdfdf", 1.0): "dim", ("#ffffff", 0.75): "dim",
         ("#dfdfdf", 0.3): ("dim", "keep"), ("#ffffff", 0.3): ("dim", "keep"), ("#ffffff", 0.35): ("dim", "keep"),
@@ -568,9 +540,9 @@ TABLE = {
         ("#000006", 0.01): ("ring", "keep"),
         ("#000000", 0.12): "rule", ("#000000", 0.25): "rule", ("#ffffff", 0.25): "rule",
         ("#fafafb", 1.0): "ground", ("#ffffff", 1.0): "ground", ("#212121", 1.0): "panel",
-        ("#f9ffff", 1.0): "card",
-        ("#3584e4", 1.0): "text", ("#3c84f7", 1.0): "text", ("#3584e4", 0.35): ("dim", "keep"),
-        ("#4990e7", 1.0): "bright",
+        ("#f9ffff", 1.0): "well",
+        ("#3584e4", 1.0): "bright", ("#3c84f7", 1.0): "bright", ("#3584e4", 0.35): ("dim", "keep"),
+        ("#4990e7", 1.0): "text",
         ("#f2ffff", 1.0): "ground",
         ("#e6e6e6", 1.0): "hover", ("#000006", 0.08): "hover", ("#000006", 0.1): "hover",
         ("#000006", 0.15): "hover",
@@ -589,8 +561,7 @@ TABLE = {
 # first word). "kvconfig" is the text colours in the .kvconfig sections.
 OVERRIDES = {
     "dark": {
-        # checkbox and radio boxes are nearly clear, like every control
-        ("checkbox", "#1d1d20", 1.0): "card", ("radio", "#1d1d20", 1.0): "card", ("menu", "#1d1d20", 1.0): "card",
+        ("checkbox", "#1d1d20", 1.0): "well", ("radio", "#1d1d20", 1.0): "well", ("menu", "#1d1d20", 1.0): "well",
         ("checkbox", "#4b4b4b", 1.0): "dim", ("radio", "#4b4b4b", 1.0): "dim", ("menu", "#ffffff", 0.15): "dim",
         ("menu", "#ffffff", 0.1): "line",
         ("slidercursor", "#2c2c2c", 1.0): "text",                                # the knob, as in Track.qml
@@ -605,7 +576,7 @@ OVERRIDES = {
         ("kvconfig", "#dedede", 1.0): "text", ("kvconfig", "#787878", 1.0): "dim",
     },
     "light": {
-        ("checkbox", "#ffffff", 1.0): "card", ("radio", "#ffffff", 1.0): "card", ("menu", "#ffffff", 1.0): "card",
+        ("checkbox", "#ffffff", 1.0): "well", ("radio", "#ffffff", 1.0): "well", ("menu", "#ffffff", 1.0): "well",
         ("menu", "#000006", 0.15): "dim", ("menu", "#000006", 0.1): "line",
         ("itemview", "#ffffff", 1.0): "hover", ("slidercursor", "#ffffff", 1.0): "text",
         ("scrollbarslider", "#ebebed", 1.0): ("text", 0.2),
@@ -620,13 +591,13 @@ OVERRIDES = {
 }
 
 # [GeneralColors], the QPalette Kvantum hands to every app, by role. The
-# selection is opaque because apps fill it without blending, as in GTK3.
+# selection is sel flattened, because apps fill it without blending, as in GTK3.
 # Links take the accent, which is the text tone, as GTK draws them.
 _GENERAL = {
     "window.color": "ground", "base.color": "panel", "alt.base.color": "raised",
     "button.color": "raised", "light.color": "rule", "mid.light.color": "rule",
-    "dark.color": "ground", "mid.color": "rule", "highlight.color": "rule",
-    "inactive.highlight.color": "rule", "text.color": "text", "window.text.color": "text",
+    "dark.color": "ground", "mid.color": "rule", "highlight.color": "flat.sel",
+    "inactive.highlight.color": "flat.sel", "text.color": "text", "window.text.color": "text",
     "button.text.color": "text", "disabled.text.color": "dim", "tooltip.text.color": "text",
     "highlight.text.color": "bright", "link.color": "text", "link.visited.color": "dim",
     "progress.indicator.text.color": "text",

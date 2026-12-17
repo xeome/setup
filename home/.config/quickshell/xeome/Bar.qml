@@ -23,13 +23,9 @@ PanelWindow {
     // stays opaque.
     Surface {
         anchors.fill: parent
-        fill: Theme.light ? Theme.ground : Qt.alpha(Theme.panel, 0.88)
+        fill: Theme.light ? Theme.panel : Qt.alpha(Theme.panel, 0.88)
         radius: 0
         edged: false
-        glow: Theme.glow
-        glowFar: "transparent"
-        glowSize: 600
-        grain: "grain-ground.png"
 
         Rectangle {
             anchors {

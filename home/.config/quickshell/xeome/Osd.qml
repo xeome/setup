@@ -26,6 +26,7 @@ PanelWindow {
     // The window is this much taller than the Surface, which rests at its top
     // 120 px up: room for the drift up into place as Hyprland fades it in.
     readonly property int drift: 6
+    readonly property int below: Theme.shadowPad + Theme.shadowY
 
     function flash(icon: string, value: real, label: string): void {
         root.icon = icon;
@@ -38,9 +39,9 @@ PanelWindow {
     screen: Quickshell.screens.find(s => s.name === Compositor.focusedMonitor) ?? null
     WlrLayershell.namespace: "quickshell-osd"
     anchors.bottom: true
-    margins.bottom: 120 - drift
-    implicitWidth: 320
-    implicitHeight: 56 + drift
+    margins.bottom: 120 - drift - below
+    implicitWidth: 320 + Theme.shadowPad * 2
+    implicitHeight: 56 + drift + below
     exclusionMode: ExclusionMode.Ignore
     color: "transparent"
     visible: false
@@ -156,8 +157,10 @@ PanelWindow {
     }
 
     Surface {
-        width: parent.width
-        height: parent.height - root.drift
+        x: Theme.shadowPad
+        width: parent.width - Theme.shadowPad * 2
+        height: parent.height - root.drift - root.below
+        shadow: true
 
         NumberAnimation on y {
             id: enter
@@ -183,6 +186,7 @@ PanelWindow {
                 implicitHeight: 6
                 visible: root.label === ""
                 radius: height / 2
+                // rule, not grid: grid all but vanishes on raised.
                 color: Theme.rule
 
                 Rectangle {
@@ -205,9 +209,26 @@ PanelWindow {
                 text: root.label
             }
 
-            BarText {
+            Row {
                 visible: root.label === ""
-                text: `${Math.round(root.value * 100)}%`
+                spacing: 1
+
+                BarText {
+                    id: level
+                    text: Math.round(root.value * 100)
+                    font.family: Theme.display
+                    font.pixelSize: Theme.title
+                    font.letterSpacing: -0.025 * Theme.title
+                    tabular: true
+                    color: Theme.bright
+                }
+
+                BarText {
+                    anchors.baseline: level.baseline
+                    text: "%"
+                    font.pixelSize: Theme.caption
+                    color: Theme.dim
+                }
             }
         }
     }

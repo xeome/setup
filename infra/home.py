@@ -301,7 +301,7 @@ def gates(hostname):
         # change to the palette or to another machine asks for no password.
         "system": system + [repr(data.system_inputs(hostname))],
         "set-theme": [infra / "scripts/set-theme.sh"],
-        "kvantum": [repr(data.PALETTE), ROOT / "tools/kvantum.py", ROOT / "home/.config/quickshell/xeome/grain-ground.png"],
+        "kvantum": [repr(data.PALETTE), ROOT / "tools/kvantum.py"],
         "fonts": [infra / "scripts/configure-fonts.sh", repr(data.MACHINES[hostname]["text_scale"])],
         "releases": [infra / "releases.toml", infra / "releases.py"],
     }
@@ -390,7 +390,7 @@ if __name__ == "__main__":
         do(plan(sway, home, srcs, tree))
         assert (home / "a/kept").read_text() == "kept\n"
         dark = data.PALETTE["dark"]
-        assert (home / "a/tpl").read_text() == f"{dark['text']} sway rgba(255, 255, 255, 0.08)\n", (home / "a/tpl").read_text()
+        assert (home / "a/tpl").read_text() == f"{dark['text']} sway {data.rgba(dark['line'])}\n", (home / "a/tpl").read_text()
         assert not (home / "a/tpl.j2").exists()
         assert os.readlink(home / "link") == "a/kept"
         assert (home / "merged/list").read_text() == "ours\n"
@@ -532,8 +532,8 @@ if __name__ == "__main__":
     for host, m in data.MACHINES.items():
         ts = m["text_scale"]
         body = round(round(14 * ts) * 0.75)
-        want = {"$TIME": (round(96 * ts), "Inter Variable @wght=300"), "%A": (round(11 * ts), "Inter Variable @wght=400"),
-                "infonlock": (body, "Inter Variable @wght=500"), "--initial": (round(13.5 * ts), "Inter Variable @wght=400"),
+        want = {"$TIME": (round(96 * ts), "Inter Display Medium"), "%A": (round(11 * ts), "Inter Variable @wght=400"),
+                "infonlock": (body, "Inter Variable @wght=400"), "--initial": (round(13.5 * ts), "Inter Variable @wght=400"),
                 "--name": (body, "Inter Variable @wght=500"), "--text": (body, "Inter Variable @wght=400")}
         got, fields = {}, []
         for kind, block in re.findall(r"^(label|input-field) \{\n(.*?)^\}", renderer(host, home)(lock_tpl).decode(), re.M | re.S):
@@ -543,7 +543,7 @@ if __name__ == "__main__":
             else:
                 got[next(k for k in want if k in props["text"])] = (int(props["font_size"]), props["font_family"])
         assert got == want, (host, got)
-        assert fields == ["Inter Variable @wght=550"], (host, fields)
+        assert fields == ["Inter Variable @wght=400"], (host, fields)
     template = [[line.strip() for line in re.search(
         r'^( *)(?:default_tab_template|tab_template name="ui") \{\n(.*?)^\1\}',
         (ROOT / "home/.config/zellij/layouts" / name).read_text(), re.M | re.S)[2].splitlines()]

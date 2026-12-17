@@ -4,18 +4,16 @@
 
 :root {
   color-scheme: light dark;
-  --ground: light-dark({{ palette.light.ground }}, {{ palette.dark.ground }});
   --panel: light-dark({{ palette.light.panel }}, {{ palette.dark.panel }});
   --text: light-dark({{ palette.light.text }}, {{ palette.dark.text }});
   --bright: light-dark({{ palette.light.bright }}, {{ palette.dark.bright }});
   --dim: light-dark({{ palette.light.dim }}, {{ palette.dark.dim }});
   --warm: light-dark({{ palette.light.warm }}, {{ palette.dark.warm }});
   --line: light-dark({{ rgba(palette.light.line) }}, {{ rgba(palette.dark.line) }});
-  --ring: light-dark({{ rgba(palette.light.ring) }}, {{ rgba(palette.dark.ring) }});
-  --glow: light-dark({{ rgba(palette.light.glow) }}, {{ rgba(palette.dark.glow) }});
   --hover: light-dark({{ rgba(palette.light.hover) }}, {{ rgba(palette.dark.hover) }});
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
-  --ease: cubic-bezier(0.33, 1, 0.68, 1);   /* OutCubic, Theme.qml's anim curve */
+  --sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --display: "Inter Display", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --ease: cubic-bezier(.2, .8, .2, 1);
 
   /* The old quickshell desk's sizes. */
   --m: 19vh;
@@ -26,11 +24,10 @@
 html, body { height: 100%; margin: 0; }
 
 body {
-  background: var(--grain), radial-gradient(600px 300px at 0 0, var(--glow), transparent 75%), var(--ground);
-  background-blend-mode: overlay, normal;
+  background: var(--panel);
   color: var(--text);
-  font: 550 14px/1.4 "Inter Variable", sans-serif;
-  font-variant-numeric: tabular-nums;
+  font: 13px/1.5 var(--sans);
+  font-feature-settings: "cv11", "ss03";
   -webkit-font-smoothing: antialiased;
   overflow: hidden;
 }
@@ -44,31 +41,28 @@ main {
   padding: 12vh 6vw 0 8vw;
 }
 
-/* Doto's default ROND 0 is square pixels; the wallpaper uses round dots. */
 .time {
-  font: 900 var(--clock)/1 "Doto";
-  font-variation-settings: "ROND" 100, "wght" 900;
+  font: 500 var(--clock)/1 var(--display);
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
   color: var(--bright);
 }
 
 .date {
   margin-left: 4px;
   font-size: 18px;
-  letter-spacing: 1px;
   color: var(--dim);
 }
 #date { margin-top: calc(var(--m) * 0.12); }
 
 .hello {
   margin-top: calc(var(--m) * 0.45);
-  font-size: 5vh;
-  font-weight: 300;
-  line-height: 1.2;
+  font: 400 5vh/1.2 var(--display);
+  letter-spacing: -0.02em;
   color: var(--bright);
 }
 .dim { color: var(--dim); }
 
-/* Flat tiles: no glow or grain. */
 .tiles {
   display: grid;
   grid-template-columns: repeat(3, var(--m));
@@ -82,26 +76,26 @@ main {
   padding: calc(var(--m) * 0.1);
   border: 1px solid var(--line);
   border-radius: 10px;
-  box-shadow: 0 0 0 1px var(--ring);
   background: var(--panel);
   color: var(--dim);
+  font-weight: 500;
   text-decoration: none;
   transition: color 200ms var(--ease);
 }
-.tiles a:hover { color: var(--bright); background-image: linear-gradient(var(--hover), var(--hover)); }
+.tiles a:hover { color: var(--bright); background: var(--hover); }
 
 .tiles i {
   margin: auto;
   font: normal calc(var(--m) * 0.3)/1 "JetBrainsMono Nerd Font";
-  color: var(--text);
+  color: var(--dim);
   transition: color 200ms var(--ease);
 }
 .tiles a:hover i { color: var(--bright); }
 
 :focus-visible { outline: 2px solid var(--warm); outline-offset: -2px; }
 
-/* Side by side needs 123vh + 32px + 14vw (five Doto glyphs are 3em wide), so
- * below 3:2 the grid would clip. */
+/* Side by side needs 123vh + 32px + 14vw (the five clock glyphs are under
+ * 3em wide), so below 3:2 the grid would clip. */
 @media (max-aspect-ratio: 3/2) {
   :root { --m: min(11vh, 24vw); --clock: min(15vh, 28vw); }
   main { flex-direction: column; gap: 5vh; padding-top: 8vh; }

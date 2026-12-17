@@ -1,6 +1,6 @@
 -- In dark the bar, its popups and the notification centre are 88% glass over
 -- blur. xray blurs the wallpaper, not the windows below, as the bar does.
--- ignore_alpha must be exactly 0: a Surface's outer ring pixel is alpha 0.3,
+-- ignore_alpha must be exactly 0: a Surface's outer ring pixel is translucent,
 -- and any higher threshold leaves it as an unblurred 1 px outline.
 hl.layer_rule({
   name = "quickshell-bar-blur",

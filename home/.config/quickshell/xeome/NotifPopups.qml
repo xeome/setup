@@ -23,8 +23,9 @@ PanelWindow {
         top: Theme.barHeight + Theme.pad
         right: 0
     }
-    implicitWidth: 400 + Theme.pad
-    implicitHeight: Math.max(1, col.implicitHeight)
+    // The mask keeps it click-through.
+    implicitWidth: Theme.shadowPad + 400 + Theme.pad
+    implicitHeight: Math.max(1, col.implicitHeight + Theme.shadowPad + Theme.shadowY)
     exclusionMode: ExclusionMode.Ignore
     color: "transparent"
     visible: Notifs.popups.length > 0
@@ -35,6 +36,7 @@ PanelWindow {
 
     Column {
         id: col
+        x: Theme.shadowPad
         width: 400
         spacing: 6
 
@@ -89,6 +91,7 @@ PanelWindow {
                 visible: card.index < root.maxVisible
 
                 notif: modelData
+                floating: true
                 onDismissed: Notifs.drop(card.modelData)
 
                 Timer {
@@ -113,7 +116,7 @@ PanelWindow {
         }
 
         Surface {
-            radius: Theme.radiusCard
+            shadow: true
             width: parent.width
             implicitHeight: 24
             visible: Notifs.popups.length > root.maxVisible

@@ -12,11 +12,10 @@ This is my personal repo for my Arch linux configurations.
   `infra/deploy.py`.
 - `tools/` is never deployed: build scripts and tests, run from the repo.
 
-`infra/data.py` holds the graphite palette, the terminal colours and what
+`infra/data.py` holds the graphite palette (graphite-ui's tokens), the terminal colours and what
 differs between machines, each once. Every themed config is a template that
 reads it, the boot console's colours included, and `tools/data.test.py` fails
-when one of its values is written out anywhere else. After changing `ground`,
-`panel` or `raised`, run `tools/grain.py` to re-bake the grain tiles.
+when one of its values is written out anywhere else.
 
 `dots` applies the repo. The repo wins over an edit made in `~`, so look
 before applying over one:

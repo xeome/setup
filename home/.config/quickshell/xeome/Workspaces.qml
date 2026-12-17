@@ -1,7 +1,5 @@
 import QtQuick
 
-// One box of hairline-divided workspace buttons, the focused one filled with
-// `sel`. Each monitor shows only its own workspaces.
 Rectangle {
     id: root
 
@@ -11,19 +9,19 @@ Rectangle {
     // one moves to another monitor. Listen for moveworkspace if that bites.
     readonly property var list: Compositor.workspaces.filter(w => w.monitor?.name === root.screen.name)
 
-    implicitWidth: row.implicitWidth + 2
+    implicitWidth: row.implicitWidth + 6
+    // The owner wants the bar's old 36 px here.
     implicitHeight: Theme.barHeight - Theme.gap * 2
-    color: Theme.card
+    color: Theme.well
     radius: Theme.radius
     border.width: 1
-    border.color: Theme.line
-
-    CardEdges {}
+    border.color: Theme.line2
 
     Row {
         id: row
         anchors.fill: parent
-        anchors.margins: 1
+        anchors.margins: 3
+        spacing: 2
 
         Repeater {
             model: root.list
@@ -36,16 +34,12 @@ Rectangle {
 
                 readonly property bool active: modelData.active
 
-                width: Math.max(44, label.implicitWidth + 26)
+                width: Math.max(32, label.implicitWidth + 20)
                 height: row.height
+                radius: Theme.radius - 2
                 color: active ? Theme.sel : ma.containsMouse ? Theme.hover : "transparent"
-
-                // The ends round themselves because `clip` is a rectangular
-                // scissor. One less than the box's radius, inside its 1px inset.
-                topLeftRadius: index === 0 ? Theme.radius - 1 : 0
-                bottomLeftRadius: index === 0 ? Theme.radius - 1 : 0
-                topRightRadius: index === root.list.length - 1 ? Theme.radius - 1 : 0
-                bottomRightRadius: index === root.list.length - 1 ? Theme.radius - 1 : 0
+                border.width: active ? 1 : 0
+                border.color: Theme.line
 
                 Behavior on color {
                     ColorAnimation {
@@ -60,48 +54,34 @@ Rectangle {
                     // Inactive numbers stay `text`, not `dim`: you navigate
                     // by them.
                     text: btn.modelData.name
-                    color: btn.active ? Theme.bright : Theme.text
-                    weight: btn.active ? 700 : Theme.weight
+                    color: btn.active ? Theme.bright : btn.modelData.urgent ? Theme.hot : Theme.text
+                    weight: btn.active ? 600 : Theme.weight
                 }
 
-                // Urgent pulses on its own layer, so the animation cannot
-                // clobber the colour binding above.
+                // On its own layer so
+                // the animation cannot clobber the colour binding above.
                 Rectangle {
                     anchors.fill: parent
+                    radius: btn.radius
                     color: Theme.hot
-                    topLeftRadius: btn.topLeftRadius
-                    bottomLeftRadius: btn.bottomLeftRadius
-                    topRightRadius: btn.topRightRadius
-                    bottomRightRadius: btn.bottomRightRadius
                     visible: btn.modelData.urgent
-                    opacity: 0.45
+                    opacity: 0.11
 
                     SequentialAnimation on opacity {
                         running: btn.modelData.urgent
                         loops: Animation.Infinite
 
                         NumberAnimation {
-                            from: 0.45
-                            to: 0.75
+                            from: 0.11
+                            to: 0.22
                             duration: 900
                         }
                         NumberAnimation {
-                            from: 0.75
-                            to: 0.45
+                            from: 0.22
+                            to: 0.11
                             duration: 900
                         }
                     }
-                }
-
-                Rectangle {
-                    anchors {
-                        right: parent.right
-                        top: parent.top
-                        bottom: parent.bottom
-                    }
-                    width: 1
-                    visible: btn.index < root.list.length - 1
-                    color: Theme.line
                 }
 
                 MouseArea {

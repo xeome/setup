@@ -11,16 +11,18 @@ Rectangle {
     signal clicked
 
     implicitWidth: label.implicitWidth + 24
-    implicitHeight: 30
+    implicitHeight: Theme.control
     radius: Theme.radius
     color: chip.on ? Theme.sel : chipMa.containsMouse ? Theme.hover : "transparent"
+    border.width: chip.on ? 1 : 0
+    border.color: Theme.line
 
     BarText {
         id: label
 
         anchors.centerIn: parent
         color: chip.on ? Theme.bright : Theme.dim
-        weight: chip.on ? 650 : Theme.weight
+        weight: chip.on ? 600 : Theme.weight
     }
 
     MouseArea {

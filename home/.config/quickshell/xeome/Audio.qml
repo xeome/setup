@@ -40,15 +40,23 @@ BarModule {
         visible: root.recorders.length > 0
         glyph: true
         text: "󰍬"
-        color: Theme.hot
+        color: root.fg
     }
 
     Rectangle {
         visible: root.recorders.length > 0
-        implicitWidth: 6
-        implicitHeight: 6
-        radius: 3
-        color: Theme.hot
+        implicitWidth: 14
+        implicitHeight: 14
+        radius: 7
+        color: Qt.alpha(Theme.hot, 0.2)
+
+        Rectangle {
+            anchors.centerIn: parent
+            width: 8
+            height: 8
+            radius: 4
+            color: Theme.hot
+        }
     }
 
     BarLabel {
@@ -68,6 +76,7 @@ BarModule {
     BarLabel {
         visible: !root.muted
         text: `${root.volume}%`
+        tabular: true
         color: root.fg
     }
 

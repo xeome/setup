@@ -1,15 +1,16 @@
 wtf:
+  # ANSI slots, so wtf follows the terminal into light.
   colors:
     border:
-      focusable: darkslateblue
-      focused: orange
+      focusable: gray
+      focused: olive
       normal: gray
-    checked: yellow
+    checked: gray
     highlight:
       fore: black
-      back: gray
+      back: silver
     rows:
-      even: yellow
+      even: white
       odd: white
   grid:
     columns: [40, 40, 35, 35, 35, 50]
@@ -20,10 +21,6 @@ wtf:
     europe_time:
       title: "Europe"
       type: clocks
-      colors:
-        rows:
-          even: "lightblue"
-          odd: "white"
       enabled: true
       locations:
         GMT: "Etc/GMT"
@@ -40,10 +37,6 @@ wtf:
     americas_time:
       title: "Americas"
       type: clocks
-      colors:
-        rows:
-          even: "lightblue"
-          odd: "white"
       enabled: true
       locations:
         UTC: "Etc/UTC"
@@ -62,11 +55,6 @@ wtf:
     todolist:
       type: todo
       checkedIcon: "X"
-      colors:
-        checked: gray
-        highlight:
-          fore: "black"
-          back: "orange"
       enabled: true
       filename: "todo.yml"
       position:

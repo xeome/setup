@@ -1,7 +1,9 @@
 set $background {{ palette.dark.ground }}
 set $text       {{ palette.dark.text }}
 set $dim        {{ palette.dark.dim }}
-set $focus      {{ palette.dark.focus }}
+# White at 25%, Hyprland's focused border (lua_modules/settings.lua.j2). No
+# palette token is that bright and still neutral.
+set $focus      #ffffff40
 set $hot        {{ palette.dark.hot }}
 set $line       {{ palette.dark.line }}
 

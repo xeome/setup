@@ -8,116 +8,129 @@ own directory from sys.path. tools/data.test.py fails when a value here is
 written out anywhere else in the repo.
 """
 
-# The graphite palette, as the Rice v4 "Softened graphite" design (claude.ai
-# artifact cf2ec522) has it. Opaque colours are #rrggbb, translucent ones
-# #rrggbbaa. rgb(), rgba() and qt() below write them in the notations other
-# programs want.
-PALETTE = {
+def channels(h):
+    return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
+
+
+def rgb(h):
+    return ", ".join(map(str, channels(h)))
+
+
+def rgba(h):
+    return f"rgba({rgb(h)}, {round(int(h[7:9] or 'ff', 16) / 255, 2):g})"
+
+
+def qt(h):
+    return f"#{h[7:9] or 'ff'}{h[1:7]}".upper()
+
+
+# graphite-ui's tokens (~/.claude/skills/graphite-ui/
+# assets/tokens.css), the owner's exact values. Opaque colours are #rrggbb,
+# translucent ones #rrggbbaa, with the token's alpha rounded to a byte.
+PALETTE: dict[str, dict] = {
     "dark": {
-        # Grounds: the dark bar is `panel` at 88% (the light bar is `ground`),
-        # everything floating is `raised` (bar popups and the notification centre
-        # at 88% in dark), and `panel` is a window's background (terminals, GTK
-        # views).
-        "ground": "#0a0a0c",
-        "panel": "#0e0e10",
-        "raised": "#151618",
-        "rule": "#232427",  # slider troughs
+        "ground": "#08090a",
+        "panel": "#0f1012",
+        "raised": "#17181b",
+        "well": "#0b0c0e",
+        "rule": "#2a2b30",
+        "grid": "#1c1d21",
 
-        # Two tones carry hierarchy: bright for titles and values, dim for labels
-        # and metadata. text is everything else that is read, not scanned.
-        "text": "#e6e7ea",
-        "bright": "#f7f8f8",
-        "dim": "#8a8f98",
+        "text": "#d7d9de",
+        "bright": "#f5f6f7",
+        "dim": "#8c919b",
 
-        # Colour is spent on meaning only. warm is keyboard focus and caps lock,
-        # hot is something that wants you (low battery, urgent workspace, a
-        # critical notification, a live microphone). Selection is not a colour:
-        # it is `sel`.
+        "ok": "#62bb78",
+        "cool": "#62a6b0",
         "warm": "#e5ae52",
-        "hot": "#e26d6d",
-        "success": "#b5c98f",  # status only: GTK and vicinae
+        "hot": "#e2715a",
 
-        # Every edge is two lines: `line` one pixel in, `ring` as the outer pixel.
-        "line": "#ffffff14",
-        "ring": "#0000004d",
-        "focus": "#ffffff80",  # sway's focused border
-        "lift": "#ffffff0d",  # a card's top edge
-        "card": "#ffffff05",
-        "hover": "#ffffff0d",
-        "sel": "#ffffff12",
+        "s1": "#5c96df", "s2": "#d2794f", "s3": "#36a996", "s4": "#b48e23",
+        "s5": "#cc729e", "s6": "#68a65a", "s7": "#9a83d8", "s8": "#d67271",
 
-        # Corner glow, colourless and gone within a few hundred pixels.
-        "glow": "#ffffff0d",  # the bar
-        "glowPanel": "#ffffff11",  # raised, top-left
-        "glowPanelFar": "#ffffff08",  # raised, top-right
-
-        # line, hover and sel composited over a ground, for programs that draw
-        # alpha as solid (vicinae). Recompute them when those tokens change.
-        "flat": {
-            "line": "#1d1d1f",  # over ground
-            "hover": "#161618",  # over ground
-            "sel": "#1b1b1d",  # over ground
-            "hoverRaised": "#212224",
-        },
+        "line": "#ffffff13",
+        "line2": "#ffffff1f",
+        "ring": "#00000080",
+        "lift": "#ffffff09",
+        "hover": "#ffffff09",
+        "sel": "#ffffff11",
+        "shadow": "#00000073",
     },
     "light": {
-        "ground": "#ededef",
-        "panel": "#f8f8f9",
+        "ground": "#eeeef0",
+        "panel": "#ffffff",
         "raised": "#ffffff",
-        "rule": "#cfcfd3",
-        "text": "#26272b",
-        "bright": "#0f1011",
-        "dim": "#62666d",
-        "warm": "#885b0c",
-        "hot": "#af3a1e",
-        "success": "#276d77",
-        "line": "#00000017",
-        "ring": "#0000000a",
-        "lift": "#ffffffcc",
-        "card": "#ffffff80",
-        "hover": "#0000000a",
+        "well": "#f7f7f8",
+        "rule": "#c9c9cf",
+        "grid": "#ebebee",
+        "text": "#2a2b30",
+        "bright": "#0b0b0d",
+        "dim": "#61646c",
+        "ok": "#006629",
+        "cool": "#17606a",
+        "warm": "#7b5000",
+        "hot": "#a32e11",
+        "s1": "#346db2", "s2": "#a85329", "s3": "#107869", "s4": "#85670a",
+        "s5": "#a44e7a", "s6": "#3d792f", "s7": "#755eaf", "s8": "#ad4e4f",
+        "line": "#00000016",
+        "line2": "#00000024",
+        "ring": "#00000009",
+        "lift": "#ffffff00",
+        "hover": "#00000009",
         "sel": "#0000000e",
-        "glow": "#ffffffb3",
-        "glowPanel": "#ffffffe6",
-        "glowPanelFar": "#ffffff66",
+        "shadow": "#00000014",
     },
 }
-_DARK = PALETTE["dark"]
+_DARK, _LIGHT = PALETTE["dark"], PALETTE["light"]
 
-# The terminals' colours (ghostty, alacritty, foot), Caffeine's hues:
-# https://github.com/crynta/terax-ai src/modules/theme/themes/caffeine.ts
-# Not a true black: the background is already near-black, and text in colour 0
-# must stay faintly visible (tools/data.test.py holds it at 1.5-2:1).
-TERMINAL = {
-    "dark": {
-        "normal": {"black": "#3a3b3f", "red": "#e06c75", "green": "#b5c98f", "yellow": "#ffd9a0",
-                   "blue": "#8fb0d9", "magenta": "#cba6c9", "cyan": "#88c0c8", "white": _DARK["text"]},
-        "bright": {"black": _DARK["dim"], "red": "#ff8a93", "green": "#c9dba8", "yellow": "#ffe6c4",
-                   "blue": "#a9c3e0", "magenta": "#ddc0db", "cyan": "#a4d4da", "white": _DARK["bright"]},
-    },
-    # Caffeine's `variants.light`.
-    "light": {
-        "normal": {"black": "#3a322a", "red": "#c0392b", "green": "#5a7d3c", "yellow": "#a9762a",
-                   "blue": "#3a6ea5", "magenta": "#9a4f8a", "cyan": "#2a8589", "white": "#c8c0b4"},
-        "bright": {"black": "#6b6258", "red": "#d04a3a", "green": "#6a9048", "yellow": "#c08a3a",
-                   "blue": "#4a7eb5", "magenta": "#aa5f9a", "cyan": "#3a989c", "white": "#202020"},
-        "background": "#f9f9f9",
-        "foreground": "#202020",
-        "cursor": "#644a40",
-        "cursorText": "#ffffff",
-        # The cursor colour as a 16% wash, flattened over the background.
-        "selection": "#e1dddb",
-    },
-}
+
+def over(top, under):
+    a = int(top[7:9], 16) / 255
+    return "#" + "".join(f"{round(t * a + u * (1 - a)):02x}" for t, u in zip(channels(top), channels(under)))
+
+
+def mix(a, b, t):
+    return "#" + "".join(f"{round(x + (y - x) * t):02x}" for x, y in zip(channels(a), channels(b)))
+
+
+for _p in PALETTE.values():
+    _p["flat"] = {
+        "line": over(_p["line"], _p["ground"]),
+        "hover": over(_p["hover"], _p["ground"]),
+        "sel": over(_p["line2"], _p["ground"]),
+        "hoverRaised": over(_p["hover"], _p["raised"]),
+    }
+
+
+# Bright is the same hue
+# mixed toward `text`, never toward the background, so every one keeps 4.5:1
+# on the panel (tools/data.test.py checks it). Colour 0 is not a true black:
+# text in it must stay faintly visible (held at 1.5-2:1).
+def _terminal(p, black):
+    hues = {"red": p["hot"], "green": p["ok"], "yellow": p["warm"], "blue": p["s1"],
+            "magenta": p["s7"], "cyan": p["cool"]}
+    return {
+        "normal": {"black": black, **hues, "white": p["text"]},
+        "bright": {"black": p["dim"], **{k: mix(v, p["text"], 0.3) for k, v in hues.items()},
+                   "white": p["bright"]},
+        "background": p["panel"],
+        "foreground": p["text"],
+        "cursor": p["bright"],
+        "cursorText": p["panel"],
+        "selection": over(p["line2"], p["panel"]),
+    }
+
+
+TERMINAL = {"dark": _terminal(_DARK, "#3a3b3f"), "light": _terminal(_LIGHT, _LIGHT["text"])}
+TERMINAL["light"]["normal"]["white"] = _LIGHT["rule"]
 
 
 def ansi(mode):
     return [*TERMINAL[mode]["normal"].values(), *TERMINAL[mode]["bright"].values()]
 
 
-# The boot console's 16 colours, set on the kernel cmdline. Slots 1-6 are the
-# console's own, darker than the terminals'; 7-15 are the terminals'.
-CONSOLE = ["#000000", "#b8585f", "#6e7a56", "#887353", "#607894", "#876e86", "#567c81", *ansi("dark")[7:]]
+# Set on the kernel cmdline.
+CONSOLE = ["#000000", *ansi("dark")[1:]]
 
 # What differs between machines. Every machine must be listed: there is no
 # default. Laptop or desktop is left out: infra/deploy.py asks hostnamectl.
@@ -165,23 +178,6 @@ MACHINES = {
         ],
     },
 }
-
-
-def channels(h):
-    return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
-
-
-def rgb(h):
-    return ", ".join(map(str, channels(h)))
-
-
-def rgba(h):
-    return f"rgba({rgb(h)}, {round(int(h[7:9] or 'ff', 16) / 255, 2):g})"
-
-
-def qt(h):
-    """"#rrggbbaa" or "#rrggbb" -> "#AARRGGBB", the order Qt reads."""
-    return f"#{h[7:9] or 'ff'}{h[1:7]}".upper()
 
 
 def system_inputs(hostname):

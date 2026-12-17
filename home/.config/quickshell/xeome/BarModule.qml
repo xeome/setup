@@ -4,8 +4,6 @@ import QtQuick.Layouts
 Rectangle {
     id: root
 
-    // "" at rest, "sel" for something you switched on (DND, idle inhibitor),
-    // "warn" for something that wants your attention (low battery).
     property string tone: ""
     // Keeps the row from resizing when a value changes width.
     property int minWidth: 0
@@ -20,7 +18,9 @@ Rectangle {
 
     readonly property bool hovered: ma.containsMouse
     // Modules bind their labels to this so a fill takes its text with it.
-    readonly property color fg: tone === "warn" ? Theme.ground : tone === "sel" ? Theme.bright : Theme.text
+    readonly property bool badge: tone === "warn" || tone === "hot"
+    readonly property color hue: tone === "hot" ? Theme.hot : Theme.warm
+    readonly property color fg: badge ? hue : tone === "sel" ? Theme.bright : Theme.text
 
     // The menu's grabFocus already closed it on the click that lands here, so a
     // click right after closing must not reopen it.
@@ -31,10 +31,12 @@ Rectangle {
 
     // 7 px a side and the bar's 4 px row spacing put labels 18 px apart.
     implicitWidth: Math.max(minWidth, layout.implicitWidth + 14)
-    implicitHeight: Theme.barHeight - Theme.gap * 2
+    implicitHeight: Theme.control
 
     radius: Theme.radius
-    color: tone === "warn" ? (hovered ? Qt.lighter(Theme.hot, 1.1) : Theme.hot) : tone === "sel" ? (hovered ? Theme.line : Theme.sel) : hovered ? Theme.hover : "transparent"
+    color: badge ? Qt.alpha(hue, hovered ? 0.16 : 0.11) : tone === "sel" ? (hovered ? Theme.line : Theme.sel) : hovered ? Theme.hover : "transparent"
+    border.width: badge || tone === "sel" ? 1 : 0
+    border.color: badge ? Qt.alpha(hue, 0.22) : Theme.line
 
     Behavior on color {
         ColorAnimation {

@@ -18,7 +18,7 @@ Rectangle {
     implicitHeight: 30
     radius: Theme.radius
     color: root.current ? Theme.sel : ma.containsMouse ? Theme.hover : "transparent"
-    border.width: 1
+    border.width: root.current ? 1 : 0
     border.color: Theme.line
 
     Behavior on color {

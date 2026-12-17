@@ -20,8 +20,7 @@ background {
     brightness = 0.45
 }
 
-# Laid out as the Rice v4 Lock board (1440×1024), its offsets scaled by 1.055 to
-# 1080p; sizes scale with text_scale. Pango reads font_size as points at 96 dpi
+# Pango reads font_size as points at 96 dpi
 # and takes the axes after the @ in font_family. Date and clock show on every
 # monitor, the rest on $lock_output.
 {%- set ts = m.text_scale %}
@@ -29,6 +28,9 @@ background {
 {%- set clock = (96 * ts) | round | int %}
 {#- The field centre; the name and avatar stack above it. #}
 {%- set field_y = -362 %}
+{#- graphite's 28 px control with its 6 px radius, scaled up to the field. #}
+{%- set field_h = (44 * ts) | round | int %}
+{%- set field_r = (field_h * 6 / 28) | round | int %}
 {%- set name_y = (field_y + 43 * ts) | round | int %}
 {%- set avatar_y = (name_y + 45 * ts) | round | int %}
 {%- set art = (28 * ts) | round | int %}
@@ -43,12 +45,13 @@ label {
     valign = top
 }
 
-# -0.04em tracking: Pango's letter_spacing is in 1024ths of a point.
+# Pango's letter_spacing is in
+# 1024ths of a point.
 label {
-    text = <span letter_spacing="{{ (clock * -0.04 * 1024) | round | int }}">$TIME</span>
-    color = {{ rgba(palette.dark.text) }}
+    text = <span letter_spacing="{{ (clock * -0.025 * 1024) | round | int }}">$TIME</span>
+    color = {{ rgba(palette.dark.bright) }}
     font_size = {{ clock }}
-    font_family = Inter Variable @wght=300
+    font_family = Inter Display Medium
     position = 0, -203
     halign = center
     valign = top
@@ -56,10 +59,10 @@ label {
 
 label {
     monitor = $lock_output
-    text = cmd[update:5000] bash ~/.config/hypr/bin/infonlock.sh
-    color = {{ rgba(palette.dark.text) }}
+    text = cmd[update:5000] bash ~/.config/hypr/bin/infonlock.sh '#{{ palette.dark.warm }}'
+    color = {{ rgba(palette.dark.dim) }}
     font_size = {{ body }}
-    font_family = Inter Variable @wght=500
+    font_family = Inter Variable @wght=400
     position = -50, -40
     halign = right
     valign = top
@@ -92,7 +95,7 @@ label {
 label {
     monitor = $lock_output
     text = cmd[update:0] bash ~/.config/hypr/bin/whonlock.sh --name
-    color = {{ rgba(palette.dark.text) }}
+    color = {{ rgba(palette.dark.bright) }}
     font_size = {{ body }}
     font_family = Inter Variable @wght=500
     position = 0, {{ name_y }}
@@ -102,21 +105,21 @@ label {
 
 input-field {
     monitor = $lock_output
-    size = {{ (200 * ts) | round | int }}, {{ (44 * ts) | round | int }}
-    rounding = 14
+    size = {{ (200 * ts) | round | int }}, {{ field_h }}
+    rounding = {{ field_r }}
     outline_thickness = 1
-    outer_color = {{ rgba(palette.dark.line) }}
+    outer_color = {{ rgba(palette.dark.line2) }}
     # Colour only for meaning: fail and caps lock. Checking just brightens.
-    check_color = rgba(255, 255, 255, 0.5)
+    check_color = {{ rgba(palette.dark.dim) }}
     fail_color = {{ rgba(palette.dark.hot) }}
     capslock_color = {{ rgba(palette.dark.warm) }}
     dots_size = 0.1
     dots_spacing = 1
     dots_center = true
-    inner_color = rgba({{ rgb(palette.dark.panel) }}, 0.5)
-    font_color = {{ rgba(palette.dark.text) }}
+    inner_color = {{ rgba(palette.dark.well) }}
+    font_color = {{ rgba(palette.dark.bright) }}
     fade_on_empty = false
-    font_family = Inter Variable @wght=550
+    font_family = Inter Variable @wght=400
     # hyprlang reads a bare # as a comment; ## is its escape for a literal #.
     placeholder_text = <span foreground="#{{ palette.dark.dim }}">Password</span>
     hide_input = false
@@ -126,13 +129,11 @@ input-field {
     zindex = 10
 }
 
-# Now playing, bottom left: round art and "title · player", no backdrop. With
-# nothing playing the art is a transparent pixel and the text empty.
 image {
     monitor = $lock_output
     path = ~/.cache/playerctlock-art/current.png
     size = {{ art }}
-    rounding = -1
+    rounding = 6
     border_size = 0
     reload_time = 1
     reload_cmd = ~/.config/hypr/bin/playerctlock.sh --arturl

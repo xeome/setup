@@ -6,25 +6,27 @@ show_startup_tips false
 theme_dark "graphite-dark"
 theme_light "graphite-light"
 
-// Selection backgrounds are `rule`: zellij takes no alpha, and `sel` is translucent.
+// Selection backgrounds are the terminal's selection colour: zellij takes no
+// alpha, so `sel` cannot be drawn, and the step then matches a selected range.
 themes {
 {%- for mode in ("dark", "light") %}
 {%- set p = palette[mode] %}
-{%- set emphases = 'emphasis_0 "%s"; emphasis_1 "%s"; emphasis_2 "%s"; emphasis_3 "%s";' % (p.warm, p.bright, p.success, p.hot) %}
+{%- set sel = term[mode].selection %}
+{%- set emphases = 'emphasis_0 "%s"; emphasis_1 "%s"; emphasis_2 "%s"; emphasis_3 "%s";' % (p.warm, p.bright, p.ok, p.hot) %}
     graphite-{{ mode }} {
         text_unselected { base "{{ p.text }}"; background "{{ p.panel }}"; {{ emphases }} }
-        text_selected { base "{{ p.bright }}"; background "{{ p.rule }}"; {{ emphases }} }
+        text_selected { base "{{ p.bright }}"; background "{{ sel }}"; {{ emphases }} }
         ribbon_unselected { base "{{ p.dim }}"; background "{{ p.panel }}"; {{ emphases }} }
-        ribbon_selected { base "{{ p.bright }}"; background "{{ p.rule }}"; {{ emphases }} }
+        ribbon_selected { base "{{ p.bright }}"; background "{{ sel }}"; {{ emphases }} }
         table_title { base "{{ p.bright }}"; background "{{ p.panel }}"; {{ emphases }} }
         table_cell_unselected { base "{{ p.text }}"; background "{{ p.panel }}"; {{ emphases }} }
-        table_cell_selected { base "{{ p.bright }}"; background "{{ p.rule }}"; {{ emphases }} }
+        table_cell_selected { base "{{ p.bright }}"; background "{{ sel }}"; {{ emphases }} }
         list_unselected { base "{{ p.text }}"; background "{{ p.panel }}"; {{ emphases }} }
-        list_selected { base "{{ p.bright }}"; background "{{ p.rule }}"; {{ emphases }} }
+        list_selected { base "{{ p.bright }}"; background "{{ sel }}"; {{ emphases }} }
         frame_unselected { base "{{ p.dim }}"; background "{{ p.panel }}"; {{ emphases }} }
         frame_selected { base "{{ p.bright }}"; background "{{ p.panel }}"; {{ emphases }} }
         frame_highlight { base "{{ p.warm }}"; background "{{ p.panel }}"; {{ emphases }} }
-        exit_code_success { base "{{ p.success }}"; background "{{ p.panel }}"; {{ emphases }} }
+        exit_code_success { base "{{ p.ok }}"; background "{{ p.panel }}"; {{ emphases }} }
         exit_code_error { base "{{ p.hot }}"; background "{{ p.panel }}"; {{ emphases }} }
     }
 {%- endfor %}

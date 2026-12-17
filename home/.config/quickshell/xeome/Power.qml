@@ -109,7 +109,7 @@ Popup {
                 implicitHeight: 46
                 radius: Theme.radius
                 color: row.current ? Theme.sel : rowMa.containsMouse ? Theme.hover : "transparent"
-                border.width: 1
+                border.width: row.current ? 1 : 0
                 border.color: Theme.line
 
                 Behavior on color {
@@ -149,7 +149,7 @@ Popup {
                             Layout.fillWidth: true
                             text: row.modelData.detail
                             font.pixelSize: Theme.caption
-                            weight: 450
+                            weight: 400
                             color: Theme.dim
                         }
                     }
@@ -194,6 +194,7 @@ Popup {
 
                 BarText {
                     text: `${Math.round(Backlight.value * 100)}%`
+                    tabular: true
                 }
             }
 
@@ -233,6 +234,7 @@ Popup {
 
                 BarText {
                     text: `${CpuPerf.pct}%`
+                    tabular: true
                 }
             }
 

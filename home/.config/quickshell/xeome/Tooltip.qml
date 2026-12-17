@@ -33,6 +33,7 @@ PopupWindow {
     Surface {
         anchors.fill: parent
         radius: Theme.radius
+        edge: Theme.line
 
         Column {
             id: body

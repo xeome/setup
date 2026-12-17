@@ -57,12 +57,12 @@ Popup {
         property string glyph
         signal activated
 
-        implicitWidth: 26
-        implicitHeight: 26
-        radius: Theme.radius - 2
+        implicitWidth: Theme.control
+        implicitHeight: Theme.control
+        radius: Theme.radius
         color: navMa.containsMouse ? Theme.hover : "transparent"
         border.width: 1
-        border.color: Theme.line
+        border.color: Theme.line2
 
         BarText {
             anchors.centerIn: parent
@@ -96,13 +96,8 @@ Popup {
                 horizontalAlignment: Text.AlignHCenter
                 text: Qt.formatDateTime(root.first, "MMMM yyyy")
                 font.pixelSize: Theme.body
-                // Dimmed once you've browsed away: clicking it comes back.
-                color: root.offset === 0 ? Theme.bright : Theme.text
-
-                MouseArea {
-                    anchors.fill: parent
-                    onClicked: root.offset = 0
-                }
+                weight: 600
+                color: Theme.bright
             }
 
             NavButton {
@@ -127,12 +122,12 @@ Popup {
                 }
 
                 Repeater {
-                    model: ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"]
+                    model: ["M", "T", "W", "T", "F", "S", "S"]
 
                     delegate: BarText {
                         required property string modelData
 
-                        width: 32
+                        width: 34
                         height: 20
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
@@ -155,9 +150,10 @@ Popup {
 
                     BarText {
                         width: 24
-                        height: 26
+                        height: 34
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
+                        tabular: true
                         text: weekRow.modelData.week
                         font.pixelSize: Theme.caption
                         color: weekRow.modelData.week === root.todayWeek && root.offset === 0 ? Theme.text : Theme.dim
@@ -171,13 +167,14 @@ Popup {
 
                             required property var modelData
 
-                            width: 32
-                            height: 26
-                            radius: Theme.radius - 2
+                            width: 34
+                            height: 34
+                            radius: Theme.radius
                             color: cell.modelData.today ? Theme.text : "transparent"
 
                             BarText {
                                 anchors.centerIn: parent
+                                tabular: true
                                 text: cell.modelData.day
                                 weight: cell.modelData.today ? 600 : Theme.weight
                                 color: cell.modelData.today ? Theme.ground : cell.modelData.inMonth ? Theme.text : Theme.dim
@@ -190,12 +187,40 @@ Popup {
 
         Rule {}
 
-        BarText {
+        RowLayout {
             Layout.fillWidth: true
-            horizontalAlignment: Text.AlignHCenter
-            text: Qt.formatDateTime(root.today, "dddd, d MMMM yyyy") + "  ·  week " + root.todayWeek
-            font.pixelSize: Theme.body
-            color: Theme.dim
+            spacing: 8
+
+            BarText {
+                Layout.fillWidth: true
+                text: Qt.formatDateTime(root.today, "ddd d MMM yyyy") + "  ·  week " + root.todayWeek
+                font.pixelSize: Theme.caption
+                color: Theme.dim
+            }
+
+            Rectangle {
+                implicitWidth: todayLabel.implicitWidth + 20
+                implicitHeight: Theme.control
+                radius: Theme.radius
+                color: todayMa.containsMouse && root.offset !== 0 ? Theme.hover : "transparent"
+                border.width: 1
+                border.color: Theme.line2
+                opacity: root.offset === 0 ? 0.4 : 1
+
+                BarText {
+                    id: todayLabel
+                    anchors.centerIn: parent
+                    text: "Today"
+                }
+
+                MouseArea {
+                    id: todayMa
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    enabled: root.offset !== 0
+                    onClicked: root.offset = 0
+                }
+            }
         }
     }
 }

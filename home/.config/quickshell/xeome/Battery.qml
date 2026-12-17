@@ -1,6 +1,5 @@
 import Quickshell.Services.UPower
 
-// Battery ramp, filled with the warn tone at 30% and below while unplugged.
 // Also the power-profile button: a click opens Power. Without a laptop battery
 // it shows the profile glyph alone.
 BarModule {
@@ -19,7 +18,7 @@ BarModule {
     }
 
     minWidth: hasBattery ? Math.round(Theme.body * 5.5) : 0
-    tone: hasBattery && !plugged && pct <= 30 ? "warn" : ""
+    tone: !hasBattery || plugged ? "" : pct <= 10 ? "hot" : pct <= 30 ? "warn" : ""
     tooltipText: menu.visible ? "" : [hasBattery ? `Time: ${hm(plugged ? bat?.timeToFull ?? 0 : bat?.timeToEmpty ?? 0)} left` : "", hasBattery && bat?.healthSupported ? `Capacity: ${Math.round(bat.healthPercentage)}%` : "", hasBattery ? `${Math.abs(bat?.changeRate ?? 0).toFixed(1)} watts` : "", `Profile: ${PowerProfile.toString(PowerProfiles.profile)}`].filter(l => l !== "").join("\n")
 
     onClicked: root.openMenu(menu)
@@ -43,6 +42,7 @@ BarModule {
     BarLabel {
         visible: root.hasBattery
         text: `${root.pct}%`
+        tabular: true
         color: root.fg
     }
 

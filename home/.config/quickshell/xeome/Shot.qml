@@ -574,7 +574,7 @@ Scope {
                         Layout.fillWidth: true
                         text: root.shotDims
                         color: Theme.bright
-                        weight: 650
+                        weight: 600
                     }
 
                     BarText {

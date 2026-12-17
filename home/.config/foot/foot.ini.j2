@@ -1,7 +1,5 @@
-# Caffeine — https://github.com/crynta/terax-ai src/modules/theme/themes/caffeine.ts
-#
-# The hues are TERMINAL in infra/data.py, which ghostty's caffeine themes and
-# alacritty's caffeine.toml read too.
+# Every colour is TERMINAL in infra/data.py, which ghostty's
+# caffeine themes and alacritty's caffeine.toml read too.
 
 [main]
 font=JetBrainsMono Nerd Font:style=Regular:size=11
@@ -20,16 +18,14 @@ initial-color-theme=dark
 # Opaque, so contrast does not depend on what is behind the window.
 alpha=1.0
 
-background={{ palette.dark.panel[1:] }}
-foreground={{ palette.dark.text[1:] }}
+background={{ term.dark.background[1:] }}
+foreground={{ term.dark.foreground[1:] }}
 
 # A bright block with the panel showing through the glyph. foot takes `text bg`.
-cursor={{ palette.dark.panel[1:] }} {{ palette.dark.bright[1:] }}
+cursor={{ term.dark.cursorText[1:] }} {{ term.dark.cursor[1:] }}
 
-# Selected text is inverted, text on ground, as vicinae selects it: a `sel`
-# wash is too faint to show a range in a terminal.
-selection-foreground={{ palette.dark.ground[1:] }}
-selection-background={{ palette.dark.text[1:] }}
+selection-foreground={{ term.dark.foreground[1:] }}
+selection-background={{ term.dark.selection[1:] }}
 
 {%- for c in term.dark.normal.values() %}
 regular{{ loop.index0 }}={{ c[1:] }}

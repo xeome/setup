@@ -11,14 +11,16 @@
   /* Zen mixes its whole palette from these two: the primary colour and the
    * branding ground. Zen's JS sets the primary inline from the accent pref
    * (zenThemeModifier.js), so the !important also beats that. Graphite has no
-   * brand accent: the "accent" is the text tone. */
-  --zen-primary-color: light-dark({{ palette.light.text }}, {{ palette.dark.text }}) !important;
+   * brand accent. */
+  --zen-primary-color: light-dark({{ palette.light.bright }}, {{ palette.dark.bright }}) !important;
   --zen-branding-dark: {{ palette.dark.ground }} !important;
   --zen-branding-paper: {{ palette.light.ground }} !important;
 
   --zen-colors-tertiary: light-dark({{ palette.light.ground }}, {{ palette.dark.ground }}) !important;
   --zen-colors-border: light-dark({{ rgba(palette.light.line) }}, {{ rgba(palette.dark.line) }}) !important;
-  --zen-colors-input-bg: light-dark({{ rgba(palette.light.card) }}, {{ rgba(palette.dark.card) }}) !important;
+  --zen-colors-input-bg: light-dark({{ palette.light.well }}, {{ palette.dark.well }}) !important;
+  --focus-outline-color: light-dark({{ palette.light.warm }}, {{ palette.dark.warm }}) !important;
+  --focus-outline-width: 2px !important;
 
   /* Popovers, menus and the floating URL bar are graphite's raised surface. */
   --zen-dialog-background: light-dark({{ palette.light.raised }}, {{ palette.dark.raised }}) !important;
@@ -26,7 +28,7 @@
   --zen-urlbar-background: light-dark({{ palette.light.raised }}, {{ palette.dark.raised }}) !important;
   --panel-separator-color: light-dark({{ rgba(palette.light.line) }}, {{ rgba(palette.dark.line) }}) !important;
   /* The Better Find Bar mod fills the find bar with --zen-primary-color, which
-   * is the text tone here, so its labels vanished. */
+   * is the bright tone here, so its labels vanished. */
   --better-findbar-background-color: light-dark({{ palette.light.raised }}, {{ palette.dark.raised }}) !important;
 
   --toolbarbutton-background-color-hover: light-dark({{ rgba(palette.light.hover) }}, {{ rgba(palette.dark.hover) }}) !important;

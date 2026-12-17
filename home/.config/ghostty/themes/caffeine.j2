@@ -1,23 +1,21 @@
-# Caffeine — https://github.com/crynta/terax-ai src/modules/theme/themes/caffeine.ts
 #
 # Rendered from home/.config/ghostty/themes/caffeine.j2 in ~/.local/share/dots.
 #
 # Colours only, like ghostty's built-in themes; everything else stays in the
-# config. The hues are TERMINAL in infra/data.py, which alacritty's
+# config. Every colour is TERMINAL in infra/data.py, which alacritty's
 # caffeine.toml and foot.ini read too.
 
 {%- for c in ansi("dark") %}
 palette = {{ loop.index0 }}={{ c }}
 {%- endfor %}
 
-background = {{ palette.dark.panel }}
-foreground = {{ palette.dark.text }}
+background = {{ term.dark.background }}
+foreground = {{ term.dark.foreground }}
 
 # A bright block with the panel showing through the glyph.
-cursor-color = {{ palette.dark.bright }}
-cursor-text = {{ palette.dark.panel }}
+cursor-color = {{ term.dark.cursor }}
+cursor-text = {{ term.dark.cursorText }}
 
-# Selected text is inverted, text on ground, as vicinae selects it: a `sel`
-# wash is too faint to show a range in a terminal.
-selection-background = {{ palette.dark.text }}
-selection-foreground = {{ palette.dark.ground }}
+# ghostty draws the colour solid, and `sel` alone is too faint to show a range.
+selection-background = {{ term.dark.selection }}
+selection-foreground = {{ term.dark.foreground }}

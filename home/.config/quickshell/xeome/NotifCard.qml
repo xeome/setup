@@ -2,8 +2,6 @@ import QtQuick
 import Quickshell.Services.Notifications
 import Quickshell.Widgets
 
-// One notification, shared by the popup stack and the history list. A 2px hot
-// left edge marks a critical one.
 //
 // ponytail: no inline replies; they need state the Notification object
 // doesn't carry.
@@ -13,6 +11,8 @@ Surface {
     required property var notif
     // Only the history list sets it; a popup's age would always read "now".
     property bool showAge: false
+    // The popup stack sets it; its window leaves room for the shadow.
+    property bool floating: false
 
     signal dismissed
 
@@ -25,10 +25,14 @@ Surface {
     readonly property var defaultAction: notif?.actions.find(a => a.identifier === "default") ?? null
     readonly property var otherActions: notif?.actions.filter(a => a.identifier !== "default") ?? []
 
-    radius: Theme.radiusCard
+    readonly property color base: floating ? Theme.raised : Theme.panel
+
+    radius: floating ? Theme.radiusPop : Theme.radiusLg
+    edge: floating ? Theme.line2 : Theme.line
+    shadow: floating
     implicitWidth: 400
     implicitHeight: Math.max(64, col.implicitHeight + 28)
-    fill: ma.containsMouse ? Qt.tint(Theme.raised, Theme.hover) : Theme.raised
+    fill: ma.containsMouse ? Qt.tint(base, Theme.hover) : base
 
     Behavior on fill {
         ColorAnimation {
@@ -39,6 +43,14 @@ Surface {
 
     // Rounded itself because `clip` is a rectangular scissor and would square
     // the strip's ends. Inset by the card's 1px ring.
+    Rectangle {
+        visible: root.critical
+        anchors.fill: parent
+        anchors.margins: 1
+        radius: root.radius - 1
+        color: Qt.alpha(Theme.hot, 0.05)
+    }
+
     Rectangle {
         visible: root.critical
         anchors {
@@ -93,8 +105,7 @@ Surface {
         BarText {
             width: parent.width
             text: root.notif?.summary ?? ""
-            font.pixelSize: Theme.title
-            weight: 650
+            weight: 600
             color: Theme.bright
             elide: Text.ElideRight
         }
@@ -104,7 +115,7 @@ Surface {
             visible: text !== ""
             text: root.notif?.body ?? ""
             color: Theme.text
-            weight: 450
+            weight: 400
             textFormat: Text.StyledText   // Notifs advertises bodyMarkupSupported
             wrapMode: Text.Wrap
             maximumLineCount: 6
@@ -125,11 +136,11 @@ Surface {
                     required property var modelData
 
                     implicitWidth: actionLabel.implicitWidth + 20
-                    implicitHeight: 28
+                    implicitHeight: Theme.control
                     radius: Theme.radius
                     color: actionMa.containsMouse ? Theme.hover : "transparent"
                     border.width: 1
-                    border.color: Theme.line
+                    border.color: Theme.line2
 
                     BarText {
                         id: actionLabel
@@ -157,12 +168,12 @@ Surface {
         anchors {
             right: parent.right
             top: parent.top
-            rightMargin: 8
-            topMargin: 8
+            rightMargin: 6
+            topMargin: 6
         }
-        implicitWidth: 22
-        implicitHeight: 22
-        radius: Theme.radius - 2
+        implicitWidth: Theme.control
+        implicitHeight: Theme.control
+        radius: Theme.radius
         color: closeMa.containsMouse ? Theme.hover : "transparent"
 
         BarText {

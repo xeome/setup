@@ -239,7 +239,7 @@ Scope {
                     anchors.centerIn: parent
                     text: list.count ? (root.files[list.currentIndex] ?? "").replace(/\.[^.]*$/, "") : "Run wallpapers in zsh to fetch pictures"
                     color: Theme.bright
-                    weight: 650
+                    weight: 600
                 }
             }
 

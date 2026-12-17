@@ -20,6 +20,7 @@ BarModule {
 
     BarLabel {
         text: Qt.formatDateTime(clock.date, root.precise ? "HH:mm:ss" : "HH:mm")
+        tabular: true
         color: Theme.bright
     }
 

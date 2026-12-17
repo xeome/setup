@@ -1,5 +1,7 @@
 #!/bin/bash
 # Network and battery glyphs for the lock screen's top right (hyprlock.conf).
+# $1 is the warn colour,
+# as the bar's Battery.qml does.
 
 bat=/sys/class/power_supply/BAT0
 out=()
@@ -18,8 +20,13 @@ if [ -r "$bat/capacity" ]; then
 	index=$((percentage / 10))
 	[ "$index" -gt 9 ] && index=9
 	icon=${icons[index]}
-	[ "$(<"$bat/status")" = "Charging" ] && icon="󰂄"
-	out+=("$icon $percentage%")
+	status=$(<"$bat/status")
+	[ "$status" = "Charging" ] && icon="󰂄"
+	if [ "$percentage" -le 30 ] && [ "$status" = "Discharging" ]; then
+		out+=("<span foreground=\"$1\">$icon $percentage%</span>")
+	else
+		out+=("$icon $percentage%")
+	fi
 fi
 
 echo "${out[*]}"

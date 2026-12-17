@@ -9,13 +9,13 @@
 		}
 	},
 
-	// The Rice v4 launcher's width and corner.
+	// The launcher is a panel, so it takes graphite's 10 px panel corner.
 	"launcher_window": {
 		"size": {
 			"width": 640,
 			"height": 480
 		},
-		"rounding": 18
+		"rounding": 10
 	},
 
 	// No file search: the indexer stays off, and an unmatched query no longer

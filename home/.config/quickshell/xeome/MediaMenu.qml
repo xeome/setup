@@ -42,12 +42,12 @@ Menu {
 
         signal activated
 
-        implicitWidth: 34
-        implicitHeight: 30
+        implicitWidth: Theme.control
+        implicitHeight: Theme.control
         radius: Theme.radius
         color: btnMa.containsMouse ? Theme.hover : "transparent"
         border.width: 1
-        border.color: Theme.line
+        border.color: Theme.line2
         // The MouseArea inherits `enabled`, so a disabled button is dead too.
         opacity: btn.enabled ? 1 : 0.3
 
@@ -98,7 +98,7 @@ Menu {
             BarText {
                 Layout.fillWidth: true
                 text: root.player?.trackTitle ?? ""
-                weight: 650
+                weight: 600
                 color: Theme.bright
                 elide: Text.ElideRight
             }

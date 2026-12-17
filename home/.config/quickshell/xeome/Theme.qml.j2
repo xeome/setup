@@ -48,21 +48,23 @@ Singleton {
     readonly property color ground: light ? "{{ qt(palette.light.ground) }}" : "{{ qt(palette.dark.ground) }}"
     readonly property color panel: light ? "{{ qt(palette.light.panel) }}" : "{{ qt(palette.dark.panel) }}"
     readonly property color raised: light ? "{{ qt(palette.light.raised) }}" : "{{ qt(palette.dark.raised) }}"
+    readonly property color well: light ? "{{ qt(palette.light.well) }}" : "{{ qt(palette.dark.well) }}"
     readonly property color rule: light ? "{{ qt(palette.light.rule) }}" : "{{ qt(palette.dark.rule) }}"
+    readonly property color grid: light ? "{{ qt(palette.light.grid) }}" : "{{ qt(palette.dark.grid) }}"
     readonly property color text: light ? "{{ qt(palette.light.text) }}" : "{{ qt(palette.dark.text) }}"
     readonly property color bright: light ? "{{ qt(palette.light.bright) }}" : "{{ qt(palette.dark.bright) }}"
     readonly property color dim: light ? "{{ qt(palette.light.dim) }}" : "{{ qt(palette.dark.dim) }}"
+    readonly property color ok: light ? "{{ qt(palette.light.ok) }}" : "{{ qt(palette.dark.ok) }}"
+    readonly property color cool: light ? "{{ qt(palette.light.cool) }}" : "{{ qt(palette.dark.cool) }}"
     readonly property color warm: light ? "{{ qt(palette.light.warm) }}" : "{{ qt(palette.dark.warm) }}"
     readonly property color hot: light ? "{{ qt(palette.light.hot) }}" : "{{ qt(palette.dark.hot) }}"
     readonly property color line: light ? "{{ qt(palette.light.line) }}" : "{{ qt(palette.dark.line) }}"
+    readonly property color line2: light ? "{{ qt(palette.light.line2) }}" : "{{ qt(palette.dark.line2) }}"
     readonly property color ring: light ? "{{ qt(palette.light.ring) }}" : "{{ qt(palette.dark.ring) }}"
     readonly property color lift: light ? "{{ qt(palette.light.lift) }}" : "{{ qt(palette.dark.lift) }}"
-    readonly property color card: light ? "{{ qt(palette.light.card) }}" : "{{ qt(palette.dark.card) }}"
     readonly property color hover: light ? "{{ qt(palette.light.hover) }}" : "{{ qt(palette.dark.hover) }}"
     readonly property color sel: light ? "{{ qt(palette.light.sel) }}" : "{{ qt(palette.dark.sel) }}"
-    readonly property color glow: light ? "{{ qt(palette.light.glow) }}" : "{{ qt(palette.dark.glow) }}"
-    readonly property color glowPanel: light ? "{{ qt(palette.light.glowPanel) }}" : "{{ qt(palette.dark.glowPanel) }}"
-    readonly property color glowPanelFar: light ? "{{ qt(palette.light.glowPanelFar) }}" : "{{ qt(palette.dark.glowPanelFar) }}"
+    readonly property color shadow: light ? "{{ qt(palette.light.shadow) }}" : "{{ qt(palette.dark.shadow) }}"
 
     readonly property int barHeight: 48
     readonly property int gap: 6
@@ -73,26 +75,27 @@ Singleton {
     readonly property int anim: 200
     readonly property int ease: Easing.OutCubic
 
-    // Radius marks what you can interact with. Flat chrome — the bar itself,
-    // dividers, the bar's bottom edge — stays square, so a rounded corner in
-    // this shell always means "this responds to you". Menus, popups and
-    // notifications take radiusCard, the Rice v4 card's.
     readonly property int radius: 6
     readonly property int radiusLg: 10
-    readonly property int radiusCard: 14
+    readonly property int radiusPop: 8
+    readonly property int control: 28
+    // On a layer Hyprland blurs, the
+    // shadow's pixels would be blurred into a halo.
+    readonly property int shadowBlur: 32
+    readonly property int shadowY: 12
+    readonly property int shadowPad: 32
 
     // "Inter Variable", not "Inter": that name resolves to the static
     // Inter.ttc, where the wght axis does nothing and 450/550/650 collapse
     // onto 500 and 700. One family only, since QML reads a comma list as one
     // bogus name; the Nerd glyphs in labels come from fontconfig's fallback.
     readonly property string family: "Inter Variable"
+    readonly property string display: "Inter Display"
 
     // Scaled per machine by TEXT_SCALE (hyprland.lua, from MACHINES in infra/data.py).
     readonly property real textScale: Number(Quickshell.env("TEXT_SCALE")) || 1
     readonly property int body: Math.round(14 * textScale)
     readonly property int caption: Math.round(body * 0.8)
     readonly property int title: Math.round(body * 1.2)
-    // Every ordinary label inherits this; only 450 (secondary lines), 650
-    // (headings) and 700 (active) are set locally.
-    readonly property int weight: 550
+    readonly property int weight: 500
 }

@@ -5,49 +5,77 @@
 @import url("file:///usr/share/themes/adw-gtk3/gtk-3.0/gtk.css");
 
 {% with c = palette.light %}{% include "gtk-colors.css" %}{% endwith %}
-@define-color graphite_lift {{ rgba(palette.light.lift) }};
+/* adw-gtk3 sets
+ * the width and offset; this sets the colour, at the specificity of its
+ * common rules. Its header bar, popover and list rules out-rank these and
+ * keep its text-tone ring. */
+*:focus,
+button:focus,
+button:active:focus,
+button:checked:focus,
+button.destructive-action:focus {
+  outline-color: @graphite_focus;
+}
 
-/* The accent is the text colour and adw-gtk3's switch knob is white, so an
- * "on" switch would be a white knob on a near-white track. The knob takes the
- * ground instead, as in gtk-4.0/gtk.css. The headerbar selectors out-rank
- * adw-gtk3's unfocused-window knob; a disabled switch keeps its faded knob. */
+/* adw-gtk3's switch knob is white, so an "on" switch would be a white knob
+ * on the bright track. The knob takes the ground instead, as in
+ * gtk-4.0/gtk.css. The headerbar selectors out-rank adw-gtk3's
+ * unfocused-window knob; a disabled switch keeps its faded knob. */
 switch:checked:not(:disabled) slider,
 headerbar switch:backdrop:checked:not(:disabled) > slider,
 .titlebar switch:backdrop:checked:not(:disabled) > slider {
   background-color: @accent_fg_color;
 }
 
-/* Thunar and other GTK3 apps that draw their own rows fill a selected row with
- * theme_selected_bg_color (thunar-util.c), which adw-gtk3 aliases to the
- * accent, under text in the window's text colour. The accent is the text
- * colour, so the label would vanish. These use the colour adw-gtk3's own lists
- * draw, a quarter of the accent over the view, opaque because those apps
- * paint it without blending. */
-@define-color theme_selected_bg_color mix(@view_bg_color, @accent_bg_color, 0.25);
+/* Thunar and other GTK3 apps that draw their own
+ * rows fill a selected row with theme_selected_bg_color (thunar-util.c)
+ * without blending, so theirs is sel flattened. adw-gtk3's own lists and
+ * views blend, so they take sel itself. */
+@define-color theme_selected_bg_color @graphite_sel_flat;
 @define-color theme_selected_fg_color @window_fg_color;
-@define-color theme_unfocused_selected_bg_color mix(@view_bg_color, @accent_bg_color, 0.25);
+@define-color theme_unfocused_selected_bg_color @graphite_sel_flat;
 @define-color theme_unfocused_selected_fg_color @window_fg_color;
 
-/* Every edge is two lines: the translucent line, then a dark ring outside it,
- * without changing any control's size. A button's line is the 1px border
- * adw-gtk3 already gives it, transparent: flat buttons (header bars, toolbars,
- * .flat) reset its colour, and no state touches it. Its ring is a shadow,
- * which adw-gtk3 drops while a button is hovered, pressed or checked. */
+treeview.view:selected,
+.view:selected,
+iconview:selected,
+flowbox flowboxchild:selected,
+row:selected {
+  background-color: @graphite_sel;
+}
+
 button {
-  border-color: @borders;
-  box-shadow: 0 0 0 1px @shade_color;
+  border-color: @graphite_line2;
+  background-color: transparent;
+}
+
+button:hover {
+  background-color: @graphite_hover;
+}
+
+button:active,
+button:checked {
+  background-color: @graphite_sel;
+}
+
+button.destructive-action {
+  background-color: transparent;
 }
 
 entry,
 spinbutton:not(.vertical) {
-  box-shadow: inset 0 0 0 1px @borders, 0 0 0 1px @shade_color;
+  border-color: @graphite_line2;
+  background-color: @graphite_well;
+  color: @graphite_bright;
 }
 
-frame > border {
-  box-shadow: 0 0 0 1px @shade_color;
+entry:focus,
+spinbutton:focus:not(.vertical) {
+  border-color: @graphite_focus;
+  box-shadow: inset 0 0 0 1px @graphite_focus;
 }
 
 popover.background {
-  border-color: @borders;
+  border-color: @graphite_line2;
   box-shadow: 0 0 0 1px @shade_color;
 }

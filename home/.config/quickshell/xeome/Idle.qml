@@ -77,6 +77,7 @@ BarModule {
     BarLabel {
         visible: root.until > 0
         text: root.countdown()
+        tabular: true
         color: root.fg
     }
 

@@ -6,10 +6,9 @@ import QtQuick
 // so the weight also drives Inter Variable's wght axis to render as asked.
 // Reading font.weight inside the axis binding instead is a binding loop.
 //
-// Tabular figures, so labels that update in place (clock, battery, volume)
-// don't reflow as digits change width.
 Text {
     property int weight: Theme.weight
+    property bool tabular: false
 
     color: Theme.text
     font.family: Theme.family
@@ -19,7 +18,7 @@ Text {
             wght: weight
         })
     font.features: ({
-            tnum: 1
+            tnum: tabular ? 1 : 0
         })
     renderType: Text.NativeRendering
 }

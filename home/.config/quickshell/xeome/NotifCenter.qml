@@ -26,9 +26,11 @@ PanelWindow {
         onClicked: root.visible = false
     }
 
+    // A drawer: raised glass over Hyprland's blur in dark (rules.lua), so no
+    // shadow, which Hyprland would blur into a halo.
     Surface {
         fill: Theme.light ? Theme.raised : Qt.alpha(Theme.raised, 0.88)
-        radius: Theme.radiusCard
+        radius: Theme.radiusLg
         anchors {
             top: parent.top
             right: parent.right
@@ -51,27 +53,34 @@ PanelWindow {
 
             RowLayout {
                 Layout.fillWidth: true
+                spacing: 8
+
+                BarText {
+                    text: "Notifications"
+                    font.pixelSize: Theme.title
+                    weight: 600
+                    color: Theme.bright
+                }
 
                 BarText {
                     Layout.fillWidth: true
-                    text: "󰂚  Notifications"
-                    font.pixelSize: Theme.title
-                    color: Theme.bright
+                    text: Notifs.history.length
+                    tabular: true
+                    color: Theme.dim
                 }
 
                 Rectangle {
                     implicitWidth: clearLabel.implicitWidth + 20
-                    implicitHeight: 28
+                    implicitHeight: Theme.control
                     radius: Theme.radius
                     color: clearMa.containsMouse ? Theme.hover : "transparent"
                     border.width: 1
-                    border.color: Theme.line
+                    border.color: Theme.line2
 
                     BarText {
                         id: clearLabel
                         anchors.centerIn: parent
-                        text: "󰎟  Clear"
-                        font.pixelSize: Theme.body
+                        text: "Clear all"
                     }
 
                     MouseArea {
@@ -88,8 +97,8 @@ PanelWindow {
             Rectangle {
                 Layout.fillWidth: true
                 implicitHeight: 44
-                radius: Theme.radius
-                color: dndMa.containsMouse ? Theme.hover : "transparent"
+                radius: Theme.radiusLg
+                color: dndMa.containsMouse ? Qt.tint(Theme.panel, Theme.hover) : Theme.panel
                 border.width: 1
                 border.color: Theme.line
 
@@ -108,13 +117,13 @@ PanelWindow {
                         rightMargin: 12
                         verticalCenter: parent.verticalCenter
                     }
-                    implicitWidth: 40
-                    implicitHeight: 20
-                    // Fully round: Theme.radius is for boxes, not a knob's track.
+                    // Fully round: Theme.radius is for boxes.
+                    implicitWidth: 30
+                    implicitHeight: 18
                     radius: height / 2
-                    color: Notifs.dnd ? Theme.sel : "transparent"
-                    border.width: 1
-                    border.color: Theme.line
+                    color: Notifs.dnd ? Theme.bright : Theme.well
+                    border.width: Notifs.dnd ? 0 : 1
+                    border.color: Theme.line2
 
                     Behavior on color {
                         ColorAnimation {
@@ -124,12 +133,12 @@ PanelWindow {
                     }
 
                     Rectangle {
-                        y: 2
-                        x: Notifs.dnd ? 22 : 2
-                        width: 16
-                        height: 16
+                        y: 3
+                        x: Notifs.dnd ? 15 : 3
+                        width: 12
+                        height: 12
                         radius: height / 2
-                        color: Notifs.dnd ? Theme.bright : Theme.dim
+                        color: Notifs.dnd ? Theme.ground : Theme.dim
 
                         Behavior on x {
                             NumberAnimation {
@@ -171,7 +180,7 @@ PanelWindow {
                     visible: Notifs.history.length === 0
                     text: "No notifications"
                     color: Theme.dim
-                    weight: 450
+                    weight: 400
                 }
             }
         }

@@ -38,6 +38,14 @@ lo, hi = sorted([luminance(data.TERMINAL["dark"]["normal"]["black"]), luminance(
 ratio = (hi + 0.05) / (lo + 0.05)
 assert 1.5 <= ratio <= 2.0, f"dark colour 0 on the terminal background is {ratio:.2f}:1"
 
+for mode, term in data.TERMINAL.items():
+    bg = luminance(term["background"])
+    for shade in ("normal", "bright"):
+        for hue in ("red", "green", "yellow", "blue", "magenta", "cyan"):
+            fg = luminance(term[shade][hue])
+            r = (max(fg, bg) + 0.05) / (min(fg, bg) + 0.05)
+            assert r >= 4.5, f"{mode} {shade} {hue} on the terminal background is {r:.2f}:1"
+
 OPAQUE, SHEER = {}, {}
 for name, h in [*colours(data.PALETTE, "PALETTE"), *colours(data.TERMINAL, "TERMINAL"),
                 *colours(data.CONSOLE, "CONSOLE")]:

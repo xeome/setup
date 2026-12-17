@@ -115,11 +115,11 @@ Menu {
 
         Rectangle {
             Layout.fillWidth: true
-            implicitHeight: 30
+            implicitHeight: Theme.control
             radius: Theme.radius
-            color: "transparent"
-            border.width: 1
-            border.color: psk.activeFocus ? Theme.warm : Theme.line
+            color: Theme.well
+            border.width: psk.activeFocus ? 2 : 1
+            border.color: psk.activeFocus ? Theme.warm : Theme.line2
 
             TextInput {
                 id: psk
@@ -131,12 +131,12 @@ Menu {
                 }
                 verticalAlignment: TextInput.AlignVCenter
                 echoMode: TextInput.Password
-                color: Theme.text
+                color: Theme.bright
                 font.family: Theme.family
                 font.pixelSize: Theme.body
                 font.weight: Theme.weight
-                selectionColor: Theme.text
-                selectedTextColor: Theme.ground
+                selectionColor: Theme.sel
+                selectedTextColor: Theme.bright
 
                 onAccepted: {
                     root.pending.connectWithPsk(text);

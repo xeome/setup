@@ -1,12 +1,11 @@
 {
     "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
 
-    // Colours are ANSI names, not hex, so they follow the terminal's Caffeine
-    // ramp (~/.config/ghostty/themes/caffeine). light_yellow is the accent.
+    // Colours are ANSI names, not hex, so they follow the terminal into light.
     "logo": {
         "type": "file",
         "source": "~/.config/fastfetch/cat",
-        "color": { "1": "light_yellow" },
+        "color": { "1": "light_white" },
         "padding": { "top": 1, "right": 3 }
     },
 
@@ -34,7 +33,7 @@
         // No `format` on the title: a custom one loses this per-part colouring.
         {
             "type": "title",
-            "color": { "user": "light_yellow", "at": "light_black", "host": "light_yellow" }
+            "color": { "user": "light_white", "at": "light_black", "host": "light_white" }
         },
         {
             "type": "custom",
@@ -42,25 +41,25 @@
             "outputColor": "light_black"
         },
 
-        { "type": "os",       "key": " os",     "keyColor": "light_yellow" },
-        { "type": "kernel",   "key": " kernel", "keyColor": "light_yellow", "format": "{release}" },
-        { "type": "uptime",   "key": " uptime", "keyColor": "light_yellow" },
-        { "type": "packages", "key": " pkgs",   "keyColor": "light_yellow", "format": "{all}" },
-        { "type": "shell",    "key": " shell",  "keyColor": "light_yellow" },
+        { "type": "os",       "key": " os",     "keyColor": "light_black" },
+        { "type": "kernel",   "key": " kernel", "keyColor": "light_black", "format": "{release}" },
+        { "type": "uptime",   "key": " uptime", "keyColor": "light_black" },
+        { "type": "packages", "key": " pkgs",   "keyColor": "light_black", "format": "{all}" },
+        { "type": "shell",    "key": " shell",  "keyColor": "light_black" },
 
         "break",
 
-        { "type": "wm",       "key": " wm",    "keyColor": "green" },
-        { "type": "terminal", "key": " term",  "keyColor": "green" },
-        { "type": "display",  "key": " disp",  "keyColor": "green", "format": "{width}x{height} @ {refresh-rate}Hz" },
-        { "type": "custom",   "key": " theme", "keyColor": "green", "format": "graphite" },
+        { "type": "wm",       "key": " wm",    "keyColor": "light_black" },
+        { "type": "terminal", "key": " term",  "keyColor": "light_black" },
+        { "type": "display",  "key": " disp",  "keyColor": "light_black", "format": "{width}x{height} @ {refresh-rate}Hz" },
+        { "type": "custom",   "key": " theme", "keyColor": "light_black", "format": "graphite" },
 
         "break",
 
-        { "type": "cpu",    "key": " cpu",  "keyColor": "cyan", "format": "{name}" },
-        { "type": "gpu",    "key": " gpu",  "keyColor": "cyan", "format": "{name}" },
-        { "type": "memory", "key": " mem",  "keyColor": "cyan" },
-        { "type": "disk",   "key": " disk", "keyColor": "cyan", "folders": "/" },
+        { "type": "cpu",    "key": " cpu",  "keyColor": "light_black", "format": "{name}" },
+        { "type": "gpu",    "key": " gpu",  "keyColor": "light_black", "format": "{name}" },
+        { "type": "memory", "key": " mem",  "keyColor": "light_black" },
+        { "type": "disk",   "key": " disk", "keyColor": "light_black", "folders": "/" },
 
         "break",
 

@@ -19,7 +19,7 @@
 @define-color secondary_sidebar_backdrop_color {{ c.ground }};
 @define-color secondary_sidebar_border_color {{ rgba(c.line) }};
 @define-color secondary_sidebar_shade_color {{ rgba(c.ring) }};
-@define-color card_bg_color {{ rgba(c.card) }};
+@define-color card_bg_color {{ c.panel }};
 @define-color card_fg_color {{ c.text }};
 @define-color card_shade_color {{ rgba(c.ring) }};
 @define-color dialog_bg_color {{ c.raised }};
@@ -33,20 +33,26 @@
 @define-color scrollbar_outline_color {{ rgba(c.ring) }};
 @define-color borders {{ rgba(c.line) }};
 @define-color unfocused_borders {{ rgba(c.line) }};
-/* Colour on meaning only: selection is the text colour inverted, and the
-   only hues are status. */
-@define-color accent_bg_color {{ c.text }};
+@define-color accent_bg_color {{ c.bright }};
 @define-color accent_fg_color {{ c.ground }};
 @define-color accent_color {{ c.text }};
-@define-color destructive_bg_color {{ c.hot }};
-@define-color destructive_fg_color {{ c.ground }};
-@define-color destructive_color {{ c.hot }};
+@define-color destructive_bg_color transparent;
+@define-color destructive_fg_color {{ c.text }};
+@define-color destructive_color {{ c.text }};
 @define-color error_bg_color {{ c.hot }};
 @define-color error_fg_color {{ c.ground }};
 @define-color error_color {{ c.hot }};
 @define-color warning_bg_color {{ c.warm }};
 @define-color warning_fg_color {{ c.ground }};
 @define-color warning_color {{ c.warm }};
-@define-color success_bg_color {{ c.success }};
+@define-color success_bg_color {{ c.ok }};
 @define-color success_fg_color {{ c.ground }};
-@define-color success_color {{ c.success }};
+@define-color success_color {{ c.ok }};
+@define-color graphite_line2 {{ rgba(c.line2) }};
+@define-color graphite_well {{ c.well }};
+@define-color graphite_bright {{ c.bright }};
+@define-color graphite_hover {{ rgba(c.hover) }};
+@define-color graphite_sel {{ rgba(c.sel) }};
+@define-color graphite_sel_flat {{ c.flat.sel }};
+@define-color graphite_shadow {{ rgba(c.shadow) }};
+@define-color graphite_focus {{ c.warm }};

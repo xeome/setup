@@ -36,7 +36,7 @@ Rectangle {
     readonly property var menuOnlyIds: ["nm-applet"]
 
     implicitWidth: layout.implicitWidth + 14
-    implicitHeight: Theme.barHeight - Theme.gap * 2
+    implicitHeight: Theme.control
     color: hover.containsMouse ? Theme.hover : "transparent"
     radius: Theme.radius
 

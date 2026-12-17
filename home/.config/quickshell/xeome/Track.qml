@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 
-// A slider: an 8px bar in an 18px hit area. Drag, click and scroll report a
+// Drag, click and scroll report a
 // fraction in 0..1 through moved(); the owner decides whether `value` follows.
 Item {
     id: root
@@ -22,8 +22,9 @@ Item {
             right: parent.right
             verticalCenter: parent.verticalCenter
         }
-        height: 8
+        height: 6
         radius: height / 2
+        // rule, not grid: grid all but vanishes on a raised popup.
         color: Theme.rule
 
         Rectangle {
