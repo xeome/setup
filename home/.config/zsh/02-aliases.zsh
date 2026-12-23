@@ -9,5 +9,5 @@ alias gia='git add .'
 alias gica='git commit -a'
 alias rsync='rsync -avz --progress --partial --human-readable'
 alias tldr='cht.sh'
-alias cd='z'
+[[ -t 1 ]] && alias cd='z'  # only in a terminal, so agents get the real cd
 alias dctl='uv run --project tools/deployctl -- python -m tools.deployctl'
