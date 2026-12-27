@@ -1,0 +1,178 @@
+{#- The rules under both GTK3 themes; each imports its adw-gtk3 and sets the colours first. -#}
+/* adw-gtk3 sets
+ * the width and offset; this sets the colour, at the specificity of its
+ * common rules. Its header bar, popover and list rules out-rank these and
+ * keep its text-tone ring. */
+*:focus,
+button:focus,
+button:active:focus,
+button:checked:focus,
+button.destructive-action:focus {
+  outline-color: @graphite_focus;
+}
+
+/* adw-gtk3's switch knob is white, so an "on" switch would be a white knob
+ * on the bright track. The knob takes the ground instead, as in
+ * gtk-4.0/gtk.css. The headerbar selectors out-rank adw-gtk3's
+ * unfocused-window knob; a disabled switch keeps its faded knob. */
+switch:checked:not(:disabled) slider,
+headerbar switch:backdrop:checked:not(:disabled) > slider,
+.titlebar switch:backdrop:checked:not(:disabled) > slider {
+  background-color: @accent_fg_color;
+}
+
+/* Thunar and other GTK3 apps that draw their own
+ * rows fill a selected row with theme_selected_bg_color (thunar-util.c)
+ * without blending, so theirs is sel flattened. adw-gtk3's own lists and
+ * views blend, so they take sel itself. */
+@define-color theme_selected_bg_color @graphite_sel_flat;
+@define-color theme_selected_fg_color @window_fg_color;
+@define-color theme_unfocused_selected_bg_color @graphite_sel_flat;
+@define-color theme_unfocused_selected_fg_color @window_fg_color;
+
+treeview.view:selected,
+.view:selected,
+iconview:selected,
+flowbox flowboxchild:selected,
+row:selected {
+  background-color: @graphite_sel;
+}
+
+row.activatable:hover:not(:selected):not(:active) {
+  background-color: @graphite_hover;
+}
+
+button {
+  border-color: @graphite_line2;
+  background-color: transparent;
+}
+
+button:hover {
+  background-color: @graphite_hover;
+}
+
+button:active,
+button:checked {
+  background-color: @graphite_sel;
+}
+
+/* In a .linked row adw-gtk3 draws the line between two neighbours and leaves the
+ * outer ends open. Icon buttons in a header bar have no outline to close. */
+.linked:not(.vertical) > button:first-child:not(.flat):not(.suggested-action),
+.linked:not(.vertical) > entry:first-child:not(:focus) {
+  border-left-color: @graphite_line2;
+}
+
+.linked:not(.vertical) > button:last-child:not(.flat):not(.suggested-action),
+.linked:not(.vertical) > entry:last-child:not(:focus) {
+  border-right-color: @graphite_line2;
+}
+
+headerbar .linked:not(.vertical) > button:first-child:not(.flat):not(.suggested-action),
+.titlebar .linked:not(.vertical) > button:first-child:not(.flat):not(.suggested-action) {
+  border-left-color: transparent;
+}
+
+headerbar .linked:not(.vertical) > button:last-child:not(.flat):not(.suggested-action),
+.titlebar .linked:not(.vertical) > button:last-child:not(.flat):not(.suggested-action) {
+  border-right-color: transparent;
+}
+
+/* adw-gtk3 fills these buttons in header bars, message dialogs, lists, message
+ * bars and .osd. :not(#_) matches everything and out-ranks all of its
+ * selectors. A button that is itself .osd floats on content and keeps its
+ * fill. */
+{%- macro outlined(state="", inside="") %}
+{%- for b in ("button.text-button:not(.suggested-action)", "button.destructive-action", "button.combo") %}
+{{ inside }}{{ b }}{{ state }}:not(.osd):not(:disabled):not(#_){{ "," if not loop.last }}
+{%- endfor %}
+{%- endmacro %}
+{{ outlined() }} {
+  background-color: transparent;
+}
+{{ outlined(inside=".osd ") }} {
+  background-image: none;
+}
+{{ outlined(":hover") }} {
+  background-color: @graphite_hover;
+}
+{{ outlined(":active") }},
+{{- outlined(":checked") }} {
+  background-color: @graphite_sel;
+}
+{{ outlined(":not(.flat)", ":not(.linked) > ") }} {
+  border-color: @graphite_line2;
+}
+{{ outlined(":not(.flat)", ".linked:not(.vertical) > ") }} {
+  border-top-color: @graphite_line2;
+  border-bottom-color: @graphite_line2;
+}
+{{ outlined(":not(.flat):first-child", ".linked:not(.vertical) > ") }} {
+  border-left-color: @graphite_line2;
+}
+{{ outlined(":not(.flat):last-child", ".linked:not(.vertical) > ") }} {
+  border-right-color: @graphite_line2;
+}
+
+/* adw-gtk3 takes the side borders off a message dialog's answers. The padding
+ * gives back their two pixels. */
+{{- outlined(":not(.flat)", "messagedialog.csd .dialog-action-area ") }} {
+  padding: 10px 19px;
+  border-style: solid;
+  border-color: @graphite_line2;
+}
+
+/* Always set the fill and the text together, on the label too: adw-gtk3 pairs
+ * its own fills with white, with the text colour or with a label colour of its
+ * own, depending on where the button is. */
+button.suggested-action:not(:disabled):not(#_) {
+  background-color: @accent_bg_color;
+  background-image: none;
+}
+
+button.suggested-action:not(:disabled):not(#_),
+button.suggested-action:not(:disabled):not(#_) label {
+  color: @accent_fg_color;
+}
+
+button.suggested-action:hover:not(:disabled):not(#_) {
+  background-color: mix(@accent_bg_color, @accent_fg_color, 0.1);
+}
+
+button.suggested-action:active:not(:disabled):not(#_),
+button.suggested-action:checked:not(:disabled):not(#_) {
+  background-color: mix(@accent_bg_color, @accent_fg_color, 0.2);
+}
+
+{% set at_rest = "button.suggested-action.flat:not(:hover):not(:active):not(:checked):not(:disabled):not(#_)" -%}
+{{ at_rest }} {
+  background-color: transparent;
+}
+
+{{ at_rest }},
+{{ at_rest }} label {
+  color: @accent_bg_color;
+}
+
+.osd {{ at_rest }},
+.osd {{ at_rest }} label {
+  color: white;
+}
+
+entry,
+spinbutton:not(.vertical) {
+  border-color: @graphite_line2;
+  background-color: @graphite_well;
+  color: @graphite_bright;
+}
+
+entry:focus,
+spinbutton:focus:not(.vertical) {
+  border-color: @graphite_focus;
+  box-shadow: inset 0 0 0 1px @graphite_focus;
+}
+
+popover.background {
+  border-color: @graphite_line2;
+  box-shadow: 0 0 0 1px @popover_shade_color;
+}

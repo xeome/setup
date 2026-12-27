@@ -29,15 +29,14 @@
 @define-color popover_shade_color {{ rgba(c.ring) }};
 @define-color thumbnail_bg_color {{ c.raised }};
 @define-color thumbnail_fg_color {{ c.text }};
-@define-color shade_color {{ rgba(c.ring) }};
 @define-color scrollbar_outline_color {{ rgba(c.ring) }};
 @define-color borders {{ rgba(c.line) }};
 @define-color unfocused_borders {{ rgba(c.line) }};
 @define-color accent_bg_color {{ c.bright }};
 @define-color accent_fg_color {{ c.ground }};
 @define-color accent_color {{ c.text }};
-@define-color destructive_bg_color transparent;
-@define-color destructive_fg_color {{ c.text }};
+@define-color destructive_bg_color {{ c.text }};
+@define-color destructive_fg_color {{ c.ground }};
 @define-color destructive_color {{ c.text }};
 @define-color error_bg_color {{ c.hot }};
 @define-color error_fg_color {{ c.ground }};

@@ -1,7 +1,8 @@
 #!/bin/bash
-# Writes qt5ct.conf, qt6ct.conf and Kvantum's kvantum.kvconfig from the GTK
-# gsettings. Every apply runs it, and theme-toggle after it flips them, so Qt
-# follows GTK from one place. Kvantum keeps nothing else in its file.
+# Writes qt5ct.conf, qt6ct.conf, Kvantum's kvantum.kvconfig and the colours in
+# kdeglobals from the GTK gsettings. Every apply runs it, and theme-toggle after
+# it flips them, so Qt and KDE apps follow GTK from one place. Kvantum keeps
+# nothing else in its file.
 set -euo pipefail
 bin=$(dirname "$0")
 
@@ -27,3 +28,15 @@ case "$(gsettings get org.gnome.desktop.interface color-scheme 2>/dev/null)" in
     *) theme=graphiteDark ;;
 esac
 write ~/.config/Kvantum/kvantum.kvconfig printf '[General]\ntheme=%s\n' "$theme"
+
+groups() {
+    LC_ALL=C awk -v want="$1" -v ours=0 \
+        '/^[ \t]*\[/ { ours = /^[ \t]*\[(UiSettings\]|Colors:)/ } ours == want' "$2"
+}
+# KDE apps keep other settings in the same file. The scheme is read last,
+# because write sees only the final status, and a missing one has to stop it.
+kdeglobals() {
+    [[ ! -e $1 ]] || groups 0 "$1" || return
+    groups 1 "$2"
+}
+write ~/.config/kdeglobals kdeglobals ~/.config/kdeglobals ~/.local/share/color-schemes/"$theme.colors"
