@@ -85,6 +85,9 @@ splash.
 | Wallpaper                  | `waypaper`                                           |
 | Lock screen                | `hyprlock`                                           |
 | File manager               | `thunar`                                             |
+| Archive manager            | `file-roller`                                        |
+| Document viewer            | `papers`                                             |
+| Image viewer               | `loupe`                                              |
 | Screenshot tool            | quickshell `Shot` on hyprland, `flameshot` on sway   |
 | Polkit manager             | `mate-polkit`                                        |
 | Fonts                      | `inter-font ttf-jetbrains-mono-nerd`                 |

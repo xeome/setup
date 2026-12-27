@@ -120,12 +120,12 @@ def enables_theme(text):
 EXACT = {
     ".config/emoji", ".config/ghostty/themes", ".config/gtk-4.0", ".config/hypr/bin", ".config/hypr/lua_modules",
     ".config/mpv", ".config/mpv/fonts", ".config/mpv/script-opts", ".config/mpv/scripts", ".config/quickshell",
-    ".config/quickshell/xeome", ".config/sway/conf.d", ".config/vesktop/themes", ".local/share/themes",
+    ".config/quickshell/xeome", ".config/sway/conf.d", ".local/share/themes",
     ".local/share/themes/graphite-dark", ".local/share/themes/graphite-light", ".local/share/vicinae/themes",
 }
 PRIVATE = {
-    ".config/alacritty/alacritty.toml", ".config/equibop", ".config/htop", ".config/htop/htoprc", ".config/mpv",
-    ".config/rbw", ".config/rbw/config.json", ".config/vesktop", ".config/wtf/config.yml", ".local/share", ".ssh",
+    ".config/equibop", ".config/htop", ".config/htop/htoprc", ".config/mpv",
+    ".config/rbw", ".config/rbw/config.json", ".config/wtf/config.yml", ".local/share", ".ssh",
     ".ssh/config", ".ssh/config.d/01-globals.conf", ".ssh/controlmasters",
 }
 # apply writes these once; they hold per-machine state.
@@ -139,7 +139,6 @@ IGNORED = {
 }
 MERGES = {
     ".config/vicinae/settings.json": vicinae_settings,
-    ".config/vesktop/settings/settings.json": enables_theme,
     # Equibop runs Equicord, a Vencord fork that keeps enabledThemes in the same place.
     ".config/equibop/settings/settings.json": enables_theme,
 }

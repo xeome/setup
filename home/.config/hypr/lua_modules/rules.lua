@@ -84,7 +84,7 @@ hl.window_rule({
 
 hl.window_rule({
   name = "archive-float",
-  match = { class = "^(org.kde.ark|file-roller)$" },
+  match = { class = "^(org.gnome.FileRoller)$" },
   float = true,
 })
 

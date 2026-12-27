@@ -42,14 +42,17 @@ PACKAGES = {
             "op": pacman.packages,
             "common": [
                 "adw-gtk-theme", "age", "autotiling-rs", "bc", "bitwarden", "brightnessctl",
-                "btop", "evince", "fd", "fzf", "ghostty", "git-delta",
-                "gnome-keyring", "grc", "gsettings-desktop-schemas", "gtk-update-icon-cache",
+                "btop", "fd", "ffmpegthumbnailer", "file-roller", "fzf", "ghostty", "git-delta",
+                "gnome-keyring", "grc", "gsettings-desktop-schemas", "gtk-update-icon-cache", "gvfs",
                 "htop", "hyprlock", "inter-font", "jq", "just", "kdeconnect", "kvantum", "kvantum-qt5",
-                "libnotify", "mate-polkit", "most", "neovim", "network-manager-applet",
-                "pamixer", "pavucontrol", "playerctl", "python-gobject", "python-numpy",
+                # loupe opens .avif, .heic and .heif only with libheif, optional in its decoder glycin
+                "libheif",
+                "libnotify", "loupe", "mate-polkit", "most", "mpv", "neovim", "network-manager-applet",
+                "pamixer", "papers", "pavucontrol", "playerctl", "python-gobject", "python-numpy",
                 "python-pillow", "qt5ct", "qt6ct", "quickshell", "rbw", "rclone", "seahorse", "starship",
-                "swayidle", "thunar", "ttf-jetbrains-mono-nerd", "vim", "wl-clipboard",
-                "xorg-xprop", "xorg-xwayland", "yazi", "yt-dlp", "zathura", "zellij", "zoxide",
+                "swaybg", "swayidle", "thunar", "thunar-archive-plugin", "ttf-jetbrains-mono-nerd",
+                "tumbler", "vim", "wl-clipboard",
+                "xorg-xprop", "xorg-xwayland", "yazi", "yt-dlp", "zellij", "zoxide",
                 "zsh", "zsh-completions",
                 # dns, oom and power below
                 "systemd", "networkmanager", "polkit", "tlp", "tlp-pd",

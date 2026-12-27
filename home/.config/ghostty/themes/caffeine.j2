@@ -2,8 +2,7 @@
 # Rendered from home/.config/ghostty/themes/caffeine.j2 in ~/.local/share/dots.
 #
 # Colours only, like ghostty's built-in themes; everything else stays in the
-# config. Every colour is TERMINAL in infra/data.py, which alacritty's
-# caffeine.toml and foot.ini read too.
+# config. Every colour is TERMINAL in infra/data.py.
 
 {%- for c in ansi("dark") %}
 palette = {{ loop.index0 }}={{ c }}
