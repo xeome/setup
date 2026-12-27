@@ -1,0 +1,6 @@
+[Unit]
+Description=Move files older than 30 days out of ~/Downloads
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/archive-downloads

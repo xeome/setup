@@ -64,6 +64,11 @@ add-ons prompt, like the hometab. Its toolbar button turns transcribing on and
 off, `journalctl -t voicenote` has a line for each note, and deleting
 `~/.cache/voicenote` clears the cached transcripts.
 
+`archive-downloads.timer` moves loose files that have been in `~/Downloads` for
+30 days into `~/Downloads/archive/YYYY-MM`, once a day. It leaves folders and
+hidden files alone and never overwrites. `journalctl --user -u archive-downloads`
+lists what it moved.
+
 To add a machine, give its hostname an entry in `MACHINES` in
 `infra/data.py`, then run `python3 -I tools/plymouth.py` and commit its
 splash.

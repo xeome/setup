@@ -1,0 +1,21 @@
+#!/usr/bin/env python3
+# Run daily by archive-downloads.timer.
+import os
+import pathlib
+import time
+
+downloads = pathlib.Path.home() / "Downloads"
+for path in sorted(downloads.iterdir()):
+    if path.name.startswith(".") or path.is_symlink() or not path.is_file():
+        continue
+    # Not mtime: wget and unpacking keep the date the file had at its source.
+    arrived = path.stat().st_ctime
+    if time.time() - arrived < 30 * 86400:
+        continue
+    dest = downloads / "archive" / time.strftime("%Y-%m", time.localtime(arrived)) / path.name
+    if os.path.lexists(dest):
+        print(f"Left {path.name}: {dest} exists")
+        continue
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    path.rename(dest)
+    print(f"Moved {path.name} to {dest.parent}")
