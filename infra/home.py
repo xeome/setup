@@ -22,6 +22,7 @@ import runpy
 import shlex
 import stat
 import subprocess
+import tomllib
 import types
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -305,6 +306,10 @@ def gates(hostname):
         "kvantum": [repr(data.PALETTE), ROOT / "tools/kvantum.py"],
         "fonts": [infra / "scripts/configure-fonts.sh", repr(data.MACHINES[hostname]["text_scale"])],
         "releases": [infra / "releases.toml", infra / "releases.py"],
+        # Its own entry only: another program's new version restarts nothing.
+        "beszel-agent": [repr(tomllib.loads((infra / "releases.toml").read_text())["beszel-agent"]),
+                         ROOT / "home/.config/systemd/user/beszel-agent.service",
+                         state(pathlib.Path.home()) / "beszel-token"],
     }
 
 

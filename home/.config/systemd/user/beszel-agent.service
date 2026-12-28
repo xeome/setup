@@ -1,0 +1,40 @@
+[Unit]
+Description=Beszel agent, which sends this machine's graphs to the hub
+Documentation=https://beszel.dev/guide/environment-variables
+# infra/apply.py asks for the token where infra/data.py sets beszel.
+ConditionPathExists=%h/.local/state/dots/beszel-token
+
+[Service]
+# Unlike simple, a restart fails when the sandbox or the binary cannot start,
+# so the apply stops instead of recording it as done.
+Type=exec
+ExecStart=%h/.local/bin/beszel-agent
+Restart=on-failure
+Environment=HUB_URL=https://beszel.ts.xeome.dev
+# The hub's public key. It changes only if the hub's data is lost or replaced.
+Environment="KEY=ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFnnbWX6CvFnnecuxN37ZJfcmI2Bh0405ojmK4fbYlaG"
+LoadCredential=beszel-token:%h/.local/state/dots/beszel-token
+Environment=TOKEN_FILE=%d/beszel-token
+StateDirectory=beszel-agent
+Environment=DATA_DIR=%S/beszel-agent
+Environment=DISABLE_SSH=true SKIP_SYSTEMD=true SKIP_SYSTEMD_LOGS=true PACKAGE_UPDATES_INTERVAL=0 SKIP_GPU=true
+# Empty, not unset: unset makes the agent look for a socket.
+Environment=DOCKER_HOST=
+
+ProtectHome=tmpfs
+BindReadOnlyPaths=%h/.local/bin/beszel-agent
+ProtectSystem=strict
+# The agent keeps scratch files in /tmp, and exits with an error when it cannot.
+# With yes they sit in the host's /tmp, whose cleanup deletes the sensor links the
+# agent makes only at start, so temperatures would stop without a log line.
+PrivateTmp=disconnected
+PrivateDevices=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+InaccessiblePaths=-/run/docker.sock -/run/podman -%t/podman
+# InaccessiblePaths misses a socket created after the agent starts, which Docker
+# does when it starts or restarts later. Without AF_UNIX no socket file opens.
+RestrictAddressFamilies=AF_INET AF_INET6 AF_NETLINK
+
+[Install]
+WantedBy=default.target

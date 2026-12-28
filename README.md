@@ -69,6 +69,28 @@ off, `journalctl -t voicenote` has a line for each note, and deleting
 hidden files alone and never overwrites. `journalctl --user -u archive-downloads`
 lists what it moved.
 
+`beszel-agent.service` sends graphs of this machine to the
+[Beszel](https://beszel.dev) hub at `beszel.ts.xeome.dev` while you are logged
+in, on machines with `beszel` set to true in `infra/data.py`. It sends CPU,
+load, memory, swap, temperatures, fans, battery, disk and network use, Btrfs
+pool usage and status, the Wi-Fi network's name and signal, and basic facts
+such as the hostname, kernel and CPU model. It doesn't send services, logs,
+containers, package updates or GPU use. While the hub is unreachable the agent
+keeps retrying, which leaves a gap in the graphs.
+`journalctl --user -u beszel-agent` shows its connection.
+
+The first apply asks for the machine's token, from the hub, and keeps it in
+`~/.local/state/dots/beszel-token`. Every run of `dots` makes that file
+readable only by you. To replace the token, delete the file and run `dots`,
+which asks again and restarts the agent. To stop sending from a machine, set
+`beszel` to false, delete the file and run
+`systemctl --user stop beszel-agent`.
+
+To raise the agent's version, change `version` and `sha256` under
+`[beszel-agent]` in `infra/releases.toml`, then run `dots`. Take the hash from
+the release's checksums file, or run `sha256sum` on the download. The agent
+never updates itself.
+
 To add a machine, give its hostname an entry in `MACHINES` in
 `infra/data.py`, then run `python3 -I tools/plymouth.py` and commit its
 splash.
@@ -126,8 +148,9 @@ uvx pyinfra@3.10.0 -y @local apply.py
 ```
 
 The first apply asks for the name and email git commits carry, and keeps them
-in `~/.local/state/dots/`, outside the repo. After it, `~/.local/bin/dots`
-applies the repo.
+in `~/.local/state/dots/`, outside the repo. Where `beszel` is true it also
+asks for the machine's Beszel token. After it, `~/.local/bin/dots` applies the
+repo.
 
 # Some shortcuts
 

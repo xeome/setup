@@ -36,6 +36,17 @@ gates = home.gates(hostname)
 # Kept out of the repo: .gitconfig and rbw's config read them from here.
 ask_once(home.state(HOME) / "name", "Your name, for git commits?", text=True)
 ask_once(home.state(HOME) / "email", "Your email, for git commits and Vaultwarden?", text=True)
+beszel = home.data.MACHINES[hostname]["beszel"]
+if beszel:
+    token = home.state(HOME) / "beszel-token"
+    # The same token typed again would match the old stamp, though the agent may be stopped.
+    if not token.exists():
+        (home.state(HOME) / "beszel-agent.sha256").unlink(missing_ok=True)
+    # ask_once creates the file, so only the umask keeps it private from the start.
+    umask = os.umask(0o077)
+    ask_once(token, "This computer's token, from the Beszel hub?", text=True)
+    os.umask(umask)
+    token.chmod(0o600)
 
 
 def run(name, *argv):
@@ -73,8 +84,14 @@ home.gated("fonts", gates["fonts"], HOME,
 run("qt5ct, qt6ct and Kvantum follow gsettings", ROOT / "home/.local/bin/qt-theme")
 run("Link Zen's profiles", "bash", ROOT / "infra/scripts/link-zen-chrome.sh")
 
-if reload_units:
+# A failed reload or restart leaves this gate unstamped, but no unit change for
+# the next apply to plan, so the gate asks for the reload as well.
+restart_agent = beszel and home.stale("beszel-agent", gates["beszel-agent"], HOME)
+if reload_units or restart_agent:
     server.shell(name="Reload user systemd units", commands=[
         "systemctl --user daemon-reload || { "
         "printf '%s\\n' 'Reload failed. Run manually: systemctl --user daemon-reload' >&2; exit 1; }"
     ])
+if beszel:
+    home.gated("beszel-agent", gates["beszel-agent"], HOME,
+               lambda: run("Restart the Beszel agent", "systemctl", "--user", "restart", "beszel-agent.service"))

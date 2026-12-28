@@ -8,3 +8,10 @@ version = "0.23.0"
 url = "https://github.com/dj95/zjstatus/releases/download/v{version}/zjstatus.wasm"
 sha256 = "e006901223524239db618021e4cc5d17f82dc4bfae5432895ba41f03f13861ff"
 target = ".local/share/zellij/plugins/zjstatus.wasm"
+
+[beszel-agent]
+version = "0.21.2"
+url = "https://github.com/henrygd/beszel/releases/download/v{version}/beszel-agent_linux_amd64_glibc.tar.gz"
+sha256 = "55e2b860b681bbabb647b34c415580c95365e76db05ab70832ce0abd8a89f788"
+member = "beszel-agent"
+target = ".local/bin/beszel-agent"

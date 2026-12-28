@@ -138,6 +138,8 @@ CONSOLE = ["#000000", *ansi("dark")[1:]]
 #   wm          hyprland or sway: picks the compositor config and its packages.
 #   lock_output the output hyprlock puts its input field, player and system info on.
 #   text_scale  multiplies GTK and quickshell text; terminals stay at 11pt.
+#   beszel      whether apply.py asks for a Beszel token and starts the agent. The
+#               binary and its unit land everywhere; without a token the unit is skipped.
 #   monitors    each output, and the workspaces it holds.
 MACHINES = {
     "xeome-desktop": {
@@ -147,6 +149,7 @@ MACHINES = {
         # x-height reading floor but looked too big. The ultrabook gets there
         # through monitor scale 2, so its text stays at 1.
         "text_scale": 1.1,
+        "beszel": True,
         "monitors": [
             {"output": "HDMI-A-1", "mode": "2560x1440@75", "position": "0x0", "scale": 1, "workspaces": [1, 4]},
             {"output": "DP-3", "mode": "1920x1080@144", "position": "2560x360", "scale": 1,
@@ -157,6 +160,7 @@ MACHINES = {
         "wm": "hyprland",
         "lock_output": "eDP-1",
         "text_scale": 1,
+        "beszel": True,
         "monitors": [
             {"output": "DP-3", "mode": "3840x2160@60", "position": "0x0", "scale": 2, "workspaces": [2, 4, 5, 6]},
             {"output": "eDP-1", "mode": "1920x1200@60", "position": "0x1080", "scale": 1,
@@ -171,6 +175,7 @@ MACHINES = {
         "wm": "sway",
         "lock_output": "eDP-1",
         "text_scale": 1,
+        "beszel": False,
         "monitors": [
             {"output": "eDP-1", "mode": "1920x1080@60", "position": "0x0", "scale": 1, "workspaces": [1, 3]},
             {"output": "HDMI-A-1", "mode": "1920x1080@60", "position": "1920x0", "scale": 1,
