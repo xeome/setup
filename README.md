@@ -86,10 +86,15 @@ which asks again and restarts the agent. To stop sending from a machine, set
 `beszel` to false, delete the file and run
 `systemctl --user stop beszel-agent`.
 
-To raise the agent's version, change `version` and `sha256` under
-`[beszel-agent]` in `infra/releases.toml`, then run `dots`. Take the hash from
-the release's checksums file, or run `sha256sum` on the download. The agent
-never updates itself.
+To raise the version of the agent or of Raf, the file manager, change `version`
+and `sha256` under `[beszel-agent]` or `[raf]` in `infra/releases.toml`, then
+run `dots`. Take the hash from the release's checksums file, or run `sha256sum`
+on the download. The agent never updates itself. `dots` doesn't restart Raf, so
+a new version is used from the next login. To use it sooner, run
+`systemctl --user restart raf.service` while Raf isn't copying or moving files.
+That closes its windows for good. Until then, saving on the Config page of
+Raf's preferences saves the file but closes Raf instead of restarting it, and
+the next folder you open starts the new version with your old windows.
 
 To add a machine, give its hostname an entry in `MACHINES` in
 `infra/data.py`, then run `python3 -I tools/plymouth.py` and commit its
@@ -106,7 +111,7 @@ splash.
 | Cursor                     | `Bibata-Modern-Classic`                              |
 | Wallpaper                  | `waypaper`                                           |
 | Lock screen                | `hyprlock`                                           |
-| File manager               | `thunar`                                             |
+| File manager               | `raf`, with `thunar` as the spare                    |
 | Archive manager            | `file-roller`                                        |
 | Document viewer            | `papers`                                             |
 | Image viewer               | `loupe`                                              |
@@ -159,7 +164,7 @@ Kept identical on both compositors, so muscle memory carries between machines.
 | Shortcut          | Action                             |
 | ----------------- | ---------------------------------- |
 | Super + Return    | Launch terminal (`ghostty`)        |
-| Super + E         | Launch file manager (`thunar`)     |
+| Super + E         | Launch file manager (`raf`)        |
 | Super + Q         | Launch web browser (`zen-browser`) |
 | Super + R         | Launch app launcher (`vicinae`)    |
 | Super + B         | Copy a reaction image              |

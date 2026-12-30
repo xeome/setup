@@ -1,0 +1,16 @@
+[Unit]
+Description=Raf file manager service
+PartOf=graphical-session.target
+After=graphical-session.target
+
+# No [Install] section: the compositor's startup starts it, after the display
+# variables reach user services.
+[Service]
+# Raf drops its bus name when it restarts itself, and Type=dbus would take that
+# as the service's end.
+Type=exec
+ExecStart=%h/.local/bin/raf --gapplication-service
+Restart=on-failure
+# Apps opened from Raf run in this unit's cgroup. Without this, systemd closes
+# them when Raf stops.
+KillMode=process

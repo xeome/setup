@@ -1,0 +1,21 @@
+appearance = "auto"
+
+[theme]
+radius = 6
+palette = "graphite"
+
+[view]
+density = "modern"
+typing = "filter"
+
+[sidebar]
+templates = false
+public = false
+bookmarks = true
+network = false
+
+[history]
+enabled = false
+
+[terminal]
+command = "ghostty"

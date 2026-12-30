@@ -4,7 +4,7 @@
 # Thunar and xdg-open detect types differently, so some formats have two names.
 # text/vnd.trolltech.linguist is what Thunar calls many .ts files.
 [Default Applications]
-inode/directory=thunar.desktop
+inode/directory=dev.erencan.Raf.desktop
 application/pdf=org.gnome.Papers.desktop
 image/vnd.djvu=org.gnome.Papers.desktop
 application/vnd.comicbook+zip=org.gnome.Papers.desktop

@@ -42,7 +42,7 @@ def install(entry, home):
             with os.fdopen(fd, "wb") as out:
                 if "member" in entry:
                     with tarfile.open(archive) as tar:
-                        shutil.copyfileobj(tar.extractfile(entry["member"]), out)
+                        shutil.copyfileobj(tar.extractfile(entry["member"].format(version=entry["version"])), out)
                 else:
                     out.write(archive.read_bytes())
             os.chmod(part, 0o755 if "member" in entry else 0o644)
@@ -72,7 +72,8 @@ elif __name__ == "__main__":
         os.environ["HOME"] = str(tmp / "real-home")
         archive = tmp / "release-1.0.tar.gz"
         with tarfile.open(archive, "w:gz") as tar:
-            for name, body in (("decoy", b"decoy"), ("dir/tool", b"new binary")):
+            for name, body in (("decoy", b"decoy"), ("dir/tool", b"new binary"),
+                               ("tool-{version}/tool", b"decoy"), ("tool-1.0/tool", b"versioned binary")):
                 info = tarfile.TarInfo(name)
                 info.size = len(body)
                 tar.addfile(info, io.BytesIO(body))
@@ -113,6 +114,10 @@ elif __name__ == "__main__":
         assert stat.S_IMODE(target.stat().st_mode) == 0o755, oct(target.stat().st_mode)
         assert target.stat().st_ino != old, "the install wrote in place"
         assert os.listdir(target.parent) == ["tool"], os.listdir(target.parent)
+
+        entry["member"] = "tool-{version}/tool"
+        install(entry, home)
+        assert target.read_bytes() == b"versioned binary", target.read_bytes()
 
         wasm = tmp / "plugin-1.0.wasm"
         wasm.write_bytes(b"plugin bytes")

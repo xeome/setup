@@ -16,7 +16,7 @@ hl.on("hyprland.start", function()
   hl.exec_cmd("waypaper --restore")
 
   hl.exec_cmd("systemctl start --user app-com.mitchellh.ghostty.service")
-  hl.exec_cmd(app("thunar --daemon"))
+  hl.exec_cmd("systemctl --user start raf.service")
   hl.exec_cmd("nm-applet")
   hl.exec_cmd("[workspace 2 silent] " .. app("zen-browser"))
 end)

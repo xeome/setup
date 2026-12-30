@@ -1,7 +1,8 @@
-# Binaries installed from pinned upstream releases by releases.py. url takes
-# {version}; sha256 is the download's; member is the file in the tarball, and
-# an entry without one installs the download itself; target is under ~, as
-# home/ paths are.
+# Binaries installed from pinned upstream releases by releases.py. url and
+# member take {version}, so a new version changes only version and sha256;
+# sha256 is the download's; member is the file in the tarball, and an entry
+# without one installs the download itself; target is under ~, as home/ paths
+# are.
 
 [zjstatus]
 version = "0.23.0"
@@ -15,3 +16,10 @@ url = "https://github.com/henrygd/beszel/releases/download/v{version}/beszel-age
 sha256 = "55e2b860b681bbabb647b34c415580c95365e76db05ab70832ce0abd8a89f788"
 member = "beszel-agent"
 target = ".local/bin/beszel-agent"
+
+[raf]
+version = "0.4.0"
+url = "https://github.com/erencanucarr/raf/releases/download/v{version}/raf-v{version}-x86_64-linux.tar.gz"
+sha256 = "698d9b9c0dafdab5ebccb1a212723bf0e560281557412bcae0a98263c8e17617"
+member = "raf-v{version}-x86_64-linux/raf"
+target = ".local/bin/raf"

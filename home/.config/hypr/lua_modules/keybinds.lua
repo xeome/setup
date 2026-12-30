@@ -12,7 +12,7 @@ hl.bind(mod .. " + SHIFT + r", hl.dsp.exec_cmd("hyprctl reload"))
 
 hl.bind(mod .. " + return", hl.dsp.exec_cmd("ghostty"))
 hl.bind(mod .. " + q", hl.dsp.exec_cmd(app("zen-browser")))
-hl.bind(mod .. " + e", hl.dsp.exec_cmd(app("thunar")))
+hl.bind(mod .. " + e", hl.dsp.exec_cmd(app("~/.local/bin/raf")))
 hl.bind(mod .. " + r", hl.dsp.exec_cmd("vicinae toggle"))
 hl.bind(mod .. " + v", hl.dsp.exec_cmd(app("code --ozone-platform=wayland")))
 -- Flags come from ~/.config/equibop-flags.conf, which /usr/bin/equibop reads.
