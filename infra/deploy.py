@@ -218,6 +218,8 @@ tlp = [
     # TLP reads drop-ins from /etc/tlp.d only.
     put(f"power/tlp-{chassis}.conf", "/etc/tlp.d/50-dots-profiles.conf"),
 ]
+if chassis == "desktop":
+    put("power/dots-btusb.conf", "/etc/modprobe.d/50-dots-btusb.conf")
 
 files.file(name="Retired: exit route unit", path="/etc/systemd/system/dots-exit-route.service", present=False)
 
