@@ -18,8 +18,8 @@ member = "beszel-agent"
 target = ".local/bin/beszel-agent"
 
 [raf]
-version = "0.4.3"
+version = "0.4.4"
 url = "https://github.com/erencanucarr/raf/releases/download/v{version}/raf-v{version}-x86_64-linux.tar.gz"
-sha256 = "7a2b48a3b5417353eb13327222ac22b51b436553767ab7cb7da1305402403071"
+sha256 = "891048cc5d1c10a1a6e91e2a756c4f672b38b8172b10c823b54ec771d16920bc"
 member = "raf-v{version}-x86_64-linux/raf"
 target = ".local/bin/raf"
