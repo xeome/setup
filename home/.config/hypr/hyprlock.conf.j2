@@ -12,7 +12,7 @@ general {
 
 background {
     path =
-    reload_cmd = sed -n '/^wallpaper = /!d; s|^wallpaper = ||; s|^~/|{{ home }}/|; p; q' ~/.config/waypaper/config.ini
+    reload_cmd = cat ~/.local/state/dots/wallpaper
     reload_time = -1
     color = {{ rgba(palette.dark.ground) }}
     blur_passes = 3

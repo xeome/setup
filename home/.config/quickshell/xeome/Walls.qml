@@ -6,13 +6,14 @@ import Quickshell.Io
 import Quickshell.Wayland
 import "Calc.mjs" as Calc
 
-// Super+Shift+W, through `qs -c xeome ipc call walls toggle`. Waypaper
-// applies the choice so it can restore it at login.
+// Super+Shift+W, through `qs -c xeome ipc call walls toggle`.
+// set-wallpaper records the choice for login and hyprlock.
 Scope {
     id: root
 
     readonly property string home: Quickshell.env("HOME")
     readonly property string dir: `${root.home}/.config/wallpapers`
+    readonly property string setter: `${root.home}/.local/bin/set-wallpaper`
 
     property var scr: null
     property var files: []
@@ -23,10 +24,9 @@ Scope {
             return;
         }
         root.scr = Quickshell.screens.find(s => s.name === Compositor.focusedMonitor) ?? Quickshell.screens[0];
-        waypaper.reload();
-        const now = (waypaper.text().match(/^wallpaper = (.*)$/m) ?? [])[1] ?? "";
+        record.reload();
         win.visible = true;
-        list.currentIndex = Math.max(0, Calc.sourceOf(now.trim(), root.files));
+        list.currentIndex = Math.max(0, Calc.sourceOf(record.text().trim(), root.files));
         list.recenter();
         list.forceActiveFocus();
     }
@@ -35,10 +35,7 @@ Scope {
         const file = root.files[list.currentIndex];
         if (!file)
             return;
-        // Detached, not a Process: swaybg inherits waypaper's stdio, and a
-        // Process closes that pipe when waypaper exits, so swaybg dies of
-        // SIGPIPE the next time it logs.
-        Quickshell.execDetached(["waypaper", "--wallpaper", `${root.dir}/${file}`]);
+        Quickshell.execDetached([root.setter, `${root.dir}/${file}`]);
         win.visible = false;
     }
 
@@ -51,10 +48,27 @@ Scope {
     }
 
     FileView {
-        id: waypaper
+        id: record
 
-        path: `${root.home}/.config/waypaper/config.ini`
+        path: `${root.home}/.local/state/dots/wallpaper`
         blockAllReads: true
+    }
+
+    // awww leaves a newly plugged-in screen black.
+    Connections {
+        target: Quickshell
+
+        function onScreensChanged(): void {
+            replug.restart();
+        }
+    }
+
+    Timer {
+        id: replug
+
+        // Long enough for awww-daemon to see the new screen too.
+        interval: 1000
+        onTriggered: Quickshell.execDetached([root.setter])
     }
 
     // A FolderListModel started on a missing folder lists the working

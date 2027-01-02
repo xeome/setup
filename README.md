@@ -45,8 +45,12 @@ To run them regardless, delete `~/.local/state/dots/system.sha256`, then run
 
 Run `wallpapers` in zsh to copy missing pictures from
 [Slimserve](https://files.xeome.dev/wallpapers/) into `~/.config/wallpapers`.
-It never replaces or removes local files. Pick one with `Super+Shift+W`.
-Hyprlock dims and blurs the selected wallpaper each time you lock.
+It never replaces or removes local files. Pick one with `Super+Shift+W`:
+`set-wallpaper` shows it on every screen with a random `awww` effect and
+records its path in `~/.local/state/dots/wallpaper`. Login and newly
+plugged-in screens show the recorded picture, and hyprlock dims and blurs it
+each time you lock. After the first apply, each machine needs one pick, and
+one logout so that the compositor and Quickshell start with this setup.
 
 Zen's new tab and homepage are `home/.config/zen/hometab`, an unsigned
 extension that every apply points each Zen profile at. Zen installs it
@@ -109,7 +113,7 @@ splash.
 | Launcher                   | `vicinae`                                            |
 | Terminal                   | `ghostty`                                            |
 | Cursor                     | `Bibata-Modern-Classic`                              |
-| Wallpaper                  | `waypaper`                                           |
+| Wallpaper                  | `awww`, picked in quickshell `Walls`                 |
 | Lock screen                | `hyprlock`                                           |
 | File manager               | `raf`, with `thunar` as the spare                    |
 | Archive manager            | `file-roller`                                        |

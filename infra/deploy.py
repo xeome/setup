@@ -34,14 +34,14 @@ from cmdline import merge, owned
 # installed: to remove a package, call the family's "op" with present=False
 # below.
 #
-# equibop, waypaper, zen-browser-bin and swayfx are repo packages on CachyOS
+# equibop, zen-browser-bin and swayfx are repo packages on CachyOS
 # but AUR ones on plain Arch, so they are helper names: yay takes either.
 PACKAGES = {
     "arch": {
         "repo": {
             "op": pacman.packages,
             "common": [
-                "adw-gtk-theme", "age", "autotiling-rs", "bc", "bitwarden", "brightnessctl",
+                "adw-gtk-theme", "age", "autotiling-rs", "awww", "bc", "bitwarden", "brightnessctl",
                 "btop", "fd", "ffmpegthumbnailer", "file-roller", "fzf", "ghostty", "git-delta",
                 "gnome-keyring", "grc", "gsettings-desktop-schemas", "gtk-update-icon-cache", "gvfs",
                 "htop", "hyprlock", "inter-font", "jq", "just", "kdeconnect", "kvantum", "kvantum-qt5",
@@ -50,7 +50,7 @@ PACKAGES = {
                 "libnotify", "loupe", "mate-polkit", "most", "mpv", "neovim", "network-manager-applet",
                 "pamixer", "papers", "pavucontrol", "playerctl", "python-gobject", "python-numpy",
                 "python-pillow", "qt5ct", "qt6ct", "quickshell", "rbw", "rclone", "seahorse", "starship",
-                "swaybg", "swayidle", "thunar", "thunar-archive-plugin", "ttf-jetbrains-mono-nerd",
+                "swayidle", "thunar", "thunar-archive-plugin", "ttf-jetbrains-mono-nerd",
                 "tumbler", "vim", "wl-clipboard",
                 "xorg-xprop", "xorg-xwayland", "yazi", "yt-dlp", "zellij", "zoxide",
                 "zsh", "zsh-completions",
@@ -65,7 +65,7 @@ PACKAGES = {
             "command": "yay -S --needed --noconfirm",
             "installed": PacmanPackages,
             "common": [
-                "bibata-cursor-theme-bin", "equibop", "vicinae-bin", "waypaper",
+                "bibata-cursor-theme-bin", "equibop", "vicinae-bin",
                 "zen-browser-bin", "zorin-icon-themes",
             ],
             "hyprland": [],
@@ -330,6 +330,7 @@ missing = [p for p in wanted if p not in installed]
 if missing:  # an unconditional shell op would report a change on every run
     # As the invoking user: makepkg refuses root.
     server.shell(name="Helper packages", commands=[f"{helper['command']} {' '.join(missing)}"], _sudo=False)
+repo["op"](name="Retired: waypaper and swaybg, replaced by awww", packages=["waypaper", "swaybg"], present=False)
 
 # After the helper packages, which install it. One instance per filesystem,
 # named by its UUID. Only the root filesystem: a second one needs its own conf.

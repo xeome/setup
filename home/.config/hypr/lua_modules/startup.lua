@@ -13,7 +13,7 @@ hl.on("hyprland.start", function()
 
   -- Bar, notifications and OSD, all one process.
   hl.exec_cmd("qs -c xeome")
-  hl.exec_cmd("waypaper --restore")
+  hl.exec_cmd("~/.local/bin/set-wallpaper")
 
   hl.exec_cmd("systemctl start --user app-com.mitchellh.ghostty.service")
   hl.exec_cmd("systemctl --user start raf.service")

@@ -1,0 +1,32 @@
+#!/bin/bash
+# set-wallpaper [FILE]: shows FILE on every screen with a random effect and
+# records it. Without FILE, shows the recorded picture again with no effect,
+# for login and for a screen plugged in later. Nothing else talks to awww.
+set -euo pipefail
+
+record=~/.local/state/dots/wallpaper
+effect=(--transition-type none)
+if (($#)); then
+    [[ -f $1 ]] || { echo "set-wallpaper: no such file: $1" >&2; exit 1; }
+    mkdir -p "${record%/*}"
+    realpath -s -- "$1" >"$record"
+    effect=(--transition-type random --transition-duration 2 --transition-fps 60)
+fi
+[[ -f $record ]] || exit 0
+
+# One run at a time, each showing what is recorded when its turn comes, so the
+# last pick wins. It also keeps login and Quickshell from both starting the
+# daemon: the second one would abort with a core dump.
+exec 9<"$record"
+flock 9
+file=$(<"$record")
+[[ -f $file ]] || exit 0
+
+if ! awww query &>/dev/null; then
+    # 9<&- or the daemon would hold the lock for as long as it lives.
+    setsid -f awww-daemon --no-cache </dev/null &>/dev/null 9<&-
+fi
+# The daemon answers before it has a screen, and `awww img` fails until then.
+timeout 5 bash -c 'until [[ $(awww query 2>/dev/null) ]]; do sleep 0.1; done' ||
+    { echo "set-wallpaper: awww-daemon listed no screen within 5 seconds" >&2; exit 1; }
+awww img "${effect[@]}" "$file"
